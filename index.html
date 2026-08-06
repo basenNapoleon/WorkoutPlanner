@@ -37,7 +37,7 @@ body{
   line-height:1.45;
   padding-bottom:env(safe-area-inset-bottom);
 }
-#app{max-width:480px;margin:0 auto;padding:0 16px 32px}
+#app{max-width:480px;margin:0 auto;padding:0 14px 24px}
 button{font-family:inherit;font-size:16px;touch-action:manipulation;cursor:pointer}
 input,select{font-family:inherit;font-size:16px}
 .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
@@ -46,7 +46,7 @@ input,select{font-family:inherit;font-size:16px}
 .topbar{
   position:sticky;top:0;z-index:10;
   display:flex;align-items:center;gap:10px;
-  padding:calc(14px + env(safe-area-inset-top)) 0 12px;
+  padding:calc(12px + env(safe-area-inset-top)) 0 8px;
   background:linear-gradient(var(--paper) 85%, transparent);
 }
 .topbar h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.01em}
@@ -65,9 +65,9 @@ input,select{font-family:inherit;font-size:16px}
 .week{
   display:flex;gap:6px;justify-content:space-between;
   background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
-  padding:12px 14px;margin-bottom:8px;
+  padding:10px 14px;margin-bottom:6px;
 }
-.week .day{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.week .day{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
 .week .lbl{font-size:12px;color:var(--pencil);font-weight:600;text-transform:uppercase}
 .week .dot{
   width:22px;height:22px;border-radius:7px 9px 6px 10px;
@@ -77,21 +77,21 @@ input,select{font-family:inherit;font-size:16px}
 .week .day:nth-child(even) .dot.done{transform:rotate(3deg)}
 .week .day.today .lbl{color:var(--ink)}
 .week .day.today .dot:not(.done){border-color:var(--ink)}
-.weekcount{font-size:14px;color:var(--pencil);margin:0 2px 18px}
+.weekcount{font-size:14px;color:var(--pencil);margin:0 2px 12px}
 .weekcount b{color:var(--ink)}
 
 /* ---------- cards / lists ---------- */
 .card{
   background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
-  padding:16px;margin-bottom:12px;
+  padding:12px 14px;margin-bottom:8px;
 }
 .tcard{width:100%;text-align:left;display:block}
 .tcard:active{transform:scale(.985)}
-.tcard .name{font-size:19px;font-weight:600;margin:0 0 2px}
+.tcard .name{font-size:19px;font-weight:600;margin:0 0 1px}
 .tcard .meta{font-size:14px;color:var(--pencil)}
 .section-label{
   font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--pencil);margin:22px 2px 10px;
+  color:var(--pencil);margin:16px 2px 8px;
 }
 
 /* ---------- buttons ---------- */
@@ -104,16 +104,16 @@ input,select{font-family:inherit;font-size:16px}
 .btn.danger{background:transparent;border:1.5px solid var(--line);color:var(--danger);font-weight:500}
 .btnrow{display:flex;gap:10px}
 .btnrow .btn{flex:1}
-.linkrow{display:flex;gap:10px;margin-top:20px}
+.linkrow{display:flex;gap:10px;margin-top:14px}
 .linkrow .btn{flex:1}
 
 /* ---------- run view ---------- */
 .runhead{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 14px}
 .runhead .progress{font-size:14px;color:var(--pencil)}
-.ex{margin-bottom:14px}
-.ex .exname{font-size:18px;font-weight:600;margin:0}
-.ex .exmeta{font-size:14px;color:var(--pencil);margin:1px 0 10px}
-.pills{display:flex;flex-wrap:wrap;gap:10px}
+.card.ex{padding:8px 14px;margin-bottom:8px}
+.exname{font-size:17px;font-weight:600;margin:0;line-height:1.25}
+.exmeta{font-size:13px;color:var(--pencil);margin:1px 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{
   min-width:56px;height:48px;padding:0 8px;
   border:1.5px dashed var(--pencil);border-radius:8px 12px 7px 11px;
@@ -130,8 +130,8 @@ input,select{font-family:inherit;font-size:16px}
 .pill.active{border:1.5px solid var(--ink);color:var(--ink)}
 .pill.logged.active{outline:2px solid var(--ink);outline-offset:2px}
 .stepper{
-  display:flex;align-items:center;gap:10px;margin-top:12px;
-  background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px;
+  display:flex;align-items:center;gap:8px;margin-top:10px;
+  background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:8px;
 }
 .stepper .adj{
   width:56px;height:52px;flex:none;border-radius:10px;border:1.5px solid var(--line);
@@ -142,20 +142,38 @@ input,select{font-family:inherit;font-size:16px}
   font-size:30px;font-weight:600;
 }
 .stepper .okbtn{
-  flex:none;height:52px;padding:0 18px;border-radius:10px;border:none;
-  background:var(--ink);color:#fff;font-weight:600;
+  flex:none;height:52px;padding:0 14px;border-radius:10px;border:none;
+  background:var(--ink);color:#fff;font-weight:600;font-size:15px;
+  max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .stepper .clear{
-  flex:none;width:44px;height:52px;border-radius:10px;border:none;background:transparent;
+  flex:none;width:40px;height:52px;border-radius:10px;border:none;background:transparent;
   color:var(--pencil);font-size:20px;
 }
-.runfoot{margin-top:24px}
+.runfoot{margin-top:16px}
+
+/* ---------- superset ---------- */
+.ss{padding:9px 14px 10px;margin-bottom:8px}
+.ss-head{
+  display:flex;align-items:center;gap:8px;
+  padding-bottom:7px;margin-bottom:2px;border-bottom:1px dashed var(--line);
+}
+.ss-head .ss-rounds{font-size:13px;color:var(--pencil);margin-left:auto}
+.exblock{padding:6px 0}
+.exblock.inss{padding:7px 0 7px 10px;border-left:3px solid var(--hl)}
+.exblock.inss + .exblock.inss{border-top:1px dashed var(--line)}
+.sslabel{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;
+  font-size:12px;font-weight:700;margin-right:8px;vertical-align:2px;
+}
+.sstag{color:var(--pencil);font-size:13px}
 
 /* ---------- summary ---------- */
 .bignum{font-family:'IBM Plex Mono',monospace;font-size:44px;font-weight:600;margin:4px 0}
 .diff{font-size:16px}
 .diff.up{color:#2E7D46}
-.summary-ex{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.summary-ex{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .summary-ex:last-child{border-bottom:none}
 .summary-ex .reps{font-family:'IBM Plex Mono',monospace;color:var(--pencil)}
 
@@ -167,30 +185,36 @@ input,select{font-family:inherit;font-size:16px}
 .session .detail{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 
 /* ---------- editor ---------- */
-.field{margin-bottom:12px}
-.field label{display:block;font-size:13px;font-weight:600;color:var(--pencil);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.field{margin-bottom:8px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--pencil);margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em}
 .field input[type=text],.field input[type=number]{
-  width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;
+  width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;
   background:var(--card);color:var(--ink);
 }
-.exedit{position:relative}
-.exedit .rowgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.exedit .tools{display:flex;gap:8px;margin-top:10px}
-.exedit .tools button{
+.exedit{position:relative;padding:10px 12px}
+.exedit.grouped{border-left:3px solid var(--hl);margin-bottom:5px}
+.exedit .rowgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exhead{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.exhead .exnum{font-size:13px;font-weight:700;color:var(--pencil);letter-spacing:.04em}
+.exhead .spacer{flex:1}
+.exhead button{
   border:1.5px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:9px;padding:7px 12px;font-size:14px;
+  border-radius:9px;height:34px;min-width:38px;padding:0 9px;font-size:15px;line-height:1;
 }
-.exedit .tools .del{color:var(--danger);margin-left:auto}
-.checkline{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}
+.exhead button[disabled]{opacity:.35}
+.exhead .del{color:var(--danger);font-size:14px;padding:0 11px}
+.checkline{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:15px}
 .checkline input{width:20px;height:20px;accent-color:var(--ink)}
+.hint{font-size:13px;color:var(--pencil);margin:5px 0 0 28px}
 
 .empty{color:var(--pencil);text-align:center;padding:32px 8px;font-size:15px}
 
 .badge{
   display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;
-  color:var(--ink);background:var(--hl-soft);border-radius:6px;padding:2px 7px;margin-left:7px;
+  color:var(--ink);background:var(--hl-soft);border-radius:6px;padding:2px 7px;
   vertical-align:middle;
 }
+.exname .badge{margin-left:7px}
 
 /* ---------- in-app-dialog ---------- */
 .overlay{
@@ -221,10 +245,11 @@ const mark = (k) => { try { localStorage.setItem(k, '1'); } catch(e){} };
 const uid  = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
 
 const K = { T:'styrka.templates', S:'styrka.sessions', A:'styrka.active', SEED:'styrka.seeded' };
+const MAX_SS = 4;   // max antal övningar i ett superset
 
 function seed(){
   if (load(K.SEED, null) !== null || getTemplates().length) { mark(K.SEED); return; }
-  const mk = (name, note, exs) => ({ id:uid(), name, note, exercises: exs.map(e => ({ id:uid(), name:e[0], sets:e[1], target:e[2], perSide:!!e[3] })) });
+  const mk = (name, note, exs) => ({ id:uid(), name, note, exercises: exs.map(e => ({ id:uid(), name:e[0], sets:e[1], target:e[2], perSide:!!e[3], sg:null })) });
   save(K.T, [
     mk('Pass A – Drag & bål', 'ca 30 min', [
       ['Chins', 4, '5–8'],
@@ -278,6 +303,23 @@ const totalReps = session => session.ex.reduce((a,e) => a + e.sets.reduce((b,v) 
 const setsLogged = session => session.ex.reduce((a,e) => a + e.sets.filter(v => v != null).length, 0);
 const setsTotal  = session => session.ex.reduce((a,e) => a + e.sets.length, 0);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const short = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n-1) + '…' : s; };
+
+/* dela upp en övningslista i block: sammanhängande övningar med samma sg = superset */
+function blocksOf(list){
+  const blocks = [];
+  list.forEach((e, i) => {
+    const prev = blocks[blocks.length-1];
+    if (e.sg && prev && prev.sg === e.sg) prev.items.push(i);
+    else blocks.push({ sg: e.sg || null, items:[i] });
+  });
+  return blocks;
+}
+/* indexen för övningarna i samma superset som ei (bara ei själv om ingen grupp) */
+function groupOf(ei){
+  const b = blocksOf(active.ex).find(x => x.items.includes(ei));
+  return b ? b.items : [ei];
+}
 
 /* ================= state ================= */
 let view = 'home';
@@ -349,7 +391,8 @@ function renderHome(){
   const templates = getTemplates();
   const cards = templates.map(t => {
     const last = lastSessionFor(t.id);
-    const meta = `${t.exercises.length} övningar${t.note ? ' · ' + esc(t.note) : ''} · senast: ${last ? fmtDate(last.start) : 'aldrig'}`;
+    const ssCount = blocksOf(t.exercises).filter(b => b.items.length > 1).length;
+    const meta = `${t.exercises.length} övningar${ssCount ? ' · ' + ssCount + ' superset' : ''}${t.note ? ' · ' + esc(t.note) : ''} · senast: ${last ? fmtDate(last.start) : 'aldrig'}`;
     return `<button class="card tcard" onclick="App.startRun('${t.id}')">
       <p class="name">${esc(t.name)}</p>
       <span class="meta">${meta}</span>
@@ -384,7 +427,7 @@ function startRun(tId){
     if (!t) return;
     active = {
       id: uid(), tId: t.id, name: t.name, start: new Date().toISOString(),
-      ex: t.exercises.map(e => ({ name:e.name, target:e.target, perSide:e.perSide, sets:Array(e.sets).fill(null) }))
+      ex: t.exercises.map(e => ({ name:e.name, target:e.target, perSide:e.perSide, sg:e.sg || null, sets:Array(e.sets).fill(null) }))
     };
     save(K.A, active);
   }
@@ -392,33 +435,69 @@ function startRun(tId){
 }
 function resume(){ if (active) go('run'); }
 
+/* nästa lucka att logga: inom ett superset alterneras övningarna varv för varv */
+function nextTarget(ei, si){
+  const g = groupOf(ei);
+  const p = g.indexOf(ei);
+  const maxSets = Math.max.apply(null, g.map(i => active.ex[i].sets.length));
+  for (let round = si; round < maxSets; round++){
+    for (let q = (round === si ? p + 1 : 0); q < g.length; q++){
+      const idx = g[q];
+      if (round < active.ex[idx].sets.length && active.ex[idx].sets[round] == null) return { ei:idx, si:round };
+    }
+  }
+  for (let round = 0; round < maxSets; round++){
+    for (let q = 0; q < g.length; q++){
+      const idx = g[q];
+      if (round < active.ex[idx].sets.length && active.ex[idx].sets[round] == null) return { ei:idx, si:round };
+    }
+  }
+  return null;
+}
+
+function renderExercise(ei, pos){
+  const e = active.ex[ei];
+  const last = lastRepsFor(active.tId, e.name);
+  const pills = e.sets.map((v, si) => {
+    const key = ei + ':' + si;
+    const ghost = (last && last[si] != null) ? last[si] : '–';
+    const cls = 'pill' + (v != null ? ' logged' : '') + (stepKey === key ? ' active' : '');
+    return `<button class="${cls}" onclick="App.tapSet(${ei},${si})">${v != null ? v : ghost}</button>`;
+  }).join('');
+
+  let stepper = '';
+  if (stepKey && +stepKey.split(':')[0] === ei){
+    const si = +stepKey.split(':')[1];
+    const v = e.sets[si];
+    const t = nextTarget(ei, si);
+    const label = (t && t.ei !== ei) ? 'Nästa · ' + esc(short(active.ex[t.ei].name, 13)) : 'Nästa';
+    stepper = `<div class="stepper">
+      <button class="adj" onclick="App.adj(-1)">−</button>
+      <span class="val">${v != null ? v : '–'}</span>
+      <button class="adj" onclick="App.adj(1)">+</button>
+      <button class="clear" title="Rensa set" onclick="App.clearSet()">✕</button>
+      <button class="okbtn" onclick="App.nextSet()">${label}</button>
+    </div>`;
+  }
+
+  const tag = pos >= 0 ? `<span class="sslabel">${String.fromCharCode(65 + pos)}</span>` : '';
+  return `<div class="exblock${pos >= 0 ? ' inss' : ''}">
+    <p class="exname">${tag}${esc(e.name)}${e.perSide ? '<span class="badge">per sida/ben</span>' : ''}</p>
+    <p class="exmeta">${e.sets.length} set · mål ${esc(e.target || '–')}${last ? '' : ' · första gången'}</p>
+    <div class="pills">${pills}</div>
+    ${stepper}
+  </div>`;
+}
+
 function renderRun(){
   if (!active) return go('home');
-  const exHtml = active.ex.map((e, ei) => {
-    const last = lastRepsFor(active.tId, e.name);
-    const pills = e.sets.map((v, si) => {
-      const key = ei + ':' + si;
-      const ghost = (last && last[si] != null) ? last[si] : '–';
-      const cls = 'pill' + (v != null ? ' logged' : '') + (stepKey === key ? ' active' : '');
-      return `<button class="${cls}" onclick="App.tapSet(${ei},${si})">${v != null ? v : ghost}</button>`;
-    }).join('');
-    let stepper = '';
-    if (stepKey && stepKey.split(':')[0] == ei){
-      const si = +stepKey.split(':')[1];
-      const v = active.ex[ei].sets[si];
-      stepper = `<div class="stepper">
-        <button class="adj" onclick="App.adj(-1)">−</button>
-        <span class="val">${v != null ? v : '–'}</span>
-        <button class="adj" onclick="App.adj(1)">+</button>
-        <button class="clear" title="Rensa set" onclick="App.clearSet()">✕</button>
-        <button class="okbtn" onclick="App.nextSet()">Nästa</button>
-      </div>`;
-    }
-    return `<div class="card ex">
-      <p class="exname">${esc(e.name)}${e.perSide ? '<span class="badge">per sida/ben</span>' : ''}</p>
-      <p class="exmeta">${e.sets.length} set · mål ${esc(e.target || '–')}${last ? '' : ' · första gången'}</p>
-      <div class="pills">${pills}</div>
-      ${stepper}
+  const html = blocksOf(active.ex).map(b => {
+    if (b.items.length < 2) return `<div class="card ex">${renderExercise(b.items[0], -1)}</div>`;
+    const rounds = Math.max.apply(null, b.items.map(i => active.ex[i].sets.length));
+    const inner = b.items.map((ei, p) => renderExercise(ei, p)).join('');
+    return `<div class="card ss">
+      <div class="ss-head"><span class="badge">Superset</span><span class="ss-rounds">${b.items.length} övningar · ${rounds} varv</span></div>
+      ${inner}
     </div>`;
   }).join('');
 
@@ -428,7 +507,7 @@ function renderRun(){
       <h1 style="font-size:20px">${esc(active.name)}</h1>
       <span class="sub">${setsLogged(active)}/${setsTotal(active)} set</span>
     </div>
-    ${exHtml}
+    ${html}
     <div class="runfoot">
       <button class="btn" onclick="App.finish()">Avsluta pass</button>
       <div style="height:10px"></div>
@@ -473,11 +552,8 @@ function clearSet(){
 function nextSet(){
   if (!stepKey) return;
   const [ei, si] = stepKey.split(':').map(Number);
-  const e = active.ex[ei];
-  const nxt = e.sets.findIndex((v, i) => v == null && i > si);
-  if (nxt !== -1){ tapSet(ei, nxt); return; }
-  const any = e.sets.findIndex(v => v == null);
-  if (any !== -1){ tapSet(ei, any); return; }
+  const t = nextTarget(ei, si);
+  if (t){ tapSet(t.ei, t.si); return; }
   stepKey = null;
   render();
 }
@@ -508,6 +584,10 @@ function abort(){
 }
 
 /* ---------- sammanfattning ---------- */
+const summaryRows = s => s.ex.map(e =>
+  `<div class="summary-ex"><span>${e.sg ? '<span class="sstag">⇄ </span>' : ''}${esc(e.name)}</span><span class="reps">${e.sets.map(v => v ?? '·').join(' / ')}</span></div>`
+).join('');
+
 function renderDone(){
   if (!lastSummary) return go('home');
   const s = lastSummary.session;
@@ -520,7 +600,6 @@ function renderDone(){
          : d < 0 ? `<span class="diff">${d} reps sen förra gången</span>`
          : `<span class="diff">Samma volym som förra gången</span>`;
   }
-  const rows = s.ex.map(e => `<div class="summary-ex"><span>${esc(e.name)}</span><span class="reps">${e.sets.map(v => v ?? '·').join(' / ')}</span></div>`).join('');
   $app.innerHTML = `
     <div class="topbar"><h1><span class="hl-underline">Klart!</span></h1></div>
     <div class="card">
@@ -528,7 +607,7 @@ function renderDone(){
       <p class="bignum">${tot} <span style="font-size:18px;font-weight:400">reps totalt</span></p>
       ${diff}
     </div>
-    <div class="card">${rows}</div>
+    <div class="card">${summaryRows(s)}</div>
     <button class="btn" onclick="App.go('home')">Till start</button>`;
 }
 
@@ -551,7 +630,7 @@ function renderHistory(){
       }
       const open = openSessions[s.id];
       const detail = open ? `<div class="detail">
-          ${s.ex.map(e => `<div class="summary-ex"><span>${esc(e.name)}</span><span class="reps">${e.sets.map(v => v ?? '·').join(' / ')}</span></div>`).join('')}
+          ${summaryRows(s)}
           <div style="height:8px"></div>
           <button class="btn danger" style="padding:9px" onclick="event.stopPropagation();App.deleteSession('${s.id}')">Ta bort passet</button>
         </div>` : '';
@@ -576,11 +655,13 @@ function deleteSession(id){
 
 /* ---------- mall-lista ---------- */
 function renderEdit(){
-  const cards = getTemplates().map(t => `
-    <button class="card tcard" onclick="App.editTemplate('${t.id}')">
+  const cards = getTemplates().map(t => {
+    const ssCount = blocksOf(t.exercises).filter(b => b.items.length > 1).length;
+    return `<button class="card tcard" onclick="App.editTemplate('${t.id}')">
       <p class="name">${esc(t.name)}</p>
-      <span class="meta">${t.exercises.length} övningar · tryck för att redigera</span>
-    </button>`).join('') || `<div class="empty">Inga mallar.</div>`;
+      <span class="meta">${t.exercises.length} övningar${ssCount ? ' · ' + ssCount + ' superset' : ''} · tryck för att redigera</span>
+    </button>`;
+  }).join('') || `<div class="empty">Inga mallar.</div>`;
   $app.innerHTML = `
     <div class="topbar"><button class="back" onclick="App.go('home')">‹</button><h1>Mallar</h1></div>
     ${cards}
@@ -592,17 +673,83 @@ function editTemplate(id){
   if (id){
     const t = getTemplates().find(x => x.id === id);
     editDraft = JSON.parse(JSON.stringify(t));
+    editDraft.exercises.forEach(e => { if (e.sg === undefined) e.sg = null; });
+    normalizeGroups();
   } else {
-    editDraft = { id: uid(), name:'', note:'', exercises:[{ id:uid(), name:'', sets:3, target:'8–10', perSide:false }], isNew:true };
+    editDraft = { id: uid(), name:'', note:'', exercises:[{ id:uid(), name:'', sets:3, target:'8–10', perSide:false, sg:null }], isNew:true };
   }
   go('editTemplate');
+}
+
+/* städa grupper: dela isär icke-angränsande, nolla ensamma */
+function normalizeGroups(){
+  const a = editDraft.exercises;
+  const seen = {};
+  for (let i=0;i<a.length;i++){
+    if (!a[i].sg) continue;
+    if (i > 0 && a[i-1].sg === a[i].sg) continue;   // fortsättning på pågående grupp
+    if (seen[a[i].sg]){                              // samma id dyker upp igen längre ned
+      const oldSg = a[i].sg, ns = uid();
+      for (let j=i;j<a.length && a[j].sg === oldSg;j++) a[j].sg = ns;
+      seen[ns] = true;
+    } else seen[a[i].sg] = true;
+  }
+  const count = {};
+  a.forEach(e => { if (e.sg) count[e.sg] = (count[e.sg]||0) + 1; });
+  a.forEach(e => { if (e.sg && count[e.sg] < 2) e.sg = null; });
+}
+
+const linkedToPrev = (a, i) => i > 0 && !!a[i].sg && a[i].sg === a[i-1].sg;
+const groupSize = (a, sg) => sg ? a.filter(e => e.sg === sg).length : 1;
+
+function toggleLink(i){
+  const a = editDraft.exercises;
+  editError = null;
+  if (linkedToPrev(a, i)){
+    // bryt kedjan: i och allt som hänger ihop nedåt får ett nytt id
+    const oldSg = a[i].sg, ns = uid();
+    for (let j=i;j<a.length && a[j].sg === oldSg;j++) a[j].sg = ns;
+  } else {
+    const prevSg = a[i-1].sg;
+    const tail = a[i].sg ? groupSize(a, a[i].sg) : 1;
+    if (groupSize(a, prevSg) + tail > MAX_SS){
+      editError = `Max ${MAX_SS} övningar i ett superset.`;
+      render(); return;
+    }
+    const sg = prevSg || uid();
+    a[i-1].sg = sg;
+    const oldSg = a[i].sg;
+    a[i].sg = sg;
+    if (oldSg) for (let j=i+1;j<a.length && a[j].sg === oldSg;j++) a[j].sg = sg;
+  }
+  normalizeGroups();
+  render();
 }
 
 function renderEditTemplate(){
   const t = editDraft;
   if (!t) return go('edit');
-  const exs = t.exercises.map((e, i) => `
-    <div class="card exedit">
+  const a = t.exercises;
+  const exs = a.map((e, i) => {
+    const linked = linkedToPrev(a, i);
+    const grouped = !!e.sg;
+    let hint = '';
+    if (linked){
+      const mates = a.filter(x => x.sg === e.sg);
+      const sizes = new Set(mates.map(x => +x.sets));
+      hint = sizes.size > 1
+        ? `<p class="hint">Olika antal set i supersetet – den som tar slut hoppas över.</p>`
+        : '';
+    }
+    return `
+    <div class="card exedit${grouped ? ' grouped' : ''}">
+      <div class="exhead">
+        <span class="exnum">${i+1}</span>
+        <span class="spacer"></span>
+        <button onclick="App.moveEx(${i},-1)" ${i===0?'disabled':''} title="Flytta upp">↑</button>
+        <button onclick="App.moveEx(${i},1)" ${i===a.length-1?'disabled':''} title="Flytta ner">↓</button>
+        <button class="del" onclick="App.removeEx(${i})">Ta bort</button>
+      </div>
       <div class="field"><label>Övning</label>
         <input type="text" value="${esc(e.name)}" placeholder="t.ex. Chins" oninput="App.draftEx(${i},'name',this.value)"></div>
       <div class="rowgrid">
@@ -612,12 +759,9 @@ function renderEditTemplate(){
           <input type="text" value="${esc(e.target)}" placeholder="8–10" oninput="App.draftEx(${i},'target',this.value)"></div>
       </div>
       <label class="checkline"><input type="checkbox" ${e.perSide?'checked':''} onchange="App.draftEx(${i},'perSide',this.checked)"> Per sida/ben</label>
-      <div class="tools">
-        <button onclick="App.moveEx(${i},-1)" ${i===0?'disabled':''}>↑</button>
-        <button onclick="App.moveEx(${i},1)" ${i===t.exercises.length-1?'disabled':''}>↓</button>
-        <button class="del" onclick="App.removeEx(${i})">Ta bort</button>
-      </div>
-    </div>`).join('');
+      ${i > 0 ? `<label class="checkline"><input type="checkbox" ${linked?'checked':''} onchange="App.toggleLink(${i})"> Superset med föregående</label>${hint}` : ''}
+    </div>`;
+  }).join('');
 
   $app.innerHTML = `
     <div class="topbar"><button class="back" onclick="App.go('edit')">‹</button><h1>${t.isNew ? 'Ny mall' : 'Redigera'}</h1></div>
@@ -643,18 +787,30 @@ function draftEx(i, f, v){
   editError = null;
 }
 function addEx(){
-  editDraft.exercises.push({ id:uid(), name:'', sets:3, target:'8–10', perSide:false });
+  editDraft.exercises.push({ id:uid(), name:'', sets:3, target:'8–10', perSide:false, sg:null });
   render();
 }
 function removeEx(i){
   editDraft.exercises.splice(i,1);
+  normalizeGroups();
   render();
 }
 function moveEx(i, d){
   const a = editDraft.exercises;
   const j = i + d;
   if (j < 0 || j >= a.length) return;
-  [a[i], a[j]] = [a[j], a[i]];
+  if (a[i].sg && a[i].sg === a[j].sg){
+    [a[i], a[j]] = [a[j], a[i]];                 // byt plats inom supersetet
+  } else {
+    const blocks = blocksOf(a);                  // annars: flytta hela blocket förbi grannblocket
+    const bi = blocks.findIndex(b => b.items.includes(i));
+    const bj = bi + d;
+    if (bi < 0 || bj < 0 || bj >= blocks.length) return;
+    const arr = blocks.map(b => b.items.map(k => a[k]));
+    const tmp = arr[bi]; arr[bi] = arr[bj]; arr[bj] = tmp;
+    editDraft.exercises = [].concat.apply([], arr);
+  }
+  normalizeGroups();
   render();
 }
 function saveTemplate(){
@@ -663,6 +819,7 @@ function saveTemplate(){
   if (!t.name.trim()){ editError = 'Ge mallen ett namn.'; render(); return; }
   if (!kept.length){ editError = 'Lägg till minst en övning med namn.'; render(); return; }
   t.exercises = kept;
+  normalizeGroups();
   delete t.isNew;
   const all = getTemplates();
   const idx = all.findIndex(x => x.id === t.id);
@@ -682,7 +839,7 @@ function deleteTemplate(){
 /* ================= init ================= */
 window.App = { go, startRun, resume, tapSet, adj, clearSet, nextSet, finish, abort,
   toggleSession, deleteSession, editTemplate, draftField, draftEx, addEx, removeEx, moveEx,
-  saveTemplate, deleteTemplate, modalYes, modalNo, recover };
+  toggleLink, saveTemplate, deleteTemplate, modalYes, modalNo, recover };
 
 seed();
 render();

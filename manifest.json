@@ -1,6 +1,6 @@
 {
-  "name": "Styrka",
-  "short_name": "Styrka",
+  "name": "Pass",
+  "short_name": "Pass",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

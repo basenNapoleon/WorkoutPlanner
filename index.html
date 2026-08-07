@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Styrka</title>
+<title>Pass</title>
 <meta name="theme-color" content="#F6F4EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Styrka">
+<meta name="apple-mobile-web-app-title" content="Pass">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,6 +238,27 @@ input,select{font-family:inherit;font-size:16px}
 .summary-ex:last-child{border-bottom:none}
 .summary-ex .reps{font-family:'IBM Plex Mono',monospace;color:var(--pencil)}
 
+/* ---------- kalender ---------- */
+.cal-head{display:flex;align-items:center;gap:10px;padding:0 14px 6px;margin:0 0 2px}
+.cal-lbl{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--pencil);text-transform:uppercase}
+.calrow{display:flex;align-items:center;gap:10px;padding:9px 14px;margin-bottom:6px}
+.calrow:active{transform:scale(.99)}
+.cal-left{width:74px;flex:none;display:flex;flex-direction:column;line-height:1.2}
+.cal-left b{font-size:15px}
+.cal-left span{font-size:11px;color:var(--pencil)}
+.cal-cells{flex:1;display:flex;gap:4px}
+.cal-dot{
+  flex:1;height:24px;border-radius:6px 8px 5px 9px;
+  border:1.5px dashed var(--line);
+}
+.cal-dot.s{background:var(--hl);border:none}
+.cal-dot.t{background:var(--mint);border:none}
+.cal-dot.b{background:linear-gradient(135deg,var(--hl) 50%,var(--mint) 50%);border:none}
+.cal-dot.today{border-style:solid;border-color:var(--ink)}
+.cal-dot.today.s,.cal-dot.today.t,.cal-dot.today.b{outline:1.5px solid var(--ink);outline-offset:1.5px}
+.cal-dot.future{border-color:transparent;background:rgba(0,0,0,.02)}
+.cal-count{width:30px;flex:none;text-align:right;font-size:13px;color:var(--pencil);font-family:'IBM Plex Mono',monospace}
+
 /* ---------- history ---------- */
 .session{width:100%;text-align:left}
 .session .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -452,6 +473,7 @@ let openSessions = {};
 let modal = null;
 let homeTab = 'styrka';
 let editTab = 'styrka';
+let selectedWeek = null;   // {year, week} i kalendern
 let timer = null;          // {ei, si, left, handle}
 
 const $app = document.getElementById('app');
@@ -482,6 +504,7 @@ function render(){
     else if (view === 'stretch') renderStretchRun();
     else if (view === 'done') renderDone();
     else if (view === 'history') renderHistory();
+    else if (view === 'week') renderWeek();
     else if (view === 'runs') renderRuns();
     else if (view === 'edit') renderEdit();
     else if (view === 'editTemplate') renderEditTemplate();
@@ -538,7 +561,7 @@ function renderHome(){
   const resume = active ? `<button class="btn" style="margin-bottom:12px" onclick="App.resume()">Fortsätt pågående pass – ${esc(active.name)}</button>` : '';
 
   $app.innerHTML = `
-    <div class="topbar"><h1><span class="hl-underline">Styrka</span></h1><span class="sub">${now.toLocaleDateString('sv-SE',{weekday:'long', day:'numeric', month:'long'})}</span></div>
+    <div class="topbar"><h1><span class="hl-underline">Pass</span></h1><span class="sub">${now.toLocaleDateString('sv-SE',{weekday:'long', day:'numeric', month:'long'})}</span></div>
     <div class="week">${weekHtml}</div>
     <p class="weekcount"><b>${weekCount} ${weekCount === 1 ? 'dag' : 'dagar'}</b> med träning den här veckan · ${wkSessions.length} pass</p>
     ${resume}
@@ -550,7 +573,7 @@ function renderHome(){
     ${cards}
     <div class="linkrow">
       <button class="btn ghost" onclick="App.go('runs')">Löppass</button>
-      <button class="btn ghost" onclick="App.go('history')">Historik</button>
+      <button class="btn ghost" onclick="App.go('history')">Logg</button>
       <button class="btn ghost" onclick="App.go('edit')">Redigera</button>
     </div>`;
 }
@@ -807,40 +830,115 @@ function renderDone(){
     <button class="btn" onclick="App.go('home')">Till start</button>`;
 }
 
-/* ---------- historik ---------- */
+/* ---------- logg: kalender ---------- */
+function mondayOfWeek(year, week){
+  const jan4 = new Date(year, 0, 4);
+  const dow = (jan4.getDay() + 6) % 7;
+  const mon1 = new Date(jan4); mon1.setDate(jan4.getDate() - dow);
+  const m = new Date(mon1); m.setDate(mon1.getDate() + (week - 1) * 7);
+  m.setHours(0,0,0,0);
+  return m;
+}
+const MONTHS = ['jan','feb','mars','april','maj','juni','juli','aug','sep','okt','nov','dec'];
+function weekRange(mon){
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  return mon.getMonth() === sun.getMonth()
+    ? `${mon.getDate()}–${sun.getDate()} ${MONTHS[sun.getMonth()]}`
+    : `${mon.getDate()} ${MONTHS[mon.getMonth()]} – ${sun.getDate()} ${MONTHS[sun.getMonth()]}`;
+}
+
 function renderHistory(){
-  const sessions = getSessions().slice().reverse();
-  let html = '';
+  const sessions = getSessions();
   if (!sessions.length){
-    html = `<div class="empty">Inget loggat ännu. Kör ditt första pass så börjar historiken här.</div>`;
-  } else {
-    let curKey = null;
-    sessions.forEach(s => {
-      const w = isoWeek(new Date(s.start));
-      const wk = w.year + '-' + w.week;
-      if (wk !== curKey){
-        curKey = wk;
-        const count = sessions.filter(x => { const xw = isoWeek(new Date(x.start)); return (xw.year + '-' + xw.week) === wk; }).length;
-        html += `<div class="section-label">v. ${w.week} · ${count} pass</div>`;
-      }
-      const meta = isStretch(s)
-        ? `${holdsDone(s)} hållningar · ${fmtMin(holdSecs(s))}`
-        : `${totalReps(s)} reps · ${setsLogged(s)} set`;
-      const detail = openSessions[s.id] ? `<div class="detail">
-          ${summaryRows(s)}
-          <div style="height:8px"></div>
-          <button class="btn danger" style="padding:9px" onclick="event.stopPropagation();App.deleteSession('${s.id}')">Ta bort passet</button>
-        </div>` : '';
-      html += `<div class="card session" style="cursor:pointer" onclick="App.toggleSession('${s.id}')">
-        <div class="top"><b><span class="kindbar ${isStretch(s)?'t':'s'}"></span>${esc(s.name)}</b><span class="date">${fmtDate(s.start)}</span></div>
-        <span style="font-size:14px;color:var(--pencil)">${meta}</span>
-        ${detail}
-      </div>`;
-    });
+    $app.innerHTML = `
+      <div class="topbar"><button class="back" onclick="App.go('home')">‹</button><h1>Logg</h1></div>
+      <div class="empty">Inget loggat ännu. Kör ditt första pass så börjar kalendern här.</div>`;
+    return;
   }
+
+  const byDay = {};
+  sessions.forEach(s => {
+    const k = dayKey(s.start);
+    byDay[k] = byDay[k] || { s:false, t:false, n:0 };
+    byDay[k].n++;
+    if (isStretch(s)) byDay[k].t = true; else byDay[k].s = true;
+  });
+
+  const now = new Date(); now.setHours(0,0,0,0);
+  const thisMon = new Date(now); thisMon.setDate(now.getDate() - ((now.getDay()+6)%7));
+  const first = new Date(Math.min.apply(null, sessions.map(s => new Date(s.start).getTime())));
+  const firstMon = new Date(first); firstMon.setHours(0,0,0,0);
+  firstMon.setDate(firstMon.getDate() - ((firstMon.getDay()+6)%7));
+
+  const rows = [];
+  const cursor = new Date(thisMon);
+  let guard = 0;
+  while (cursor >= firstMon && guard++ < 105){
+    const w = isoWeek(cursor);
+    let cells = '', count = 0;
+    for (let i=0;i<7;i++){
+      const d = new Date(cursor); d.setDate(cursor.getDate()+i);
+      const e = byDay[localKey(d)];
+      const cls = e ? (e.s && e.t ? 'b' : e.s ? 's' : 't') : '';
+      if (e) count += e.n;
+      const future = d > now;
+      cells += `<span class="cal-dot ${cls}${future ? ' future' : ''}${localKey(d) === localKey(now) ? ' today' : ''}"></span>`;
+    }
+    rows.push(`<div class="card calrow" style="cursor:pointer" onclick="App.openWeek(${w.year},${w.week})">
+      <div class="cal-left"><b>v. ${w.week}</b><span>${weekRange(cursor)}</span></div>
+      <div class="cal-cells">${cells}</div>
+      <span class="cal-count">${count || '–'}</span>
+    </div>`);
+    cursor.setDate(cursor.getDate() - 7);
+  }
+
   $app.innerHTML = `
-    <div class="topbar"><button class="back" onclick="App.go('home')">‹</button><h1>Historik</h1></div>
-    ${html}`;
+    <div class="topbar"><button class="back" onclick="App.go('home')">‹</button><h1>Logg</h1></div>
+    <div class="cal-head">
+      <span class="cal-left"></span>
+      <div class="cal-cells">${['M','T','O','T','F','L','S'].map(l => `<span class="cal-lbl">${l}</span>`).join('')}</div>
+      <span class="cal-count">pass</span>
+    </div>
+    ${rows.join('')}`;
+}
+
+function openWeek(year, week){ selectedWeek = { year, week }; go('week'); }
+
+function renderWeek(){
+  if (!selectedWeek) return go('history');
+  const { year, week } = selectedWeek;
+  const mon = mondayOfWeek(year, week);
+  const sun = new Date(mon); sun.setDate(mon.getDate()+7);
+  const list = getSessions()
+    .filter(s => { const d = new Date(s.start); return d >= mon && d < sun; })
+    .sort((a,b) => new Date(b.start) - new Date(a.start));
+
+  const cards = list.map(s => {
+    const meta = isStretch(s)
+      ? `${holdsDone(s)} hållningar · ${fmtMin(holdSecs(s))}`
+      : `${totalReps(s)} reps · ${setsLogged(s)} set`;
+    const detail = openSessions[s.id] ? `<div class="detail">
+        ${summaryRows(s)}
+        <div style="height:8px"></div>
+        <button class="btn danger" style="padding:9px" onclick="event.stopPropagation();App.deleteSession('${s.id}')">Ta bort passet</button>
+      </div>` : '';
+    return `<div class="card session" style="cursor:pointer" onclick="App.toggleSession('${s.id}')">
+      <div class="top"><b><span class="kindbar ${isStretch(s)?'t':'s'}"></span>${esc(s.name)}</b><span class="date">${fmtDate(s.start)}</span></div>
+      <span style="font-size:14px;color:var(--pencil)">${meta}</span>
+      ${detail}
+    </div>`;
+  }).join('') || `<div class="empty">Inga pass den här veckan.</div>`;
+
+  const styrka = list.filter(s => !isStretch(s)).length;
+  const stretch = list.length - styrka;
+  $app.innerHTML = `
+    <div class="topbar">
+      <button class="back" onclick="App.go('history')">‹</button>
+      <h1 style="font-size:22px">v. ${week}</h1>
+      <span class="sub">${weekRange(mon)}</span>
+    </div>
+    <p class="weekcount" style="margin-bottom:10px">${list.length} pass${list.length ? ` · ${styrka} styrka, ${stretch} stretch` : ''}</p>
+    ${cards}`;
 }
 function toggleSession(id){ openSessions[id] = !openSessions[id]; render(); }
 function deleteSession(id){
@@ -1200,7 +1298,7 @@ function deleteRun(){
 
 /* ================= init ================= */
 window.App = { go, setHomeTab, setEditTab, startRun, resume, tapSet, adj, clearSet, nextSet,
-  tapHold, toggleHold, finish, abort, toggleSession, deleteSession,
+  tapHold, toggleHold, finish, abort, toggleSession, deleteSession, openWeek,
   editTemplate, editStretch, editRun, draftField, draftEx, draftRun, draftRunRe,
   addEx, removeEx, moveEx, toggleLink, saveTemplate, deleteTemplate, saveRun, deleteRun,
   modalYes, modalNo, recover };

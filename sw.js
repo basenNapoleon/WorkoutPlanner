@@ -1,6 +1,6 @@
-/* Styrka service worker
-   Bumpa CACHE-namnet (v1 -> v2) när du deployar en ny version. */
-const CACHE = 'styrka-v4';
+/* Pass – service worker
+   Bumpa CACHE-namnet (v6 -> v7) varje gång du deployar en ny version. */
+const CACHE = 'pass-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -34,7 +34,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Övrigt (ikoner, fonter): cache först, fyll på i bakgrunden
   e.respondWith(
     caches.match(req).then((hit) => {
       if (hit) return hit;

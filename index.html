@@ -26,6 +26,8 @@
   --mint-soft:#C8EEDC;
   --sky:#96CDEE;
   --sky-soft:#CDE7F7;
+  --lav:#B9A7E3;
+  --lav-soft:#E2D9F4;
   --blue:#2F54D0;
   --danger:#B4432F;
   --radius:14px;
@@ -39,6 +41,7 @@ body{
   font-family:'Familjen Grotesk',-apple-system,system-ui,sans-serif;
   font-size:16px;
   line-height:1.45;
+  touch-action:manipulation;
   padding-bottom:env(safe-area-inset-bottom);
 }
 #app{max-width:480px;margin:0 auto;padding:0 14px 24px}
@@ -61,6 +64,7 @@ input,select{font-family:inherit;font-size:16px}
 }
 .hl-underline.mint{background:linear-gradient(transparent 62%, var(--mint) 62%, var(--mint) 94%, transparent 94%)}
 .hl-underline.sky{background:linear-gradient(transparent 62%, var(--sky) 62%, var(--sky) 94%, transparent 94%)}
+.hl-underline.lav{background:linear-gradient(transparent 62%, var(--lav) 62%, var(--lav) 94%, transparent 94%)}
 .back{
   border:1.5px solid var(--line);background:var(--card);color:var(--ink);
   border-radius:10px;width:40px;height:40px;font-size:20px;line-height:1;
@@ -79,14 +83,10 @@ input,select{font-family:inherit;font-size:16px}
   width:22px;height:22px;border-radius:7px 9px 6px 10px;
   border:1.5px dashed var(--line);
 }
-.week .dot.s{background:var(--hl);border:none;transform:rotate(-3deg)}
-.week .dot.t{background:var(--mint);border:none;transform:rotate(-3deg)}
-.week .dot.b{background:linear-gradient(135deg,var(--hl) 50%,var(--mint) 50%);border:none;transform:rotate(-3deg)}
-.week .day:nth-child(even) .dot.s,
-.week .day:nth-child(even) .dot.t,
-.week .day:nth-child(even) .dot.b{transform:rotate(3deg)}
+.week .dot.done{border:none;transform:rotate(-3deg)}
+.week .day:nth-child(even) .dot.done{transform:rotate(3deg)}
 .week .day.today .lbl{color:var(--ink)}
-.week .day.today .dot:not(.s):not(.t):not(.b){border-color:var(--ink)}
+.week .day.today .dot:not(.done){border-color:var(--ink)}
 .weekcount{font-size:14px;color:var(--pencil);margin:0 2px 12px}
 .weekcount b{color:var(--ink)}
 
@@ -251,11 +251,9 @@ input,select{font-family:inherit;font-size:16px}
   flex:1;height:24px;border-radius:6px 8px 5px 9px;
   border:1.5px dashed var(--line);
 }
-.cal-dot.s{background:var(--hl);border:none}
-.cal-dot.t{background:var(--mint);border:none}
-.cal-dot.b{background:linear-gradient(135deg,var(--hl) 50%,var(--mint) 50%);border:none}
+.cal-dot.done{border:none}
 .cal-dot.today{border-style:solid;border-color:var(--ink)}
-.cal-dot.today.s,.cal-dot.today.t,.cal-dot.today.b{outline:1.5px solid var(--ink);outline-offset:1.5px}
+.cal-dot.today.done{outline:1.5px solid var(--ink);outline-offset:1.5px}
 .cal-dot.future{border-color:transparent;background:rgba(0,0,0,.02)}
 .cal-count{width:30px;flex:none;text-align:right;font-size:13px;color:var(--pencil);font-family:'IBM Plex Mono',monospace}
 
@@ -265,8 +263,6 @@ input,select{font-family:inherit;font-size:16px}
 .session .date{font-size:14px;color:var(--pencil);flex:none}
 .session .detail{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 .kindbar{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:0}
-.kindbar.s{background:var(--hl)}
-.kindbar.t{background:var(--mint)}
 
 /* ---------- editor ---------- */
 .field{margin-bottom:8px}
@@ -277,7 +273,7 @@ input,select{font-family:inherit;font-size:16px}
 }
 .exedit{position:relative;padding:10px 12px}
 .exedit.grouped{border-left:3px solid var(--hl);margin-bottom:5px}
-.exedit .rowgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rowgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .exhead{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .exhead .exnum{font-size:13px;font-weight:700;color:var(--pencil);letter-spacing:.04em}
 .exhead .spacer{flex:1}
@@ -292,6 +288,80 @@ input,select{font-family:inherit;font-size:16px}
 .hint{font-size:13px;color:var(--pencil);margin:5px 0 0 28px}
 
 .empty{color:var(--pencil);text-align:center;padding:32px 8px;font-size:15px}
+
+/* ---------- stickgubbar ---------- */
+.fig{--figbg:var(--card);width:100%;height:auto;display:block}
+.fig .ln{stroke:var(--ink);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fig .hd{fill:var(--ink)}
+.fig .ho{fill:var(--figbg)}
+.fig .kb{stroke:var(--ink);stroke-width:3.5;fill:none;stroke-linecap:round}
+.fig .kbb{fill:var(--ink)}
+.fig .kbo{stroke:var(--figbg);stroke-width:7;fill:var(--figbg);stroke-linecap:round;stroke-linejoin:round}
+.fig .mo{stroke:var(--pencil);stroke-width:2.5;fill:none;stroke-dasharray:4 4;stroke-linecap:round}
+.fig .gr{stroke:var(--line);stroke-width:3;stroke-linecap:round}
+
+/* ---------- emom ---------- */
+.seg button.on.lav{background:var(--lav)}
+.seg.seg4 button{font-size:14px;padding:9px 2px}
+.emom-stage{
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 16px;margin-bottom:8px;text-align:center;
+}
+.emom-stage.go{animation:emomflash .7s ease-out}
+@keyframes emomflash{from{background:var(--lav-soft)}to{background:var(--card)}}
+.emom-fig{width:126px;margin:0 auto}
+.emom-name{font-size:25px;font-weight:700;margin:2px 0 0;letter-spacing:-.015em;line-height:1.15}
+.emom-reps{font-size:19px;font-weight:600;color:var(--pencil);margin:3px 0 4px}
+.ringwrap{position:relative;width:184px;height:184px;margin:6px auto 0}
+.ringwrap svg.ring{width:184px;height:184px;transform:rotate(-90deg);display:block}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:8}
+.ring-fg{fill:none;stroke:var(--lav);stroke-width:8;stroke-linecap:round}
+.ring-fg.warn{stroke:var(--danger)}
+.ringwrap .tv{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:46px;font-weight:600;letter-spacing:-.02em;
+}
+.ringwrap .tv.warn{color:var(--danger)}
+.ringwrap .tv.prep{font-size:60px}
+.emom-next{font-size:15px;color:var(--pencil);margin:12px 0 0}
+.emom-next b{color:var(--ink);font-weight:600}
+.emom-meta{font-size:14px;color:var(--pencil);text-align:center;margin:0 0 8px}
+.emom-meta b{color:var(--ink)}
+.emom-list{padding:4px 0}
+.emom-li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px}
+.emom-li.cur{background:var(--lav-soft)}
+.emom-li .n{width:22px;flex:none;font-size:13px;color:var(--pencil);font-family:'IBM Plex Mono',monospace}
+.emom-li .f{width:30px;flex:none}
+.emom-li .nm{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emom-li.cur .nm{font-weight:600}
+.emom-li .rp{font-size:14px;color:var(--pencil);font-family:'IBM Plex Mono',monospace}
+
+/* ---------- rapportrutnät ---------- */
+.rep-grid{display:grid;gap:5px;align-items:center}
+.rep-grid .hd2{font-size:12px;color:var(--pencil);text-align:center;font-weight:600}
+.rep-grid .nm{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:4px}
+.rc{height:40px;border-radius:9px;border:none;font-size:17px;line-height:1;font-weight:700}
+.rc.ok{background:var(--mint);color:var(--ink)}
+.rc.bad{background:#F3D3CB;color:var(--danger)}
+.rc.na{background:transparent;border:1.5px dashed var(--line);color:var(--line)}
+
+/* ---------- figurväljare ---------- */
+.figdlg{max-width:360px;max-height:74vh;overflow:auto}
+.figgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.figbtn{
+  border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:5px 3px 4px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.figbtn.on{border-color:var(--ink);background:var(--lav-soft)}
+.figbtn .fig{width:46px}
+.figbtn span{font-size:10px;color:var(--pencil);line-height:1.1;text-align:center}
+.figpick{
+  display:flex;align-items:center;gap:10px;margin-top:8px;
+  border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);
+  width:100%;
+}
+.figpick .fig{width:38px;flex:none}
+.figpick span{font-size:14px;color:var(--pencil)}
 
 .badge{
   display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;
@@ -332,13 +402,15 @@ const uid  = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' +
 
 const K = {
   T:'styrka.templates', S:'styrka.sessions', A:'styrka.active', R:'styrka.runs',
-  SEED:'styrka.seeded', SEED_ST:'styrka.seededStretch', SEED_RUN:'styrka.seededRuns'
+  SEED:'styrka.seeded', SEED_ST:'styrka.seededStretch', SEED_RUN:'styrka.seededRuns',
+  SEED_EM:'styrka.seededEmom'
 };
 const MAX_SS = 4;
 
 const getAll       = () => load(K.T, []);
 const getTemplates = () => getAll().filter(t => (t.kind || 'styrka') === 'styrka');
 const getStretches = () => getAll().filter(t => t.kind === 'stretch');
+const getEmoms     = () => getAll().filter(t => t.kind === 'emom');
 const getRuns      = () => load(K.R, []);
 const getSessions  = () => load(K.S, []);
 
@@ -382,6 +454,30 @@ function seedStretch(){
   mark(K.SEED_ST);
 }
 
+function seedEmom(){
+  if (load(K.SEED_EM, null) !== null || getEmoms().length) { mark(K.SEED_EM); return; }
+  const mk = (name, note, interval, rounds, exs) => ({
+    id:uid(), kind:'emom', name, note, interval, rounds,
+    exercises: exs.map(e => ({ id:uid(), name:e[0], reps:e[1], fig:e[2] }))
+  });
+  save(K.T, getAll().concat([
+    mk('Kettlebell EMOM 20', '5 stationer · 20 min', 60, 4, [
+      ['Swing', '15', 'swing'],
+      ['Goblet squat', '12', 'goblet'],
+      ['Clean & press vänster', '6', 'press'],
+      ['Clean & press höger', '6', 'press'],
+      ['Rodd', '10 /sida', 'row'],
+    ]),
+    mk('Kort EMOM 12', '4 stationer · 12 min', 60, 3, [
+      ['Swing', '20', 'swing'],
+      ['Thruster', '8', 'thruster'],
+      ['Högt drag', '10', 'highpull'],
+      ['Vila', '–', 'rest'],
+    ]),
+  ]));
+  mark(K.SEED_EM);
+}
+
 function seedRuns(){
   if (load(K.SEED_RUN, null) !== null || getRuns().length) { mark(K.SEED_RUN); return; }
   const wu = '15 min lugnt', cd = '10 min lugnt';
@@ -395,6 +491,196 @@ function seedRuns(){
     { id:uid(), name:'Långpass', type:'easy', reps:1, work:'90 min lugnt', rest:'', rounds:1, roundRest:'', warmup:'', cooldown:'', note:'Konversationstempo hela vägen.' },
   ]);
   mark(K.SEED_RUN);
+}
+
+/* ================= stickgubbar ================= */
+const FIG = {
+  swing: { label:'Swing', p:[
+    ['m','M 56 86 Q 76 76 80 54'],
+    ['l',46,40,78,47],
+    ['l',46,39,50,62],
+    ['l',50,62,43,78],['l',43,78,40,93],
+    ['l',50,62,58,78],['l',58,78,61,93],
+    ['h',42,28],
+    ['k',80,48],
+  ]},
+  goblet: { label:'Goblet squat', p:[
+    ['l',48,37,52,63],
+    ['l',48,41,35,50],
+    ['l',52,63,36,74],['l',36,74,33,92],
+    ['l',52,63,68,74],['l',68,74,71,92],
+    ['h',46,27],
+    ['k',33,51],
+  ]},
+  press: { label:'Press', p:[
+    ['l',47,39,50,64],
+    ['l',47,40,67,14],
+    ['l',47,42,36,57],
+    ['l',50,64,44,79],['l',44,79,42,93],
+    ['l',50,64,57,79],['l',57,79,59,93],
+    ['h',43,28],
+    ['k',68,12],
+  ]},
+  snatch: { label:'Snatch', p:[
+    ['m','M 50 80 Q 68 62 68 26'],
+    ['l',46,40,50,64],
+    ['l',46,41,65,12],
+    ['l',46,43,35,57],
+    ['l',50,64,42,80],['l',42,80,39,93],
+    ['l',50,64,59,80],['l',59,80,62,93],
+    ['h',42,29],
+    ['k',66,10],
+  ]},
+  row: { label:'Rodd', p:[
+    ['l',34,46,62,54],
+    ['l',35,48,26,64],
+    ['l',38,50,50,74],
+    ['l',62,54,64,74],['l',64,74,59,93],
+    ['l',62,54,71,73],['l',71,73,75,93],
+    ['h',26,40],
+    ['k',50,76],
+  ]},
+  halo: { label:'Halo', p:[
+    ['m','M 50 18 a 17 14 0 1 0 0.1 0'],
+    ['l',50,41,50,64],
+    ['l',51,43,65,32],
+    ['l',49,43,36,32],
+    ['l',50,64,44,80],['l',44,80,42,93],
+    ['l',50,64,56,80],['l',56,80,58,93],
+    ['h',50,31],
+    ['k',67,31],
+  ]},
+  getup: { label:'Get-up', p:[
+    ['g',14,93,90,93],
+    ['l',38,62,64,80],
+    ['l',40,64,55,30],
+    ['l',41,67,28,84],
+    ['l',64,80,75,68],['l',75,68,83,82],
+    ['l',64,80,86,89],
+    ['h',32,57],
+    ['k',56,28],
+  ]},
+  deadlift: { label:'Marklyft', p:[
+    ['l',40,44,64,52],
+    ['l',42,47,46,80],
+    ['l',64,52,61,74],['l',61,74,57,92],
+    ['l',64,52,70,74],['l',70,74,73,92],
+    ['h',32,37],
+    ['k',46,82],
+  ]},
+  lunge: { label:'Utfall', p:[
+    ['l',48,36,50,59],
+    ['l',48,39,34,49],
+    ['l',50,59,35,72],['l',35,72,33,91],
+    ['l',50,59,67,76],['l',67,76,78,90],
+    ['h',46,26],
+    ['k',32,50],
+  ]},
+  twist: { label:'Twist', p:[
+    ['g',14,91,90,91],
+    ['l',38,57,57,77],
+    ['l',40,59,62,57],
+    ['l',57,77,72,62],['l',72,62,80,76],
+    ['l',57,77,74,80],
+    ['h',32,50],
+    ['k',62,57],
+  ]},
+  thruster: { label:'Thruster', p:[
+    ['l',47,40,51,62],
+    ['l',47,41,61,14],
+    ['l',51,62,36,73],['l',36,73,33,92],
+    ['l',51,62,66,73],['l',66,73,69,92],
+    ['h',43,30],
+    ['k',62,12],
+  ]},
+  carry: { label:'Bärning', p:[
+    ['l',48,34,48,60],
+    ['l',45,37,32,65],
+    ['l',51,37,59,55],
+    ['l',48,60,38,76],['l',38,76,34,92],
+    ['l',48,60,60,78],['l',60,78,66,92],
+    ['h',48,25],
+    ['k',31,67],
+  ]},
+  highpull: { label:'High pull', p:[
+    ['m','M 58 80 Q 62 68 62 60'],
+    ['l',46,41,50,63],
+    ['l',46,42,66,35],['l',66,35,63,50],
+    ['l',50,63,44,79],['l',44,79,41,93],
+    ['l',50,63,58,79],['l',58,79,61,93],
+    ['h',42,30],
+    ['k',63,52],
+  ]},
+  squat: { label:'Knäböj', p:[
+    ['l',48,38,52,64],
+    ['l',48,40,72,45],
+    ['l',52,64,36,74],['l',36,74,33,92],
+    ['l',52,64,68,74],['l',68,74,71,92],
+    ['h',46,28],
+  ]},
+  plank: { label:'Planka', p:[
+    ['g',14,93,90,93],
+    ['l',34,62,74,76],
+    ['l',34,62,32,84],
+    ['l',74,76,84,88],
+    ['h',26,56],
+  ]},
+  pushup: { label:'Armhävning', p:[
+    ['g',14,93,90,93],
+    ['l',36,66,76,78],
+    ['l',36,66,34,86],
+    ['l',76,78,86,88],
+    ['h',28,60],
+  ]},
+  situp: { label:'Situps', p:[
+    ['g',14,91,90,91],
+    ['l',40,58,58,78],
+    ['l',42,60,33,47],
+    ['l',58,78,72,62],['l',72,62,80,78],
+    ['h',34,51],
+  ]},
+  burpee: { label:'Burpee', p:[
+    ['g',14,93,90,93],
+    ['l',50,42,52,62],
+    ['l',50,43,34,33],
+    ['l',50,43,66,33],
+    ['l',52,62,44,76],['l',44,76,41,86],
+    ['l',52,62,60,76],['l',60,76,63,86],
+    ['h',48,27],
+  ]},
+  rest: { label:'Vila', p:[
+    ['l',48,36,48,62],
+    ['l',46,40,34,50],['l',34,50,42,58],
+    ['l',50,40,62,50],['l',62,50,54,58],
+    ['l',48,62,42,78],['l',42,78,40,93],
+    ['l',48,62,54,78],['l',54,78,56,93],
+    ['h',48,27],
+  ]},
+  generic: { label:'Övning', p:[
+    ['l',48,36,48,62],
+    ['l',46,39,32,46],
+    ['l',50,39,64,46],
+    ['l',48,62,40,78],['l',40,78,37,93],
+    ['l',48,62,56,78],['l',56,78,59,93],
+    ['h',48,27],
+  ]},
+};
+function figSvg(key){
+  const f = FIG[key] || FIG.generic;
+  let under = '', over = '';
+  f.p.forEach(p => {
+    if (p[0]==='l') under += `<line class="ln" x1="${p[1]}" y1="${p[2]}" x2="${p[3]}" y2="${p[4]}"/>`;
+    else if (p[0]==='g') under += `<line class="gr" x1="${p[1]}" y1="${p[2]}" x2="${p[3]}" y2="${p[4]}"/>`;
+    else if (p[0]==='m') under += `<path class="mo" d="${p[1]}"/>`;
+    else if (p[0]==='h') over += `<circle class="ho" cx="${p[1]}" cy="${p[2]}" r="9.2"/><circle class="hd" cx="${p[1]}" cy="${p[2]}" r="7.5"/>`;
+    else if (p[0]==='k'){
+      const x = p[1], y = p[2];
+      const hdl = `M ${x-4.5} ${y-4} a 4.5 4 0 0 1 9 0`;
+      over += `<path class="kbo" d="${hdl}"/><circle class="kbo" cx="${x}" cy="${y+3}" r="6"/>`;
+      over += `<path class="kb" d="${hdl}"/><circle class="kbb" cx="${x}" cy="${y+3}" r="6"/>`;
+    }
+  });
+  return `<svg class="fig" viewBox="0 0 100 100">${under}${over}</svg>`;
 }
 
 /* ================= hjälpare ================= */
@@ -413,6 +699,23 @@ function isoWeek(d){
 }
 
 const isStretch = s => s.kind === 'stretch';
+const isEmom    = s => s.kind === 'emom';
+const kindOf    = s => s.kind === 'stretch' ? 't' : s.kind === 'emom' ? 'k' : 's';
+const KCOL = { s:'var(--hl)', t:'var(--mint)', k:'var(--lav)' };
+function dayFill(set){
+  const ks = ['s','t','k'].filter(x => set && set[x]);
+  if (!ks.length) return '';
+  if (ks.length === 1) return KCOL[ks[0]];
+  const step = 360 / ks.length;
+  return 'conic-gradient(from 135deg,' + ks.map((x,i) => KCOL[x] + ' ' + (i*step) + 'deg ' + ((i+1)*step) + 'deg').join(',') + ')';
+}
+const repsLabel = r => { r = String(r == null ? '' : r).trim(); return /^\d+$/.test(r) ? r + ' reps' : r; };
+const emomStations = t => (t.exercises.length * (t.rounds || 1));
+const emomMins     = t => Math.round(emomStations(t) * (t.interval || 60) / 60);
+function fmtClock(sec){
+  sec = Math.max(0, sec|0);
+  return Math.floor(sec/60) + ':' + String(sec%60).padStart(2,'0');
+}
 function lastSessionFor(tId){
   const s = getSessions().filter(x => x.tId === tId);
   return s.length ? s[s.length - 1] : null;
@@ -474,7 +777,14 @@ let modal = null;
 let homeTab = 'styrka';
 let editTab = 'styrka';
 let selectedWeek = null;   // {year, week} i kalendern
-let timer = null;          // {ei, si, left, handle}
+let timer = null;          // {ei, si, left, handle}  (stretch)
+let figPick = null;        // index på övning vars figur väljs
+let emomHandle = null;     // intervall-id för emom-loopen
+let emomIdx = -2;          // -2 = ej startad, -1 = förberedelse, 0.. = station
+let emomBeeped = {};
+let audioCtx = null;
+let wakeLock = null;
+const PREP = 10;           // sekunder nedräkning innan första stationen
 
 const $app = document.getElementById('app');
 function go(v){ view = v; stepKey = null; editError = null; stopTimer(); window.scrollTo(0,0); render(); }
@@ -502,6 +812,8 @@ function render(){
     if (view === 'home') renderHome();
     else if (view === 'run') renderRun();
     else if (view === 'stretch') renderStretchRun();
+    else if (view === 'emom') renderEmomRun();
+    else if (view === 'emomReport') renderEmomReport();
     else if (view === 'done') renderDone();
     else if (view === 'history') renderHistory();
     else if (view === 'week') renderWeek();
@@ -509,15 +821,20 @@ function render(){
     else if (view === 'edit') renderEdit();
     else if (view === 'editTemplate') renderEditTemplate();
     else if (view === 'editStretch') renderEditStretch();
+    else if (view === 'editEmom') renderEditEmom();
     else if (view === 'editRun') renderEditRun();
     renderModal();
+    renderFigPick();
   } catch(err){
     $app.innerHTML = `<div class="topbar"><h1>Hoppsan</h1></div>
       <div class="card"><p style="margin:0 0 12px">Något gick fel vid ritningen av vyn (${esc(err.message)}).</p>
       <button class="btn ghost" onclick="App.recover()">Rensa pågående pass och gå till start</button></div>`;
   }
 }
-function recover(){ active = null; save(K.A, null); modal = null; editDraft = null; runDraft = null; stopTimer(); go('home'); }
+function recover(){
+  active = null; save(K.A, null); modal = null; editDraft = null; runDraft = null; figPick = null;
+  stopTimer(); stopEmomLoop(); keepAwake(false); go('home');
+}
 
 /* ---------- hem ---------- */
 function renderHome(){
@@ -528,27 +845,28 @@ function renderHome(){
   const byDay = {};
   sessions.forEach(s => {
     const k = dayKey(s.start);
-    byDay[k] = byDay[k] || { s:false, t:false };
-    if (isStretch(s)) byDay[k].t = true; else byDay[k].s = true;
+    byDay[k] = byDay[k] || {};
+    byDay[k][kindOf(s)] = true;
   });
   let weekHtml = '', weekCount = 0;
   for (let i=0;i<7;i++){
     const d = new Date(mon); d.setDate(mon.getDate()+i);
     const key = localKey(d);
-    const e = byDay[key];
-    const cls = e ? (e.s && e.t ? 'b' : e.s ? 's' : 't') : '';
-    if (e) weekCount++;
-    weekHtml += `<div class="day${key === localKey(now) ? ' today' : ''}"><span class="lbl">${dayLabels[i]}</span><span class="dot ${cls}"></span></div>`;
+    const bg = dayFill(byDay[key]);
+    if (bg) weekCount++;
+    weekHtml += `<div class="day${key === localKey(now) ? ' today' : ''}"><span class="lbl">${dayLabels[i]}</span><span class="dot${bg ? ' done' : ''}"${bg ? ` style="background:${bg}"` : ''}></span></div>`;
   }
   const wkSessions = sessions.filter(s => { const d = new Date(s.start); return d >= mon; });
 
-  const list = homeTab === 'styrka' ? getTemplates() : getStretches();
+  const list = homeTab === 'styrka' ? getTemplates() : homeTab === 'emom' ? getEmoms() : getStretches();
   const cards = list.map(t => {
     const last = lastSessionFor(t.id);
     let meta;
     if (homeTab === 'styrka'){
       const ss = blocksOf(t.exercises).filter(b => b.items.length > 1).length;
       meta = `${t.exercises.length} övningar${ss ? ' · ' + ss + ' superset' : ''}`;
+    } else if (homeTab === 'emom'){
+      meta = `${t.exercises.length} stationer · ${t.rounds} varv · ${emomMins(t)} min`;
     } else {
       const secs = t.exercises.reduce((a,e) => a + (e.hold||0) * (e.perSide?2:1), 0);
       meta = `${t.exercises.length} hållningar · ca ${Math.round(secs/60)} min`;
@@ -556,7 +874,7 @@ function renderHome(){
     meta += `${t.note ? ' · ' + esc(t.note) : ''} · senast: ${last ? fmtDate(last.start) : 'aldrig'}`;
     return `<button class="card tcard" onclick="App.startRun('${t.id}')">
       <p class="name">${esc(t.name)}</p><span class="meta">${meta}</span></button>`;
-  }).join('') || `<div class="empty">Inga ${homeTab === 'styrka' ? 'styrkepass' : 'stretchpass'} ännu. Skapa under Redigera.</div>`;
+  }).join('') || `<div class="empty">Inga ${homeTab === 'styrka' ? 'styrkepass' : homeTab === 'emom' ? 'EMOM-pass' : 'stretchpass'} ännu. Skapa under Redigera.</div>`;
 
   const resume = active ? `<button class="btn" style="margin-bottom:12px" onclick="App.resume()">Fortsätt pågående pass – ${esc(active.name)}</button>` : '';
 
@@ -568,6 +886,7 @@ function renderHome(){
     <div class="section-label">Starta pass</div>
     <div class="seg">
       <button class="${homeTab==='styrka'?'on':''}" onclick="App.setHomeTab('styrka')">Styrka</button>
+      <button class="${homeTab==='emom'?'on lav':''}" onclick="App.setHomeTab('emom')">EMOM</button>
       <button class="${homeTab==='stretch'?'on mint':''}" onclick="App.setHomeTab('stretch')">Stretch</button>
     </div>
     ${cards}
@@ -590,16 +909,29 @@ function startRun(tId){
     return;
   }
   if (!active){
-    active = (t.kind === 'stretch')
-      ? { id:uid(), kind:'stretch', tId:t.id, name:t.name, start:new Date().toISOString(),
-          ex: t.exercises.map(e => ({ name:e.name, hold:e.hold, perSide:e.perSide, done: e.perSide ? [false,false] : [false] })) }
-      : { id:uid(), kind:'styrka', tId:t.id, name:t.name, start:new Date().toISOString(),
-          ex: t.exercises.map(e => ({ name:e.name, target:e.target, perSide:e.perSide, sg:e.sg || null, sets:Array(e.sets).fill(null) })) };
+    if (t.kind === 'emom'){
+      active = { id:uid(), kind:'emom', tId:t.id, name:t.name, start:new Date().toISOString(),
+        interval: t.interval || 60, rounds: t.rounds || 1,
+        ex: t.exercises.map(e => ({ name:e.name, reps:e.reps, fig:e.fig || 'generic' })),
+        startAt:null, pausedMs:0, pauseAt:null, stations:0, misses:[] };
+    } else if (t.kind === 'stretch'){
+      active = { id:uid(), kind:'stretch', tId:t.id, name:t.name, start:new Date().toISOString(),
+        ex: t.exercises.map(e => ({ name:e.name, hold:e.hold, perSide:e.perSide, done: e.perSide ? [false,false] : [false] })) };
+    } else {
+      active = { id:uid(), kind:'styrka', tId:t.id, name:t.name, start:new Date().toISOString(),
+        ex: t.exercises.map(e => ({ name:e.name, target:e.target, perSide:e.perSide, sg:e.sg || null, sets:Array(e.sets).fill(null) })) };
+    }
+    emomIdx = -2; emomBeeped = {};
     save(K.A, active);
   }
-  go(active.kind === 'stretch' ? 'stretch' : 'run');
+  go(viewForActive());
 }
-function resume(){ if (active) go(active.kind === 'stretch' ? 'stretch' : 'run'); }
+function viewForActive(){
+  if (!active) return 'home';
+  if (active.kind === 'emom') return active.end ? 'emomReport' : 'emom';
+  return active.kind === 'stretch' ? 'stretch' : 'run';
+}
+function resume(){ if (active) go(viewForActive()); }
 
 /* ---------- styrkepass ---------- */
 function nextTarget(ei, si){
@@ -775,8 +1107,275 @@ function toggleHold(ei, si){
   save(K.A, active); render();
 }
 
+
+/* ---------- emom: ljud, vibration, skärm ---------- */
+function initAudio(){
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch(e){ audioCtx = null; }
+}
+function beep(freq, ms, vol, delay){
+  if (!audioCtx) return;
+  try {
+    const t0 = audioCtx.currentTime + (delay || 0);
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + ms/1000);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t0); o.stop(t0 + ms/1000 + 0.03);
+  } catch(e){}
+}
+function vib(pattern){ try { if (navigator.vibrate) navigator.vibrate(pattern); } catch(e){} }
+function cue(what){
+  if (what === 'tick'){ beep(880, 130, .22); vib(70); }
+  else if (what === 'go'){ beep(1320, 430, .28); vib([130,70,130]); }
+  else if (what === 'end'){
+    beep(660, 220, .28, 0); beep(880, 220, .28, .24); beep(1320, 560, .3, .48);
+    vib([200,90,200,90,360]);
+  }
+}
+async function keepAwake(on){
+  try {
+    if (on){
+      if (!wakeLock && navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen');
+    } else if (wakeLock){ const w = wakeLock; wakeLock = null; await w.release(); }
+  } catch(e){ wakeLock = null; }
+}
+
+/* ---------- emom: tidsmotor ---------- */
+function emomElapsed(){
+  const a = active;
+  return (a.pauseAt || Date.now()) - a.startAt - a.pausedMs;
+}
+function emomState(){
+  const a = active;
+  const total = a.ex.length * a.rounds, iv = a.interval * 1000;
+  if (a.startAt == null) return { idle:true, total };
+  const el = emomElapsed();
+  if (el < 0) return { prep:true, total, left: Math.max(1, Math.ceil(-el/1000)), frac: Math.min(1, -el/(PREP*1000)) };
+  const idx = Math.floor(el / iv);
+  if (idx >= total) return { done:true, total };
+  const inSt = el - idx*iv;
+  return {
+    idx, total, ei: idx % a.ex.length, round: Math.floor(idx / a.ex.length),
+    left: Math.max(1, Math.ceil((iv - inSt)/1000)), frac: Math.max(0, 1 - inSt/iv)
+  };
+}
+function stopEmomLoop(){ if (emomHandle){ clearInterval(emomHandle); emomHandle = null; } }
+function ensureEmomLoop(){
+  if (emomHandle) return;
+  if (!active || active.kind !== 'emom' || active.end) return;
+  if (active.startAt == null || active.pauseAt) return;
+  emomHandle = setInterval(emomTick, 100);
+}
+function emomTick(){
+  if (!active || active.kind !== 'emom' || active.end){ stopEmomLoop(); return; }
+  const st = emomState();
+  if (st.done){ stopEmomLoop(); finishEmomPass(st.total); return; }
+  const cur = st.prep ? -1 : st.idx;
+  if (cur !== emomIdx){
+    const first = emomIdx === -2;
+    emomIdx = cur; emomBeeped = {};
+    if (!first && !st.prep) cue('go');
+    if (view === 'emom') render();
+    return;
+  }
+  if (st.left <= 3 && st.left >= 1 && !emomBeeped['t'+st.left]){
+    emomBeeped['t'+st.left] = true;
+    cue('tick');
+  }
+  if (view === 'emom') paintEmom(st);
+}
+function paintEmom(st){
+  const tv = document.getElementById('emomTv');
+  const rg = document.getElementById('emomRing');
+  if (!tv || !rg){ if (view === 'emom') render(); return; }
+  const warn = st.left <= 3;
+  tv.textContent = st.prep ? String(st.left) : fmtClock(st.left);
+  tv.className = 'tv' + (st.prep ? ' prep' : '') + (warn ? ' warn' : '');
+  rg.setAttribute('class', 'ring-fg' + (warn ? ' warn' : ''));
+  const C = 2 * Math.PI * 62;
+  rg.setAttribute('stroke-dashoffset', String(C * (1 - Math.max(0, Math.min(1, st.frac)))));
+}
+function startEmom(){
+  initAudio();
+  active.startAt = Date.now() + PREP*1000;
+  active.pausedMs = 0; active.pauseAt = null;
+  emomIdx = -2; emomBeeped = {};
+  save(K.A, active);
+  keepAwake(true);
+  stopEmomLoop(); ensureEmomLoop();
+  render();
+}
+function pauseEmom(){
+  if (!active || active.pauseAt) return;
+  active.pauseAt = Date.now();
+  save(K.A, active);
+  stopEmomLoop(); keepAwake(false); render();
+}
+function resumeEmom(){
+  if (!active || !active.pauseAt) return;
+  initAudio();
+  active.pausedMs += Date.now() - active.pauseAt;
+  active.pauseAt = null;
+  save(K.A, active);
+  keepAwake(true); ensureEmomLoop(); render();
+}
+function finishEmomPass(stations){
+  stopEmomLoop(); keepAwake(false);
+  cue('end');
+  active.stations = stations;
+  active.end = new Date().toISOString();
+  active.misses = (active.misses || []).filter(m => {
+    const parts = String(m).split(':');
+    return (+parts[1]) * active.ex.length + (+parts[0]) < stations;
+  });
+  save(K.A, active);
+  go('emomReport');
+}
+function finishEmomEarly(){
+  const st = emomState();
+  const done = st.done ? st.total : (st.prep || st.idle ? 0 : st.idx);
+  if (done === 0){
+    ask('Inga stationer klara än. Kasta passet?', 'Kasta passet', () => {
+      stopEmomLoop(); keepAwake(false);
+      active = null; save(K.A, null); go('home');
+    });
+    return;
+  }
+  ask('Avsluta passet efter ' + done + ' av ' + st.total + ' stationer?', 'Avsluta', () => finishEmomPass(done));
+}
+
+/* ---------- emom: körvy ---------- */
+function renderEmomRun(){
+  if (!active || active.kind !== 'emom') return go('home');
+  if (active.end) return go('emomReport');
+  ensureEmomLoop();
+  const a = active, st = emomState();
+  const C = 2 * Math.PI * 62;
+
+  if (st.idle){
+    const list = a.ex.map((e,i) => `<div class="emom-li">
+        <span class="n">${i+1}</span><span class="f">${figSvg(e.fig)}</span>
+        <span class="nm">${esc(e.name)}</span><span class="rp">${esc(e.reps || '')}</span></div>`).join('');
+    $app.innerHTML = `
+      <div class="topbar">
+        <button class="back" onclick="App.go('home')">‹</button>
+        <h1 style="font-size:20px">${esc(a.name)}</h1>
+      </div>
+      <p class="emom-meta"><b>${a.ex.length} stationer</b> · ${a.rounds} varv · ${fmtClock(a.interval)} per station · ${Math.round(a.ex.length*a.rounds*a.interval/60)} min</p>
+      <div class="card emom-list">${list}</div>
+      <button class="btn" onclick="App.startEmom()">Starta – ${PREP} s förberedelse</button>
+      <div style="height:10px"></div>
+      <button class="btn danger" onclick="App.abort()">Avbryt</button>
+      <p class="emom-meta" style="margin:14px 0 0">Håll ljudet på: appen piper de tre sista sekunderna och vid varje stationsbyte.</p>`;
+    return;
+  }
+
+  const paused = !!a.pauseAt;
+  const warn = st.left <= 3;
+  const ring = `<div class="ringwrap">
+      <svg class="ring" viewBox="0 0 140 140">
+        <circle class="ring-bg" cx="70" cy="70" r="62"/>
+        <circle id="emomRing" class="ring-fg${warn?' warn':''}" cx="70" cy="70" r="62"
+          stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(0,Math.min(1,st.frac)))).toFixed(1)}"/>
+      </svg>
+      <span id="emomTv" class="tv${st.prep?' prep':''}${warn?' warn':''}">${st.prep ? st.left : fmtClock(st.left)}</span>
+    </div>`;
+
+  let stage, sub;
+  if (st.prep){
+    stage = `<div class="emom-stage">
+        <p class="emom-name">Gör dig redo</p>
+        <p class="emom-reps">Först: ${esc(a.ex[0].name)} · ${esc(repsLabel(a.ex[0].reps))}</p>
+        ${ring}
+      </div>`;
+    sub = `<p class="emom-meta">${a.ex.length} stationer · ${a.rounds} varv</p>`;
+  } else {
+    const e = a.ex[st.ei];
+    const nx = a.ex[(st.ei + 1) % a.ex.length];
+    const lastOne = st.idx === st.total - 1;
+    stage = `<div class="emom-stage${warn?'':' go'}">
+        <div class="emom-fig">${figSvg(e.fig)}</div>
+        <p class="emom-name">${esc(e.name)}</p>
+        <p class="emom-reps">${esc(repsLabel(e.reps))}</p>
+        ${ring}
+        <p class="emom-next">${lastOne ? 'Sista stationen' : 'Sedan · <b>' + esc(nx.name) + '</b> ' + esc(nx.reps || '')}</p>
+      </div>`;
+    sub = `<p class="emom-meta">Varv <b>${st.round+1}</b> av ${a.rounds} · station <b>${st.idx+1}</b> av ${st.total} · ${fmtClock((st.total-st.idx-1)*a.interval + st.left)} kvar</p>`;
+  }
+
+  $app.innerHTML = `
+    <div class="topbar">
+      <button class="back" onclick="App.go('home')">‹</button>
+      <h1 style="font-size:20px">${esc(a.name)}</h1>
+      <span class="sub">${st.prep ? 'start' : (st.idx+1) + '/' + st.total}</span>
+    </div>
+    ${stage}
+    ${sub}
+    ${paused ? `<button class="btn" onclick="App.resumeEmom()">Fortsätt</button>`
+             : `<button class="btn ghost" onclick="App.pauseEmom()">Pausa</button>`}
+    <div style="height:10px"></div>
+    <button class="btn danger" onclick="App.finishEmomEarly()">Avsluta passet</button>`;
+}
+
+/* ---------- emom: rapport ---------- */
+const missKey = (ei, round) => ei + ':' + round;
+function toggleMiss(ei, round){
+  const k = missKey(ei, round);
+  const m = active.misses || (active.misses = []);
+  const i = m.indexOf(k);
+  if (i === -1) m.push(k); else m.splice(i,1);
+  save(K.A, active);
+  render();
+}
+function renderEmomReport(){
+  if (!active || active.kind !== 'emom' || !active.end) return go('home');
+  const a = active, n = a.ex.length, stations = a.stations || 0;
+  const misses = a.misses || [];
+  const cols = `minmax(0,1fr) repeat(${a.rounds}, minmax(26px,38px))`;
+  let grid = `<div class="hd2" style="text-align:left">varv</div>` + Array.from({length:a.rounds}, (_,r) => `<div class="hd2">${r+1}</div>`).join('');
+  a.ex.forEach((e, ei) => {
+    grid += `<div class="nm">${esc(e.name)}</div>`;
+    for (let r=0;r<a.rounds;r++){
+      const station = r * n + ei;
+      if (station >= stations){ grid += `<button class="rc na" disabled>·</button>`; continue; }
+      const bad = misses.indexOf(missKey(ei,r)) !== -1;
+      grid += `<button class="rc ${bad?'bad':'ok'}" onclick="App.toggleMiss(${ei},${r})">${bad?'✕':'✓'}</button>`;
+    }
+  });
+  const mins = Math.max(1, Math.round((new Date(a.end) - new Date(a.start))/60000));
+  $app.innerHTML = `
+    <div class="topbar"><h1><span class="hl-underline lav">Hur gick det?</span></h1></div>
+    <p class="emom-meta" style="text-align:left;margin:0 0 10px">${esc(a.name)} · ${stations} stationer · ${mins} min.
+      Allt är bockat som klarat – tryck på rutorna där du inte orkade alla reps.</p>
+    <div class="card">
+      <div class="rep-grid" style="grid-template-columns:${cols}">${grid}</div>
+    </div>
+    <button class="btn" onclick="App.saveEmom()">Spara passet</button>
+    <div style="height:10px"></div>
+    <button class="btn danger" onclick="App.discardEmom()">Kasta passet</button>`;
+}
+function saveEmom(){
+  save(K.S, getSessions().concat([active]));
+  lastSummary = { session: active, prevTotal: null };
+  active = null; save(K.A, null);
+  go('done');
+}
+function discardEmom(){
+  ask('Kasta passet utan att spara?', 'Kasta passet', () => {
+    active = null; save(K.A, null); go('home');
+  });
+}
+
 /* ---------- avsluta ---------- */
 function finish(){
+  if (active && active.kind === 'emom') return finishEmomEarly();
   if (doneCount(active) === 0){
     ask('Inget loggat. Kasta passet?', 'Kasta passet', () => {
       active = null; save(K.A, null); stopTimer(); go('home');
@@ -793,21 +1392,47 @@ function finish(){
 }
 function abort(){
   ask('Kasta hela passet utan att spara?', 'Kasta passet', () => {
-    active = null; save(K.A, null); stopTimer(); go('home');
+    active = null; save(K.A, null); stopTimer(); stopEmomLoop(); keepAwake(false); go('home');
   });
 }
 
 /* ---------- sammanfattning ---------- */
-const summaryRows = s => isStretch(s)
-  ? s.ex.map(e => `<div class="summary-ex"><span>${esc(e.name)}</span><span class="reps">${e.done.map(d => d ? '✓' : '·').join(' ')}</span></div>`).join('')
-  : s.ex.map(e => `<div class="summary-ex"><span>${e.sg ? '<span class="sstag">⇄ </span>' : ''}${esc(e.name)}</span><span class="reps">${e.sets.map(v => v ?? '·').join(' / ')}</span></div>`).join('');
+function summaryRows(s){
+  if (isEmom(s)){
+    const n = s.ex.length, stations = s.stations || 0, misses = s.misses || [];
+    return s.ex.map((e, ei) => {
+      let marks = '';
+      for (let r=0;r<s.rounds;r++){
+        const station = r*n + ei;
+        marks += station >= stations ? '· ' : (misses.indexOf(ei + ':' + r) !== -1 ? '✕ ' : '✓ ');
+      }
+      return `<div class="summary-ex"><span>${esc(e.name)}${e.reps ? ' · ' + esc(e.reps) : ''}</span><span class="reps">${marks.trim()}</span></div>`;
+    }).join('');
+  }
+  if (isStretch(s)) return s.ex.map(e => `<div class="summary-ex"><span>${esc(e.name)}</span><span class="reps">${e.done.map(d => d ? '✓' : '·').join(' ')}</span></div>`).join('');
+  return s.ex.map(e => `<div class="summary-ex"><span>${e.sg ? '<span class="sstag">⇄ </span>' : ''}${esc(e.name)}</span><span class="reps">${e.sets.map(v => v ?? '·').join(' / ')}</span></div>`).join('');
+}
+function sessionMeta(s){
+  if (isEmom(s)){
+    const m = (s.misses || []).length;
+    return `${s.stations || 0} stationer · ${Math.round((s.stations||0)*(s.interval||60)/60)} min${m ? ' · ' + m + (m===1 ? ' miss' : ' missar') : ' · allt klart'}`;
+  }
+  if (isStretch(s)) return `${holdsDone(s)} hållningar · ${fmtMin(holdSecs(s))}`;
+  return `${totalReps(s)} reps · ${setsLogged(s)} set`;
+}
 
 function renderDone(){
   if (!lastSummary) return go('home');
   const s = lastSummary.session;
   const mins = s.end ? Math.max(1, Math.round((new Date(s.end) - new Date(s.start)) / 60000)) : null;
   let big, diff;
-  if (isStretch(s)){
+  if (isEmom(s)){
+    const m = (s.misses || []).length, tot = s.stations || 0;
+    big = `<p class="bignum">${tot} <span style="font-size:18px;font-weight:400">av ${s.ex.length * s.rounds} stationer</span></p>`;
+    diff = m === 0
+      ? `<span class="diff up">Alla reps klarade</span>`
+      : `<span class="diff">${m} ${m === 1 ? 'station' : 'stationer'} där du inte tog alla reps</span>`;
+  } else if (isStretch(s)){
     big = `<p class="bignum">${holdsDone(s)} <span style="font-size:18px;font-weight:400">av ${holdsTotal(s)} hållningar</span></p>`;
     diff = `<span class="diff">${fmtMin(holdSecs(s))} stretchat</span>`;
   } else {
@@ -821,7 +1446,7 @@ function renderDone(){
     } else diff = `<span class="diff">Första passet med den här mallen – nu finns det en baslinje.</span>`;
   }
   $app.innerHTML = `
-    <div class="topbar"><h1><span class="hl-underline${isStretch(s) ? ' mint' : ''}">Klart!</span></h1></div>
+    <div class="topbar"><h1><span class="hl-underline${isEmom(s) ? ' lav' : isStretch(s) ? ' mint' : ''}">Klart!</span></h1></div>
     <div class="card">
       <p class="exmeta" style="margin:0">${esc(s.name)} · ${fmtDate(s.start)}${mins ? ' · ' + mins + ' min' : ''}</p>
       ${big}${diff}
@@ -859,9 +1484,9 @@ function renderHistory(){
   const byDay = {};
   sessions.forEach(s => {
     const k = dayKey(s.start);
-    byDay[k] = byDay[k] || { s:false, t:false, n:0 };
+    byDay[k] = byDay[k] || { n:0 };
     byDay[k].n++;
-    if (isStretch(s)) byDay[k].t = true; else byDay[k].s = true;
+    byDay[k][kindOf(s)] = true;
   });
 
   const now = new Date(); now.setHours(0,0,0,0);
@@ -879,10 +1504,10 @@ function renderHistory(){
     for (let i=0;i<7;i++){
       const d = new Date(cursor); d.setDate(cursor.getDate()+i);
       const e = byDay[localKey(d)];
-      const cls = e ? (e.s && e.t ? 'b' : e.s ? 's' : 't') : '';
+      const bg = dayFill(e);
       if (e) count += e.n;
       const future = d > now;
-      cells += `<span class="cal-dot ${cls}${future ? ' future' : ''}${localKey(d) === localKey(now) ? ' today' : ''}"></span>`;
+      cells += `<span class="cal-dot${bg ? ' done' : ''}${future ? ' future' : ''}${localKey(d) === localKey(now) ? ' today' : ''}"${bg ? ` style="background:${bg}"` : ''}></span>`;
     }
     rows.push(`<div class="card calrow" style="cursor:pointer" onclick="App.openWeek(${w.year},${w.week})">
       <div class="cal-left"><b>v. ${w.week}</b><span>${weekRange(cursor)}</span></div>
@@ -914,30 +1539,30 @@ function renderWeek(){
     .sort((a,b) => new Date(b.start) - new Date(a.start));
 
   const cards = list.map(s => {
-    const meta = isStretch(s)
-      ? `${holdsDone(s)} hållningar · ${fmtMin(holdSecs(s))}`
-      : `${totalReps(s)} reps · ${setsLogged(s)} set`;
+    const meta = sessionMeta(s);
     const detail = openSessions[s.id] ? `<div class="detail">
         ${summaryRows(s)}
         <div style="height:8px"></div>
         <button class="btn danger" style="padding:9px" onclick="event.stopPropagation();App.deleteSession('${s.id}')">Ta bort passet</button>
       </div>` : '';
     return `<div class="card session" style="cursor:pointer" onclick="App.toggleSession('${s.id}')">
-      <div class="top"><b><span class="kindbar ${isStretch(s)?'t':'s'}"></span>${esc(s.name)}</b><span class="date">${fmtDate(s.start)}</span></div>
+      <div class="top"><b><span class="kindbar" style="background:${KCOL[kindOf(s)]}"></span>${esc(s.name)}</b><span class="date">${fmtDate(s.start)}</span></div>
       <span style="font-size:14px;color:var(--pencil)">${meta}</span>
       ${detail}
     </div>`;
   }).join('') || `<div class="empty">Inga pass den här veckan.</div>`;
 
-  const styrka = list.filter(s => !isStretch(s)).length;
-  const stretch = list.length - styrka;
+  const counts = { s:0, k:0, t:0 };
+  list.forEach(s => counts[kindOf(s)]++);
+  const label = [[counts.s,'styrka'],[counts.k,'EMOM'],[counts.t,'stretch']]
+    .filter(x => x[0]).map(x => x[0] + ' ' + x[1]).join(', ');
   $app.innerHTML = `
     <div class="topbar">
       <button class="back" onclick="App.go('history')">‹</button>
       <h1 style="font-size:22px">v. ${week}</h1>
       <span class="sub">${weekRange(mon)}</span>
     </div>
-    <p class="weekcount" style="margin-bottom:10px">${list.length} pass${list.length ? ` · ${styrka} styrka, ${stretch} stretch` : ''}</p>
+    <p class="weekcount" style="margin-bottom:10px">${list.length} pass${label ? ' · ' + label : ''}</p>
     ${cards}`;
 }
 function toggleSession(id){ openSessions[id] = !openSessions[id]; render(); }
@@ -979,24 +1604,28 @@ function renderEdit(){
     html = (getRuns().map(r => runCard(r, true)).join('') || `<div class="empty">Inga löppass.</div>`)
       + `<button class="btn ghost" onclick="App.editRun(null)">+ Nytt löppass</button>`;
   } else {
-    const list = editTab === 'styrka' ? getTemplates() : getStretches();
+    const fn = editTab === 'styrka' ? 'editTemplate' : editTab === 'emom' ? 'editEmom' : 'editStretch';
+    const list = editTab === 'styrka' ? getTemplates() : editTab === 'emom' ? getEmoms() : getStretches();
     html = (list.map(t => {
       let meta;
       if (editTab === 'styrka'){
         const ss = blocksOf(t.exercises).filter(b => b.items.length > 1).length;
         meta = `${t.exercises.length} övningar${ss ? ' · ' + ss + ' superset' : ''}`;
+      } else if (editTab === 'emom'){
+        meta = `${t.exercises.length} stationer · ${t.rounds} varv · ${emomMins(t)} min`;
       } else {
         meta = `${t.exercises.length} hållningar`;
       }
-      return `<button class="card tcard" onclick="App.${editTab==='styrka'?'editTemplate':'editStretch'}('${t.id}')">
+      return `<button class="card tcard" onclick="App.${fn}('${t.id}')">
         <p class="name">${esc(t.name)}</p><span class="meta">${meta} · tryck för att redigera</span></button>`;
     }).join('') || `<div class="empty">Inga mallar.</div>`)
-      + `<button class="btn ghost" onclick="App.${editTab==='styrka'?'editTemplate':'editStretch'}(null)">+ Ny mall</button>`;
+      + `<button class="btn ghost" onclick="App.${fn}(null)">+ Ny mall</button>`;
   }
   $app.innerHTML = `
     <div class="topbar"><button class="back" onclick="App.go('home')">‹</button><h1>Redigera</h1></div>
-    <div class="seg">
+    <div class="seg seg4">
       <button class="${editTab==='styrka'?'on':''}" onclick="App.setEditTab('styrka')">Styrka</button>
+      <button class="${editTab==='emom'?'on lav':''}" onclick="App.setEditTab('emom')">EMOM</button>
       <button class="${editTab==='stretch'?'on mint':''}" onclick="App.setEditTab('stretch')">Stretch</button>
       <button class="${editTab==='run'?'on sky':''}" onclick="App.setEditTab('run')">Löpning</button>
     </div>
@@ -1155,23 +1784,27 @@ function draftEx(i, f, v){
   if (f === 'perSide' && editDraft.kind === 'stretch') render();
 }
 function addEx(){
-  editDraft.exercises.push(editDraft.kind === 'stretch'
-    ? { id:uid(), name:'', hold:45, perSide:true }
-    : { id:uid(), name:'', sets:3, target:'8–10', perSide:false, sg:null });
+  const k = editDraft.kind;
+  editDraft.exercises.push(
+    k === 'stretch' ? { id:uid(), name:'', hold:45, perSide:true } :
+    k === 'emom'    ? { id:uid(), name:'', reps:'', fig:'generic' } :
+                      { id:uid(), name:'', sets:3, target:'8–10', perSide:false, sg:null });
   render();
+}
+function draftNum(f, v, lo, hi){
+  editDraft[f] = Math.max(lo, Math.min(hi, parseInt(v) || lo));
+  editError = null; render();
 }
 function removeEx(i){
   editDraft.exercises.splice(i,1);
-  if (editDraft.kind !== 'stretch') normalizeGroups();
+  if (editDraft.kind === 'styrka') normalizeGroups();
   render();
 }
 function moveEx(i, d){
   const a = editDraft.exercises;
   const j = i + d;
   if (j < 0 || j >= a.length) return;
-  if (editDraft.kind !== 'stretch' && a[i].sg && a[i].sg === a[j].sg){
-    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
-  } else if (editDraft.kind === 'stretch'){
+  if (editDraft.kind !== 'styrka' || (a[i].sg && a[i].sg === a[j].sg)){
     const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
   } else {
     const blocks = blocksOf(a);
@@ -1182,33 +1815,106 @@ function moveEx(i, d){
     const tmp = arr[bi]; arr[bi] = arr[bj]; arr[bj] = tmp;
     editDraft.exercises = [].concat.apply([], arr);
   }
-  if (editDraft.kind !== 'stretch') normalizeGroups();
+  if (editDraft.kind === 'styrka') normalizeGroups();
   render();
 }
 function saveTemplate(){
   const t = editDraft;
   const kept = t.exercises.filter(e => e.name.trim());
   if (!t.name.trim()){ editError = 'Ge mallen ett namn.'; render(); return; }
-  if (!kept.length){ editError = t.kind === 'stretch' ? 'Lägg till minst en stretch med namn.' : 'Lägg till minst en övning med namn.'; render(); return; }
+  if (!kept.length){ editError = t.kind === 'stretch' ? 'Lägg till minst en stretch med namn.' : t.kind === 'emom' ? 'Lägg till minst en station med namn.' : 'Lägg till minst en övning med namn.'; render(); return; }
   t.exercises = kept;
-  if (t.kind !== 'stretch') normalizeGroups();
+  if (t.kind === 'styrka') normalizeGroups();
   const isNew = !!t.isNew;
   delete t.isNew;
   const all = getAll();
   const idx = all.findIndex(x => x.id === t.id);
   if (idx === -1) all.push(t); else all[idx] = t;
   save(K.T, all);
-  const tab = t.kind === 'stretch' ? 'stretch' : 'styrka';
+  const tab = t.kind === 'stretch' ? 'stretch' : t.kind === 'emom' ? 'emom' : 'styrka';
   editDraft = null;
   setEditTab(tab);
 }
 function deleteTemplate(){
   ask('Ta bort mallen? Historiken för redan körda pass finns kvar.', 'Ta bort mallen', () => {
-    const tab = editDraft.kind === 'stretch' ? 'stretch' : 'styrka';
+    const tab = editDraft.kind === 'stretch' ? 'stretch' : editDraft.kind === 'emom' ? 'emom' : 'styrka';
     save(K.T, getAll().filter(x => x.id !== editDraft.id));
     editDraft = null;
     setEditTab(tab);
   });
+}
+
+/* ---------- redigera emom-mall ---------- */
+function editEmom(id){
+  if (id) editDraft = JSON.parse(JSON.stringify(getAll().find(x => x.id === id)));
+  else editDraft = { id:uid(), kind:'emom', name:'', note:'', interval:60, rounds:4,
+    exercises:[{ id:uid(), name:'', reps:'', fig:'swing' }], isNew:true };
+  editDraft.exercises.forEach(e => { if (!e.fig) e.fig = 'generic'; });
+  go('editEmom');
+}
+function renderEditEmom(){
+  const t = editDraft;
+  if (!t) return go('edit');
+  const a = t.exercises;
+  const exs = a.map((e, i) => `
+    <div class="card exedit">
+      ${exHead(i, a.length)}
+      <div class="rowgrid">
+        <div class="field" style="margin:0"><label>Station</label>
+          <input type="text" value="${esc(e.name)}" placeholder="t.ex. Swing" oninput="App.draftEx(${i},'name',this.value)"></div>
+        <div class="field" style="margin:0"><label>Reps</label>
+          <input type="text" value="${esc(e.reps || '')}" placeholder="15" oninput="App.draftEx(${i},'reps',this.value)"></div>
+      </div>
+      <button class="figpick" onclick="App.openFigPick(${i})">
+        ${figSvg(e.fig)}<span>${esc((FIG[e.fig] || FIG.generic).label)} · tryck för att byta figur</span>
+      </button>
+    </div>`).join('');
+
+  const stations = a.length * (t.rounds || 1);
+  const mins = Math.round(stations * (t.interval || 60) / 60);
+  $app.innerHTML = `
+    <div class="topbar"><button class="back" onclick="App.setEditTab('emom')">‹</button><h1>${t.isNew ? 'Nytt EMOM-pass' : 'Redigera'}</h1></div>
+    <div class="card">
+      <div class="field"><label>Namn</label>
+        <input type="text" value="${esc(t.name)}" placeholder="t.ex. Kettlebell EMOM 20" oninput="App.draftField('name',this.value)"></div>
+      <div class="field"><label>Notering</label>
+        <input type="text" value="${esc(t.note||'')}" placeholder="t.ex. 16 kg" oninput="App.draftField('note',this.value)"></div>
+      <div class="rowgrid">
+        <div class="field" style="margin:0"><label>Sekunder per station</label>
+          <input type="number" min="15" max="300" step="5" value="${t.interval}" onchange="App.draftNum('interval',this.value,15,300)"></div>
+        <div class="field" style="margin:0"><label>Antal varv</label>
+          <input type="number" min="1" max="20" value="${t.rounds}" onchange="App.draftNum('rounds',this.value,1,20)"></div>
+      </div>
+    </div>
+    <p class="emom-meta" style="text-align:left;margin:0 2px 4px">${a.length} stationer × ${t.rounds} varv × ${t.interval} s = <b>${mins} min</b></p>
+    <div class="section-label">Stationer</div>
+    ${exs}
+    <button class="btn ghost" onclick="App.addEx()">+ Lägg till station</button>
+    ${editError ? `<p style="color:var(--danger);font-size:15px;margin:14px 2px 0">${esc(editError)}</p>` : ''}
+    <div style="height:20px"></div>
+    <button class="btn" onclick="App.saveTemplate()">Spara mall</button>
+    ${t.isNew ? '' : `<div style="height:10px"></div><button class="btn danger" onclick="App.deleteTemplate()">Ta bort hela mallen</button>`}`;
+}
+
+/* ---------- figurväljare ---------- */
+function openFigPick(i){ figPick = i; render(); }
+function closeFigPick(){ figPick = null; render(); }
+function chooseFig(key){
+  if (figPick != null && editDraft && editDraft.exercises[figPick]) editDraft.exercises[figPick].fig = key;
+  figPick = null; render();
+}
+function renderFigPick(){
+  if (figPick == null || !editDraft || !editDraft.exercises[figPick]) return;
+  const cur = editDraft.exercises[figPick].fig;
+  const grid = Object.keys(FIG).map(k =>
+    `<button class="figbtn${cur === k ? ' on' : ''}" onclick="App.chooseFig('${k}')">${figSvg(k)}<span>${esc(FIG[k].label)}</span></button>`).join('');
+  $app.insertAdjacentHTML('beforeend', `
+    <div class="overlay" onclick="App.closeFigPick()">
+      <div class="dialog figdlg" onclick="event.stopPropagation()">
+        <p style="margin:0 0 10px;font-size:15px;color:var(--pencil)">Välj figur</p>
+        <div class="figgrid">${grid}</div>
+      </div>
+    </div>`);
 }
 
 /* ---------- redigera löppass ---------- */
@@ -1299,9 +2005,19 @@ function deleteRun(){
 /* ================= init ================= */
 window.App = { go, setHomeTab, setEditTab, startRun, resume, tapSet, adj, clearSet, nextSet,
   tapHold, toggleHold, finish, abort, toggleSession, deleteSession, openWeek,
-  editTemplate, editStretch, editRun, draftField, draftEx, draftRun, draftRunRe,
+  editTemplate, editStretch, editEmom, editRun, draftField, draftEx, draftNum, draftRun, draftRunRe,
   addEx, removeEx, moveEx, toggleLink, saveTemplate, deleteTemplate, saveRun, deleteRun,
+  startEmom, pauseEmom, resumeEmom, finishEmomEarly, toggleMiss, saveEmom, discardEmom,
+  openFigPick, closeFigPick, chooseFig,
   modalYes, modalNo, recover };
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (active && active.kind === 'emom' && !active.end && active.startAt != null && !active.pauseAt){
+    keepAwake(true); ensureEmomLoop();
+    if (view === 'emom') render();
+  }
+});
 
 /* migrering: äldre mallar saknar kind */
 (function migrate(){
@@ -1311,7 +2027,7 @@ window.App = { go, setHomeTab, setEditTab, startRun, resume, tapSet, adj, clearS
   if (dirty) save(K.T, all);
 })();
 
-seedStrength(); seedStretch(); seedRuns();
+seedStrength(); seedStretch(); seedEmom(); seedRuns();
 render();
 
 if ('serviceWorker' in navigator){

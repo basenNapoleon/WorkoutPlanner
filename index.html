@@ -2096,7 +2096,7 @@ function renderLib(){
       lista += `<div class="libcat" data-c="${esc(kat)}">${esc(kat)}</div>`;
       OVN.filter(o => o.k === kat).forEach(o => {
         const nyckel = esc((o.n + ' ' + o.k + ' ' + o.u).toLowerCase());
-        lista += `<button class="libitem" data-c="${esc(kat)}" data-k="${nyckel}" onclick="App.libOpen(${JSON.stringify(o.n)})">
+        lista += `<button class="libitem" data-c="${esc(kat)}" data-k="${nyckel}" onclick="App.libOpen(${esc(JSON.stringify(o.n))})">
           ${figSVG(o.n, {small:true})}
           <span class="nm">${esc(o.n)}<span class="ut">${esc(o.u)}</span></span>
           <span class="ch">›</span></button>`;

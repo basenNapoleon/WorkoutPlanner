@@ -290,15 +290,45 @@ input,select{font-family:inherit;font-size:16px}
 .empty{color:var(--pencil);text-align:center;padding:32px 8px;font-size:15px}
 
 /* ---------- stickgubbar ---------- */
-.fig{--figbg:var(--card);width:100%;height:auto;display:block}
-.fig .ln{stroke:var(--ink);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.fig .hd{fill:var(--ink)}
-.fig .ho{fill:var(--figbg)}
-.fig .kb{stroke:var(--ink);stroke-width:3.5;fill:none;stroke-linecap:round}
-.fig .kbb{fill:var(--ink)}
-.fig .kbo{stroke:var(--figbg);stroke-width:7;fill:var(--figbg);stroke-linecap:round;stroke-linejoin:round}
-.fig .mo{stroke:var(--pencil);stroke-width:2.5;fill:none;stroke-dasharray:4 4;stroke-linecap:round}
-.fig .gr{stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.figbox{display:flex;align-items:center;justify-content:center;gap:2px;--figbg:var(--card)}
+.figbox .fig{width:calc(50% - 7px);height:auto;display:block}
+.figbox.liten{width:62px;gap:0}
+.figbox.liten .fig{width:100%}
+.figpil{color:var(--pencil);font-size:14px;flex:none}
+.fig line{stroke-linecap:round;stroke-width:5.5;fill:none}
+.fig .fkropp{stroke:var(--ink)}
+.fig .fbak{stroke:var(--pencil)}
+.fig .fhuvud{fill:var(--ink)}
+.fig .fhalo,.fig .fhalo2{fill:var(--figbg);stroke:var(--figbg);stroke-width:5}
+.fig .fvikt{fill:var(--hl);stroke:var(--ink);stroke-width:2.5}
+.fig .fvikt-l{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.fig .fgolv{stroke:var(--line);stroke-width:2.5}
+.fig .fprop{fill:var(--line)}
+.fig .fband{stroke:var(--pencil);stroke-width:2.5;stroke-dasharray:5 4}
+
+/* ---------- övningsbibliotek ---------- */
+.libdlg{max-width:380px;max-height:82vh;overflow:auto;padding:16px}
+.libsok{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--paper);color:var(--ink)}
+.libcat{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pencil);margin:12px 2px 5px}
+.libitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:none;border-bottom:1px dashed var(--line);padding:6px 2px}
+.libitem:last-child{border-bottom:none}
+.libitem .nm{flex:1;font-size:15px;line-height:1.2}
+.libitem .ut{display:block;font-size:12px;color:var(--pencil)}
+.libitem .ch{color:var(--pencil);font-size:16px}
+.libhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.libhead .bk{border:1.5px solid var(--line);background:var(--card);border-radius:9px;width:34px;height:34px;font-size:17px;color:var(--ink);flex:none}
+.libhead h3{margin:0;font-size:18px;font-weight:600;flex:1;line-height:1.2}
+.libmeta{font-size:13px;color:var(--pencil);margin:0 0 10px}
+.libsec{margin-top:12px}
+.libsec h4{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--pencil)}
+.libsec p{margin:0;font-size:15px;line-height:1.45}
+.libfig{background:var(--paper);border-radius:12px;padding:6px;margin-bottom:10px}
+.libfig .figbox{--figbg:var(--paper)}
+.libbtn{display:flex;align-items:center;gap:9px;width:100%;margin-top:8px;
+  border:1.5px solid var(--line);border-radius:10px;padding:5px 10px;background:var(--card)}
+.libbtn .figbox{flex:none;width:56px}
+.libuse{position:sticky;bottom:-16px;background:var(--card);padding:12px 0 0;margin-top:14px}
+.libbtn span{font-size:14px;color:var(--pencil);text-align:left;line-height:1.2}
 
 /* ---------- emom ---------- */
 .seg button.on.lav{background:var(--lav)}
@@ -344,33 +374,6 @@ input,select{font-family:inherit;font-size:16px}
 .rc.ok{background:var(--mint);color:var(--ink)}
 .rc.bad{background:#F3D3CB;color:var(--danger)}
 .rc.na{background:transparent;border:1.5px dashed var(--line);color:var(--line)}
-
-/* ---------- figurväljare ---------- */
-.figdlg{max-width:360px;max-height:74vh;overflow:auto}
-.figgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.figbtn{
-  border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:5px 3px 4px;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-}
-.figbtn.on{border-color:var(--ink);background:var(--lav-soft)}
-.figbtn .fig{width:46px}
-.figbtn span{font-size:10px;color:var(--pencil);line-height:1.1;text-align:center}
-.figpick{
-  display:flex;align-items:center;gap:10px;margin-top:8px;
-  border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);
-  width:100%;
-}
-.figpick .fig{width:38px;flex:none}
-.figpick span{font-size:14px;color:var(--pencil)}
-
-.badge{
-  display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;
-  color:var(--ink);background:var(--hl-soft);border-radius:6px;padding:2px 7px;
-  vertical-align:middle;
-}
-.badge.mint{background:var(--mint-soft)}
-.badge.sky{background:var(--sky-soft)}
-.exname .badge{margin-left:7px}
 
 /* ---------- in-app-dialog ---------- */
 .overlay{
@@ -462,17 +465,17 @@ function seedEmom(){
   });
   save(K.T, getAll().concat([
     mk('Kettlebell EMOM 20', '5 stationer · 20 min', 60, 4, [
-      ['Swing', '15', 'swing'],
-      ['Goblet squat', '12', 'goblet'],
-      ['Clean & press vänster', '6', 'press'],
-      ['Clean & press höger', '6', 'press'],
-      ['Rodd', '10 /sida', 'row'],
+      ['Kettlebell-swing', '15', 'Kettlebell-swing'],
+      ['Goblet squat', '12', 'Goblet squat'],
+      ['Clean & press vänster', '6', 'Clean & press'],
+      ['Clean & press höger', '6', 'Clean & press'],
+      ['Rodd', '10 /sida', 'Rodd'],
     ]),
     mk('Kort EMOM 12', '4 stationer · 12 min', 60, 3, [
-      ['Swing', '20', 'swing'],
-      ['Thruster', '8', 'thruster'],
-      ['Högt drag', '10', 'highpull'],
-      ['Vila', '–', 'rest'],
+      ['Kettlebell-swing', '20', 'Kettlebell-swing'],
+      ['Thruster', '8', 'Thruster'],
+      ['Högt drag', '10', 'Högt drag'],
+      ['Vila', '–', 'Vila'],
     ]),
   ]));
   mark(K.SEED_EM);
@@ -494,194 +497,337 @@ function seedRuns(){
 }
 
 /* ================= stickgubbar ================= */
-const FIG = {
-  swing: { label:'Swing', p:[
-    ['m','M 56 86 Q 76 76 80 54'],
-    ['l',46,40,78,47],
-    ['l',46,39,50,62],
-    ['l',50,62,43,78],['l',43,78,40,93],
-    ['l',50,62,58,78],['l',58,78,61,93],
-    ['h',42,28],
-    ['k',80,48],
-  ]},
-  goblet: { label:'Goblet squat', p:[
-    ['l',48,37,52,63],
-    ['l',48,41,35,50],
-    ['l',52,63,36,74],['l',36,74,33,92],
-    ['l',52,63,68,74],['l',68,74,71,92],
-    ['h',46,27],
-    ['k',33,51],
-  ]},
-  press: { label:'Press', p:[
-    ['l',47,39,50,64],
-    ['l',47,40,67,14],
-    ['l',47,42,36,57],
-    ['l',50,64,44,79],['l',44,79,42,93],
-    ['l',50,64,57,79],['l',57,79,59,93],
-    ['h',43,28],
-    ['k',68,12],
-  ]},
-  snatch: { label:'Snatch', p:[
-    ['m','M 50 80 Q 68 62 68 26'],
-    ['l',46,40,50,64],
-    ['l',46,41,65,12],
-    ['l',46,43,35,57],
-    ['l',50,64,42,80],['l',42,80,39,93],
-    ['l',50,64,59,80],['l',59,80,62,93],
-    ['h',42,29],
-    ['k',66,10],
-  ]},
-  row: { label:'Rodd', p:[
-    ['l',34,46,62,54],
-    ['l',35,48,26,64],
-    ['l',38,50,50,74],
-    ['l',62,54,64,74],['l',64,74,59,93],
-    ['l',62,54,71,73],['l',71,73,75,93],
-    ['h',26,40],
-    ['k',50,76],
-  ]},
-  halo: { label:'Halo', p:[
-    ['m','M 50 18 a 17 14 0 1 0 0.1 0'],
-    ['l',50,41,50,64],
-    ['l',51,43,65,32],
-    ['l',49,43,36,32],
-    ['l',50,64,44,80],['l',44,80,42,93],
-    ['l',50,64,56,80],['l',56,80,58,93],
-    ['h',50,31],
-    ['k',67,31],
-  ]},
-  getup: { label:'Get-up', p:[
-    ['g',14,93,90,93],
-    ['l',38,62,64,80],
-    ['l',40,64,55,30],
-    ['l',41,67,28,84],
-    ['l',64,80,75,68],['l',75,68,83,82],
-    ['l',64,80,86,89],
-    ['h',32,57],
-    ['k',56,28],
-  ]},
-  deadlift: { label:'Marklyft', p:[
-    ['l',40,44,64,52],
-    ['l',42,47,46,80],
-    ['l',64,52,61,74],['l',61,74,57,92],
-    ['l',64,52,70,74],['l',70,74,73,92],
-    ['h',32,37],
-    ['k',46,82],
-  ]},
-  lunge: { label:'Utfall', p:[
-    ['l',48,36,50,59],
-    ['l',48,39,34,49],
-    ['l',50,59,35,72],['l',35,72,33,91],
-    ['l',50,59,67,76],['l',67,76,78,90],
-    ['h',46,26],
-    ['k',32,50],
-  ]},
-  twist: { label:'Twist', p:[
-    ['g',14,91,90,91],
-    ['l',38,57,57,77],
-    ['l',40,59,62,57],
-    ['l',57,77,72,62],['l',72,62,80,76],
-    ['l',57,77,74,80],
-    ['h',32,50],
-    ['k',62,57],
-  ]},
-  thruster: { label:'Thruster', p:[
-    ['l',47,40,51,62],
-    ['l',47,41,61,14],
-    ['l',51,62,36,73],['l',36,73,33,92],
-    ['l',51,62,66,73],['l',66,73,69,92],
-    ['h',43,30],
-    ['k',62,12],
-  ]},
-  carry: { label:'Bärning', p:[
-    ['l',48,34,48,60],
-    ['l',45,37,32,65],
-    ['l',51,37,59,55],
-    ['l',48,60,38,76],['l',38,76,34,92],
-    ['l',48,60,60,78],['l',60,78,66,92],
-    ['h',48,25],
-    ['k',31,67],
-  ]},
-  highpull: { label:'High pull', p:[
-    ['m','M 58 80 Q 62 68 62 60'],
-    ['l',46,41,50,63],
-    ['l',46,42,66,35],['l',66,35,63,50],
-    ['l',50,63,44,79],['l',44,79,41,93],
-    ['l',50,63,58,79],['l',58,79,61,93],
-    ['h',42,30],
-    ['k',63,52],
-  ]},
-  squat: { label:'Knäböj', p:[
-    ['l',48,38,52,64],
-    ['l',48,40,72,45],
-    ['l',52,64,36,74],['l',36,74,33,92],
-    ['l',52,64,68,74],['l',68,74,71,92],
-    ['h',46,28],
-  ]},
-  plank: { label:'Planka', p:[
-    ['g',14,93,90,93],
-    ['l',34,62,74,76],
-    ['l',34,62,32,84],
-    ['l',74,76,84,88],
-    ['h',26,56],
-  ]},
-  pushup: { label:'Armhävning', p:[
-    ['g',14,93,90,93],
-    ['l',36,66,76,78],
-    ['l',36,66,34,86],
-    ['l',76,78,86,88],
-    ['h',28,60],
-  ]},
-  situp: { label:'Situps', p:[
-    ['g',14,91,90,91],
-    ['l',40,58,58,78],
-    ['l',42,60,33,47],
-    ['l',58,78,72,62],['l',72,62,80,78],
-    ['h',34,51],
-  ]},
-  burpee: { label:'Burpee', p:[
-    ['g',14,93,90,93],
-    ['l',50,42,52,62],
-    ['l',50,43,34,33],
-    ['l',50,43,66,33],
-    ['l',52,62,44,76],['l',44,76,41,86],
-    ['l',52,62,60,76],['l',60,76,63,86],
-    ['h',48,27],
-  ]},
-  rest: { label:'Vila', p:[
-    ['l',48,36,48,62],
-    ['l',46,40,34,50],['l',34,50,42,58],
-    ['l',50,40,62,50],['l',62,50,54,58],
-    ['l',48,62,42,78],['l',42,78,40,93],
-    ['l',48,62,54,78],['l',54,78,56,93],
-    ['h',48,27],
-  ]},
-  generic: { label:'Övning', p:[
-    ['l',48,36,48,62],
-    ['l',46,39,32,46],
-    ['l',50,39,64,46],
-    ['l',48,62,40,78],['l',40,78,37,93],
-    ['l',48,62,56,78],['l',56,78,59,93],
-    ['h',48,27],
-  ]},
+/* ===== Figurbibliotek för Pass =====
+   Ledmodell från Vinterplan, statiskt renderad i Pass papper/bläck-stil.
+   Leder: h huvud, n nacke/axel, p höft, k1/f1 knä+fot (nära ben), k2/f2 (bortre),
+   e1/w1 armbåge+hand (nära arm), e2/w2 (bortre), b redskap.
+   Ruta 200×140, viewBox "0 -10 200 146", golv på y=126, figuren vänd åt höger.
+   Figuroptioner: props [['rect',x,y,w,h]], kb:true (kettlebell i st f viktskiva),
+   band:[x,y] (streckad linje från w1 till ankare), en eller två poser. */
+
+const ST = { h:[100,20], n:[100,32], p:[100,72], k1:[108,97], f1:[113,124], k2:[92,97], f2:[87,124], e1:[109,52], w1:[112,70], e2:[91,52], w2:[88,70] };
+const P = (o) => Object.assign({}, ST, o);
+const up = (o, dy) => { const r = {}; for (const k in o) r[k] = [o[k][0], o[k][1] - dy]; return r; };
+const FIG = {};
+
+/* ---- från Vinterplan ---- */
+FIG['Knäböj eller trap bar-marklyft'] = { props: [], poses: [
+  P({ e1:[88,42], w1:[96,32], e2:[86,42], w2:[94,32], b:[100,31] }),
+  P({ h:[96,46], n:[92,57], p:[72,92], k1:[110,94], k2:[107,95], f1:[100,124], f2:[98,124], e1:[80,64], w1:[88,56], e2:[78,64], w2:[86,56], b:[91,55] })
+]};
+FIG['Isometriskt höftlyft, häl på bänk'] = { props: [['rect',138,104,52,22]], poses: [
+  { h:[22,114], n:[34,117], p:[78,112], k1:[110,94], f1:[142,103], k2:[104,74], f2:[120,56], e1:[50,122], w1:[64,123], e2:[48,122], w2:[62,123] },
+  { h:[22,112], n:[34,114], p:[84,88],  k1:[114,86], f1:[142,103], k2:[110,60], f2:[126,44], e1:[50,122], w1:[64,123], e2:[48,122], w2:[62,123] }
+]};
+FIG['Rumänsk marklyft'] = { props: [], poses: [
+  P({ e1:[106,54], w1:[106,78], e2:[94,54], w2:[94,78], b:[106,86] }),
+  P({ h:[134,50], n:[122,57], p:[84,74], k1:[97,99], k2:[95,99], e1:[124,77], w1:[122,97], e2:[122,77], w2:[120,97], b:[121,99] })
+]};
+FIG['Bulgarisk utfallsböj'] = { props: [['rect',18,100,46,26]], poses: [
+  { h:[96,20], n:[96,32], p:[94,72], k1:[118,97], f1:[120,124], k2:[68,90], f2:[44,100], e1:[96,52], w1:[97,70], e2:[94,52], w2:[95,70] },
+  { h:[94,42], n:[93,54], p:[90,93], k1:[124,101], f1:[120,124], k2:[66,116], f2:[44,100], e1:[93,74], w1:[94,92], e2:[91,74], w2:[92,92] }
+]};
+FIG['Liggande lårcurl, 3 s ned'] = { props: [['rect',24,90,140,8],['rect',36,98,6,28],['rect',148,98,6,28]], poses: [
+  { h:[30,78], n:[42,84], p:[92,84], k1:[126,86], f1:[160,84], k2:[126,84], f2:[160,82], e1:[40,98], w1:[30,106], e2:[38,98], w2:[28,106] },
+  { h:[30,78], n:[42,84], p:[92,84], k1:[126,86], f1:[134,52], k2:[126,84], f2:[132,50], e1:[40,98], w1:[30,106], e2:[38,98], w2:[28,106] }
+]};
+FIG['Copenhagen, kort hävarm'] = { props: [['rect',128,96,56,30]], poses: [
+  { h:[28,96], n:[40,104], p:[86,118], k1:[134,94], f1:[152,108], k2:[118,124], f2:[150,124], e1:[44,124], w1:[66,124], e2:[42,92], w2:[50,82] },
+  { h:[28,92], n:[40,101], p:[88,102], k1:[134,94], f1:[152,108], k2:[114,104], f2:[136,98], e1:[44,124], w1:[66,124], e2:[42,90], w2:[50,80] }
+]};
+FIG['Copenhagen, lång hävarm'] = { props: [['rect',138,96,46,30]], poses: [
+  { h:[22,98], n:[34,105], p:[78,118], k1:[116,104], f1:[152,94], k2:[110,124], f2:[146,124], e1:[38,124], w1:[60,124], e2:[36,94], w2:[44,84] },
+  { h:[22,92], n:[34,101], p:[80,100], k1:[116,98], f1:[152,94], k2:[112,104], f2:[144,98], e1:[38,124], w1:[60,124], e2:[36,90], w2:[44,80] }
+]};
+FIG['Vadpress, rakt + böjt knä'] = { props: [['rect',70,114,60,12]], poses: [
+  P({ h:[100,10], n:[100,22], p:[100,62], k1:[101,88], f1:[100,114], k2:[99,88], f2:[98,114], e1:[100,42], w1:[101,60], e2:[99,42], w2:[98,60] }),
+  P({ h:[100,0], n:[100,12], p:[100,52], k1:[101,78], f1:[100,104], k2:[99,78], f2:[98,104], e1:[100,32], w1:[101,50], e2:[99,32], w2:[98,50] })
+]};
+FIG['Pogohopp'] = { props: [], poses: [ P({ f1:[113,122], f2:[87,122] }), up(P({ k1:[106,99], k2:[94,99] }), 26) ]};
+FIG['Boxhopp'] = { props: [['rect',124,92,48,34]], poses: [
+  { h:[74,40], n:[72,52], p:[60,88], k1:[86,96], f1:[74,124], k2:[84,97], f2:[72,124], e1:[62,72], w1:[54,86], e2:[60,72], w2:[52,86] },
+  { h:[150,28], n:[148,40], p:[138,72], k1:[160,78], f1:[150,92], k2:[158,79], f2:[148,92], e1:[160,52], w1:[168,62], e2:[158,52], w2:[166,62] }
+]};
+FIG['Trap bar-hopp'] = { props: [], poses: [
+  P({ h:[106,40], n:[102,52], p:[84,88], k1:[110,96], f1:[100,124], k2:[108,97], f2:[98,124], e1:[108,70], w1:[114,92], e2:[96,70], w2:[94,92], b:[116,100] }),
+  up(P({ e1:[112,54], w1:[116,76], e2:[88,54], w2:[86,76], b:[118,84] }), 18)
+]};
+FIG['Utfallshopp'] = { props: [], poses: [
+  { h:[100,40], n:[100,52], p:[98,92], k1:[126,98], f1:[124,124], k2:[78,116], f2:[54,122], e1:[110,70], w1:[120,82], e2:[88,70], w2:[80,82] },
+  { h:[100,16], n:[100,28], p:[99,68], k1:[112,90], f1:[104,112], k2:[90,90], f2:[94,112], e1:[104,48], w1:[106,64], e2:[96,48], w2:[94,64] }
+]};
+FIG['Hip thrust'] = { props: [['rect',14,88,44,38]], poses: [
+  { h:[42,72], n:[56,86], p:[90,116], k1:[122,96], f1:[130,124], k2:[120,96], f2:[128,124], e1:[74,104], w1:[90,112], e2:[72,104], w2:[88,112], b:[90,110] },
+  { h:[42,72], n:[56,86], p:[96,86], k1:[130,90], f1:[130,124], k2:[128,90], f2:[128,124], e1:[76,84], w1:[94,82], e2:[74,84], w2:[92,82], b:[96,80] }
+]};
+FIG['Nordic hamstring'] = { props: [['rect',30,116,30,10]], poses: [
+  { h:[82,32], n:[82,44], p:[82,84], k1:[82,122], f1:[46,122], k2:[80,122], f2:[44,122], e1:[94,60], w1:[86,52], e2:[92,60], w2:[84,52] },
+  { h:[163,88], n:[152,93], p:[114,106], k1:[82,122], f1:[46,122], k2:[80,122], f2:[44,122], e1:[158,108], w1:[166,121], e2:[156,108], w2:[164,121] }
+]};
+FIG['Adduktormaskin'] = { props: [['rect',82,78,36,8],['rect',94,86,12,40]], poses: [
+  { h:[100,24], n:[100,36], p:[100,76], k1:[70,84], f1:[64,116], k2:[130,84], f2:[136,116], e1:[86,56], w1:[82,74], e2:[114,56], w2:[118,74] },
+  { h:[100,24], n:[100,36], p:[100,76], k1:[92,86], f1:[90,118], k2:[108,86], f2:[110,118], e1:[86,56], w1:[82,74], e2:[114,56], w2:[118,74] }
+]};
+FIG['Sidoplanka'] = { props: [], poses: [
+  { h:[34,92], n:[46,100], p:[96,110], k1:[128,116], f1:[160,124], k2:[128,114], f2:[160,121], e1:[46,124], w1:[68,124], e2:[60,96], w2:[84,104] }
+]};
+FIG['Enbens höftlyft (morgontest)'] = { props: [], poses: [
+  { h:[22,114], n:[34,117], p:[78,118], k1:[104,96], f1:[120,124], k2:[100,76], f2:[118,60], e1:[50,122], w1:[64,123], e2:[48,122], w2:[62,123] },
+  { h:[22,114], n:[34,117], p:[82,98],  k1:[108,90], f1:[120,124], k2:[106,70], f2:[126,58], e1:[50,122], w1:[64,123], e2:[48,122], w2:[62,123] }
+]};
+FIG['Löpskolning: A-skip, B-skip, höga knän'] = { props: [], poses: [
+  P({ k1:[122,72], f1:[114,96], e1:[90,50], w1:[94,36], e2:[110,52], w2:[104,68] }),
+  P({ k2:[122,72], f2:[114,96], k1:[101,98], f1:[100,124], e1:[110,52], w1:[104,68], e2:[90,50], w2:[94,36] })
+]};
+FIG['Isometriskt knälyft (höftböjare)'] = { props: [['rect',84,4,5,122]], poses: [
+  P({ k1:[124,72], f1:[118,98], e1:[108,50], w1:[120,68], e2:[94,52], w2:[92,70] })
+]};
+FIG['Knälyft med band, långsamt'] = { props: [['rect',138,60,6,66]], poses: [
+  P({ e1:[118,46], w1:[138,60] }),
+  P({ k1:[124,72], f1:[118,98], e1:[118,46], w1:[138,60] })
+]};
+FIG['Knälyft med band, explosivt'] = { props: [['rect',138,60,6,66]], poses: [
+  P({ e1:[118,46], w1:[138,60] }),
+  P({ k1:[126,70], f1:[120,96], e1:[118,46], w1:[138,60] })
+]};
+FIG['Isometriskt tryck framåt, rakt ben'] = { props: [['rect',128,98,6,28]], poses: [
+  P({ k1:[111,98], f1:[124,120], e1:[90,52], w1:[86,70] })
+]};
+FIG['Raka benlyft liggande, 3 s ned'] = { props: [], poses: [
+  { h:[22,114], n:[34,117], p:[78,118], k1:[112,120], f1:[146,122], k2:[100,98], f2:[118,124], e1:[50,122], w1:[64,123], e2:[48,122], w2:[62,123] },
+  { h:[22,114], n:[34,117], p:[78,118], k1:[108,104], f1:[138,90], k2:[100,98], f2:[118,124], e1:[50,122], w1:[64,123], e2:[48,122], w2:[62,123] }
+]};
+FIG['Bensträckare'] = { props: [['rect',66,94,56,8],['rect',72,102,6,24]], poses: [
+  { h:[86,38], n:[86,50], p:[90,90], k1:[120,92], f1:[122,122], k2:[118,90], f2:[120,120], e1:[90,70], w1:[102,88], e2:[88,70], w2:[100,88] },
+  { h:[86,38], n:[86,50], p:[90,90], k1:[120,92], f1:[152,90], k2:[118,90], f2:[150,88], e1:[90,70], w1:[102,88], e2:[88,70], w2:[100,88] }
+]};
+FIG['Reverse Nordic'] = { props: [], poses: [
+  { h:[82,32], n:[82,44], p:[82,84], k1:[82,122], f1:[46,122], k2:[80,122], f2:[44,122], e1:[96,60], w1:[110,56], e2:[94,60], w2:[108,56] },
+  { h:[42,46], n:[50,56], p:[70,90], k1:[82,122], f1:[46,122], k2:[80,122], f2:[44,122], e1:[66,46], w1:[80,38], e2:[64,46], w2:[78,38] }
+]};
+FIG['Bensparkar med band, explosivt'] = { props: [['rect',138,60,6,66]], poses: [
+  P({ k1:[96,98], f1:[90,124], e1:[118,46], w1:[138,60] }),
+  P({ k1:[115,96], f1:[130,118], e1:[118,46], w1:[138,60] })
+]};
+FIG['Kettlebell-swing'] = { kb:true, props: [], poses: [
+  { h:[132,56], n:[120,62], p:[86,76], k1:[100,98], f1:[100,124], k2:[98,98], f2:[98,124], e1:[110,84], w1:[100,102], e2:[108,84], w2:[98,102], b:[99,108] },
+  P({ e1:[114,42], w1:[132,40], e2:[112,42], w2:[130,40], b:[138,40] })
+]};
+FIG['Chins'] = { props: [['rect',54,0,92,5]], poses: [
+  { h:[100,42], n:[100,54], p:[100,92], k1:[106,112], f1:[102,124], k2:[94,112], f2:[90,124], e1:[82,30], w1:[90,6], e2:[118,30], w2:[110,6] },
+  { h:[100,12], n:[100,24], p:[100,62], k1:[107,84], f1:[103,104], k2:[93,84], f2:[89,104], e1:[78,24], w1:[90,6], e2:[122,24], w2:[110,6] }
+]};
+FIG['Armhävningar'] = { props: [], poses: [
+  { h:[50,66], n:[60,74], p:[112,94], k1:[140,106], f1:[168,122], k2:[140,104], f2:[168,120], e1:[62,99], w1:[62,124], e2:[64,99], w2:[64,124] },
+  { h:[44,98], n:[56,104], p:[110,112], k1:[140,117], f1:[168,122], k2:[140,115], f2:[168,120], e1:[78,100], w1:[62,124], e2:[80,100], w2:[64,124] }
+]};
+
+/* ---- kettlebell och EMOM ---- */
+FIG['Goblet squat'] = { kb:true, props: [], poses: [
+  P({ e1:[108,50], w1:[108,46], e2:[92,50], w2:[94,46], b:[114,48] }),
+  { h:[96,46], n:[92,57], p:[72,92], k1:[110,94], k2:[107,95], f1:[100,124], f2:[98,124], e1:[98,72], w1:[100,68], e2:[86,72], w2:[88,68], b:[106,70] }
+]};
+FIG['Clean & press'] = { kb:true, props: [], poses: [
+  P({ e1:[110,52], w1:[108,44], b:[116,44] }),
+  P({ e1:[112,34], w1:[116,14], b:[119,7] })
+]};
+FIG['Rodd'] = { kb:true, props: [], poses: [
+  { h:[62,46], n:[74,52], p:[112,66], k1:[122,92], f1:[116,124], k2:[120,92], f2:[114,124], e1:[78,76], w1:[82,100], e2:[74,70], w2:[64,84], b:[83,106] },
+  { h:[62,46], n:[74,52], p:[112,66], k1:[122,92], f1:[116,124], k2:[120,92], f2:[114,124], e1:[90,58], w1:[84,78], e2:[74,70], w2:[64,84], b:[85,84] }
+]};
+FIG['Thruster'] = { kb:true, props: [], poses: [
+  { h:[96,46], n:[92,57], p:[72,92], k1:[110,94], k2:[107,95], f1:[100,124], f2:[98,124], e1:[84,70], w1:[92,62], e2:[82,70], w2:[90,62], b:[95,60] },
+  P({ e1:[112,34], w1:[116,14], e2:[96,34], w2:[100,14], b:[119,7] })
+]};
+FIG['Högt drag'] = { kb:true, props: [], poses: [
+  P({ e1:[110,54], w1:[112,76], e2:[90,54], w2:[88,76], b:[113,84] }),
+  P({ e1:[126,44], w1:[114,54], e2:[122,44], w2:[110,54], b:[115,62] })
+]};
+FIG['Snatch'] = { kb:true, props: [], poses: [
+  { h:[80,42], n:[86,52], p:[112,66], k1:[114,92], f1:[108,124], k2:[112,92], f2:[106,124], e1:[92,74], w1:[98,96], e2:[90,74], w2:[96,96], b:[99,103] },
+  P({ e1:[112,32], w1:[117,12], b:[120,5] })
+]};
+FIG['Halo'] = { kb:true, props: [], poses: [
+  P({ e1:[114,40], w1:[120,26], e2:[112,40], w2:[118,26], b:[124,21] }),
+  P({ e1:[86,40], w1:[80,26], e2:[84,40], w2:[78,26], b:[76,21] })
+]};
+FIG['Turkisk get-up'] = { kb:true, props: [], poses: [
+  { h:[34,112], n:[46,114], p:[92,118], k1:[118,100], f1:[134,122], k2:[104,120], f2:[140,122], e1:[48,92], w1:[52,70], e2:[56,122], w2:[76,124], b:[53,62] },
+  { h:[40,86], n:[50,93], p:[92,116], k1:[118,98], f1:[134,122], k2:[104,118], f2:[140,122], e1:[54,70], w1:[58,48], e2:[42,108], w2:[34,124], b:[59,40] }
+]};
+FIG['Bärning'] = { kb:true, props: [], poses: [
+  P({ k1:[110,96], f1:[116,124], k2:[92,96], f2:[84,124], e1:[114,54], w1:[117,76], b:[118,84] }),
+  P({ k1:[92,96], f1:[84,124], k2:[110,96], f2:[116,124], e1:[114,54], w1:[117,76], b:[118,84] })
+]};
+FIG['Vila'] = { props: [], poses: [
+  P({ e1:[114,50], w1:[104,70], e2:[86,50], w2:[96,70] })
+]};
+
+/* ---- Pass egna styrkeövningar ---- */
+FIG['Ab-roller'] = { props: [], poses: [
+  { h:[76,54], n:[80,66], p:[86,100], k1:[86,122], f1:[62,116], k2:[84,122], f2:[60,114], e1:[94,84], w1:[106,100], e2:[92,84], w2:[104,100], b:[110,110] },
+  { h:[114,90], n:[108,97], p:[92,108], k1:[86,122], f1:[62,116], k2:[84,122], f2:[60,114], e1:[130,102], w1:[148,108], e2:[128,102], w2:[146,108], b:[154,113] }
+]};
+FIG['Band-rodd'] = { band:[186,58], props: [], poses: [
+  P({ e1:[114,54], w1:[134,58], e2:[112,54], w2:[132,58] }),
+  P({ e1:[88,56], w1:[106,62], e2:[86,56], w2:[104,62] })
+]};
+FIG['Band-axelpress'] = { band:[113,124], props: [], poses: [
+  P({ e1:[116,50], w1:[112,42], e2:[88,50], w2:[92,42] }),
+  P({ e1:[112,32], w1:[114,12], e2:[90,32], w2:[92,12] })
+]};
+FIG['Band good mornings'] = { band:[113,124], props: [], poses: [
+  P({ e1:[110,46], w1:[106,38], e2:[90,46], w2:[94,38] }),
+  P({ h:[134,50], n:[122,57], p:[84,74], k1:[97,99], k2:[95,99], e1:[126,50], w1:[124,40], e2:[120,50], w2:[120,40] })
+]};
+FIG['Pallof press'] = { band:[188,56], props: [], poses: [
+  P({ e1:[108,52], w1:[116,58], e2:[106,52], w2:[114,58] }),
+  P({ e1:[116,56], w1:[138,58], e2:[114,56], w2:[136,58] })
+]};
+FIG['Hollow hold'] = { props: [], poses: [
+  { h:[60,104], n:[72,108], p:[112,114], k1:[142,102], f1:[168,88], k2:[140,104], f2:[166,90], e1:[46,98], w1:[28,92], e2:[44,100], w2:[26,94] }
+]};
+FIG['Planka'] = { props: [], poses: [
+  { h:[36,76], n:[50,82], p:[104,96], k1:[138,108], f1:[170,122], k2:[136,110], f2:[168,124], e1:[52,106], w1:[68,122], e2:[50,108], w2:[66,124] }
+]};
+FIG['Situps'] = { props: [], poses: [
+  { h:[42,110], n:[56,114], p:[100,120], k1:[130,98], f1:[158,120], k2:[128,100], f2:[156,122], e1:[44,96], w1:[36,106], e2:[42,98], w2:[34,108] },
+  { h:[80,70], n:[90,80], p:[100,120], k1:[130,98], f1:[158,120], k2:[128,100], f2:[156,122], e1:[76,58], w1:[68,68], e2:[74,60], w2:[66,70] }
+]};
+FIG['__stående'] = { props: [], poses: [ P({}) ]};
+
+const FIG_ALIAS = {
+  'Knäböj': 'Knäböj eller trap bar-marklyft',
+  'Kettlebell-swing (12 kg)': 'Kettlebell-swing',
+  'Swing': 'Kettlebell-swing',
+  'Bulgarian split squats': 'Bulgarisk utfallsböj',
+  'Enbens höftlyft': 'Enbens höftlyft (morgontest)',
+  'Clean & press vänster': 'Clean & press',
+  'Clean & press höger': 'Clean & press',
+  'Armhävning': 'Armhävningar',
+  'Kettlebell-rodd': 'Rodd',
+  'Marklyft': 'Rumänsk marklyft',
+  'Utfall': 'Bulgarisk utfallsböj'
 };
-function figSvg(key){
-  const f = FIG[key] || FIG.generic;
-  let under = '', over = '';
-  f.p.forEach(p => {
-    if (p[0]==='l') under += `<line class="ln" x1="${p[1]}" y1="${p[2]}" x2="${p[3]}" y2="${p[4]}"/>`;
-    else if (p[0]==='g') under += `<line class="gr" x1="${p[1]}" y1="${p[2]}" x2="${p[3]}" y2="${p[4]}"/>`;
-    else if (p[0]==='m') under += `<path class="mo" d="${p[1]}"/>`;
-    else if (p[0]==='h') over += `<circle class="ho" cx="${p[1]}" cy="${p[2]}" r="9.2"/><circle class="hd" cx="${p[1]}" cy="${p[2]}" r="7.5"/>`;
-    else if (p[0]==='k'){
-      const x = p[1], y = p[2];
-      const hdl = `M ${x-4.5} ${y-4} a 4.5 4 0 0 1 9 0`;
-      over += `<path class="kbo" d="${hdl}"/><circle class="kbo" cx="${x}" cy="${y+3}" r="6"/>`;
-      over += `<path class="kb" d="${hdl}"/><circle class="kbb" cx="${x}" cy="${y+3}" r="6"/>`;
-    }
-  });
-  return `<svg class="fig" viewBox="0 0 100 100">${under}${over}</svg>`;
+
+/* gamla EMOM-nycklar -> namn i biblioteket */
+const FIG_MIGRATE = {
+  swing:'Kettlebell-swing', goblet:'Goblet squat', press:'Clean & press', row:'Rodd',
+  thruster:'Thruster', highpull:'Högt drag', snatch:'Snatch', halo:'Halo',
+  getup:'Turkisk get-up', deadlift:'Rumänsk marklyft', lunge:'Bulgarisk utfallsböj',
+  twist:'Situps', carry:'Bärning', squat:'Knäböj eller trap bar-marklyft',
+  plank:'Planka', pushup:'Armhävningar', situp:'Situps', burpee:'Pogohopp',
+  rest:'Vila', generic:'__stående'
+};
+
+const figLookup = (namn) => FIG[namn] || FIG[FIG_ALIAS[namn]] || null;
+const figName = (namn) => FIG[namn] ? namn : (FIG_ALIAS[namn] && FIG[FIG_ALIAS[namn]] ? FIG_ALIAS[namn] : null);
+
+/* skiljer poserna sig tillräckligt för att visa två bilder? */
+function figMoves(f){
+  if (f.poses.length < 2) return false;
+  const a = f.poses[0], b = f.poses[1];
+  let max = 0;
+  for (const k in a){
+    if (!b[k]) continue;
+    const d = Math.hypot(a[k][0]-b[k][0], a[k][1]-b[k][1]);
+    if (d > max) max = d;
+  }
+  return max >= 7;
 }
+
+function figPanel(pose, f){
+  const g = (k) => pose[k] || pose[k.replace('2','1')];
+  const ln = (a, bq, cls) => {
+    const A = g(a), B = g(bq);
+    return `<line class="${cls}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`;
+  };
+  let s = `<svg viewBox="0 -10 200 146" class="fig">`;
+  s += `<line class="fgolv" x1="4" y1="126" x2="196" y2="126"/>`;
+  (f.props || []).forEach(p => { s += `<rect class="fprop" x="${p[1]}" y="${p[2]}" width="${p[3]}" height="${p[4]}" rx="3"/>`; });
+  if (f.band){ const W = g('w1'); s += `<line class="fband" x1="${W[0]}" y1="${W[1]}" x2="${f.band[0]}" y2="${f.band[1]}"/>`; }
+  s += ln('p','k2','fbak') + ln('k2','f2','fbak') + ln('n','e2','fbak') + ln('e2','w2','fbak');
+  s += ln('n','p','fkropp') + ln('p','k1','fkropp') + ln('k1','f1','fkropp') + ln('n','e1','fkropp') + ln('e1','w1','fkropp');
+  const H = g('h');
+  s += `<circle class="fhalo" cx="${H[0]}" cy="${H[1]}" r="11.5"/><circle class="fhuvud" cx="${H[0]}" cy="${H[1]}" r="9"/>`;
+  if (pose.b){
+    const B = pose.b;
+    if (f.kb){
+      const hdl = `M ${B[0]-5} ${B[1]-4} a 5 4.5 0 0 1 10 0`;
+      s += `<path class="fhalo2" d="${hdl}"/><circle class="fhalo2" cx="${B[0]}" cy="${B[1]+4}" r="8.5"/>`;
+      s += `<path class="fvikt-l" d="${hdl}"/><circle class="fvikt" cx="${B[0]}" cy="${B[1]+4}" r="7"/>`;
+    } else {
+      s += `<circle class="fhalo2" cx="${B[0]}" cy="${B[1]}" r="10"/><circle class="fvikt" cx="${B[0]}" cy="${B[1]}" r="7.5"/>`;
+    }
+  }
+  return s + '</svg>';
+}
+
+/* namn -> HTML. opts.small = en pose, kompakt ruta. */
+function figSVG(namn, opts){
+  opts = opts || {};
+  const f = figLookup(namn);
+  if (!f) return opts.small ? figSVG('__stående', opts) : '';
+  if (opts.small || !figMoves(f)) return `<div class="figbox${opts.small ? ' liten' : ''}">${figPanel(f.poses[0], f)}</div>`;
+  return `<div class="figbox par">${figPanel(f.poses[0], f)}<span class="figpil">→</span>${figPanel(f.poses[1], f)}</div>`;
+}
+
+
+/* ================= övningsbibliotek ================= */
+const OVN = [
+{n:'Knäböj eller trap bar-marklyft',k:'Ben',u:'Skivstång eller trap bar',v:'Grundstyrka i lår och säte. Tunga lyft förbättrar löpekonomin.',g:'Spänn bålen innan du går ned. Knäböj: ned till minst parallellt, upp genom hela foten. Trap bar: höften bakåt, rak rygg, stå upp.',f:'Knäna faller inåt. Rundad rygg i botten.',t:'Trap bar ger mindre höftböjning. Välj den om fästet reagerar.'},
+{n:'Isometriskt höftlyft, häl på bänk',k:'Baksida',u:'Bänk',v:'Belastar baksidan utan djup höftböjning. Första steget vid känning i senfästet.',g:'Rygg i golvet, en häl på bänkkanten, knät lätt böjt. Lyft höften och håll 30–45 s. Byt ben.',f:'Svankar och trycker med ländryggen i stället för baksidan.',t:'Smärta högst 3/10 under, normal nästa morgon.'},
+{n:'Rumänsk marklyft',k:'Baksida',u:'Skivstång',v:'Excentrisk styrka i baksidan i lång muskellängd.',g:'Stången nära benen, mjuka knän. Fäll i höften tills baksidan spänns, rak rygg. Tryck höften framåt upp.',f:'Böjer knäna för mycket. Stången gläpper från benen.',t:'Gå bara så djupt som är smärtfritt vid fästet. Börja lätt.'},
+{n:'Bulgarisk utfallsböj',k:'Ben',u:'Bänk, ev. hantlar',v:'Enbensstyrka och balans mellan höger och vänster.',g:'Bakre foten på bänk. Sänk bakre knät mot golvet, tryck upp genom främre hälen.',f:'För kort steg. Främre knät faller in.',t:'Om höftböjaren drar: kortare rörelse första veckorna.'},
+{n:'Liggande lårcurl, 3 s ned',k:'Baksida',u:'Maskin',v:'Baksidan via knät. Liten höftböjning, skånsam mot fästet.',g:'Curla upp på 1 s, sänk på 3 s.',f:'Lyfter höften från bänken.',t:'Bra övning även när fästet är känsligt.'},
+{n:'Copenhagen, kort hävarm',k:'Ljumske',u:'Bänk eller soffa',v:'Excentrisk adduktorstyrka. 41 % lägre risk för ljumskproblem (Harøy 2019).',g:'Sidoplanka med övre knät på bänken. Lyft höften, för undre benet upp mot bänken, sänk kontrollerat.',f:'Höften sjunker bakåt. För snabbt ned.',t:'Samma dos båda sidor. Den ömmare sidan styr progressionen.'},
+{n:'Copenhagen, lång hävarm',k:'Ljumske',u:'Bänk eller soffa',v:'Som kort hävarm, tyngre.',g:'Som kort hävarm men med övre foten eller ankeln på bänken.',f:'Höften sjunker bakåt. För snabbt ned.',t:'Gå tillbaka till kort hävarm om ljumsken reagerar.'},
+{n:'Vadpress, rakt + böjt knä',k:'Vad',u:'Trappsteg eller maskin',v:'Vaden tar stor del av belastningen i löpning och sprint.',g:'Rakt knä stående och böjt knä sittande. Full rörelse, paus i botten.',f:'Studsar i botten.',t:''},
+{n:'Pogohopp',k:'Plyometri',u:'Ingen',v:'Styvhet i fot och vad, kort markkontakt.',g:'Små snabba hopp på fotbladen med stela anklar.',f:'Böjer knäna och landar på hälarna.',t:''},
+{n:'Boxhopp',k:'Plyometri',u:'Låda',v:'Explosivitet med låg landningsbelastning.',g:'Armpendel, hoppa upp, landa mjukt på lådan. Kliv ned.',f:'Hoppar ned från lådan.',t:''},
+{n:'Trap bar-hopp',k:'Plyometri',u:'Trap bar',v:'Kraftutveckling med extern last.',g:'Lätt vikt (20–30 % av max). Hoppa explosivt, landa mjukt, ställ om mellan reps.',f:'För tung vikt.',t:''},
+{n:'Utfallshopp',k:'Plyometri',u:'Ingen',v:'Enbenskraft, likt fotbollens rörelser.',g:'Utfall, hoppa och byt ben i luften, landa mjukt.',f:'Främre knät faller in vid landning.',t:''},
+{n:'Hip thrust',k:'Säte',u:'Bänk och skivstång',v:'Sätesstyrka. Avlastar baksidan i sprint.',g:'Skulderbladen mot bänken, stången över höften. Tryck upp till rak linje, håll 1 s.',f:'Svankar i toppläget.',t:''},
+{n:'Nordic hamstring',k:'Baksida',u:'Fötterna fixerade',v:'Program med Nordic ungefär halverar baksidesskador (van Dyk 2019).',g:'Stå på knä, fötterna fixerade. Rak linje knä–huvud. Fall framåt så långsamt du kan, ta emot med händerna, tryck tillbaka.',f:'Viker i höften. Släpper tidigt.',t:'Rejäl träningsvärk första veckorna. Smärta vid fästet: backa en nivå.'},
+{n:'Adduktormaskin',k:'Ljumske',u:'Maskin',v:'Koncentrisk adduktorstyrka.',g:'Kontrollerat in, 2 s ut.',f:'Släpper vikten i ytterläget.',t:''},
+{n:'Sidoplanka',k:'Bål',u:'Ingen',v:'Bål och höftstabilitet.',g:'Armbåge under axel, rak linje från huvud till fötter.',f:'Höften sjunker.',t:''},
+{n:'Enbens höftlyft (morgontest)',k:'Test',u:'Ingen',v:'Visar hur baksidans fäste svarar på belastningen.',g:'Rygg i golvet, en fot i golvet. 10 lyft per ben, skatta känning vid fästet 0–10.',f:'',t:'Högre än vanligt: backa ett steg den veckan.'},
+{n:'Löpskolning: A-skip, B-skip, höga knän',k:'Löpteknik',u:'Ingen',v:'Förbereder sprintmekaniken.',g:'2×20 m av varje. Upprätt hållning, aktiv fotisättning under höften.',f:'Lutar bakåt.',t:''},
+{n:'Isometriskt knälyft (höftböjare)',k:'Höftböjare',u:'Vägg, ev. band',v:'Belastar höftböjaren utan rörelse. Första steget vid smärta när höften böjs mot motstånd.',g:'Stå rak med ryggen mot en vägg. Lyft knät till 90° och tryck låret uppåt mot din hand eller ett band över låret. Håll 30–45 s.',f:'Lutar bakåt eller svankar. Rycker i stället för att trycka jämnt.',t:'Högst 3/10 under och inte värre nästa morgon. Gå vidare till 45 s när 30 s är smärtfritt.'},
+{n:'Knälyft med band, långsamt',k:'Höftböjare',u:'Gummiband',v:'Höftböjarstyrka (främst iliopsoas) genom hela rörelsen.',g:'Band runt foten, fäst bakom dig. Stå på andra benet med stöd för handen. Lyft knät till höfthöjd på 1 s, håll 1 s, sänk på 3 s.',f:'Lutar bakåt. Svänger med benet.',t:'Byt till den här först när de isometriska är smärtfria (0–2/10).'},
+{n:'Knälyft med band, explosivt',k:'Höftböjare',u:'Gummiband',v:'Snabb höftböjning som i sprint.',g:'Som långsamt knälyft men lyft så snabbt du kan, sänk på 3 s.',f:'Tappar hållningen när farten ökar.',t:'Bara när det långsamma är smärtfritt med tyngre band.'},
+{n:'Isometriskt tryck framåt, rakt ben',k:'Höftböjare',u:'Vägg eller band',v:'Belastar höftböjarna med rakt knä, där rectus femoris arbetar mest.',g:'Stå med sidan mot en vägg och håll i dig. Rakt ben lätt framåt, foten 10–20 cm från golvet mot ett band eller en vägg. Tryck foten framåt, håll 30 s. Börja med liten kraft.',f:'Lägger sig bakåt. Böjer knät.',t:'Högst 3/10. Öka först kraften, sedan hur långt fram foten är.'},
+{n:'Raka benlyft liggande, 3 s ned',k:'Höftböjare',u:'Ingen, sedan vristvikt',v:'Dynamisk styrka med rakt ben och lång hävarm.',g:'Rygg i golvet, andra knät böjt. Lås knät, lyft benet till knähöjd på andra benet, sänk på 3 s. Utan vikt först, sedan vristvikt 1–3 kg.',f:'Svankar. Släpper ned benet.',t:'Lägg till vikt när 10 reps känns lätt och smärtfritt.'},
+{n:'Bensträckare',k:'Framsida lår',u:'Maskin',v:'Rectus femoris och resten av framsida lår via knät.',g:'Maskin, kontrollerat upp, 2 s ned.',f:'Rycker upp vikten.',t:''},
+{n:'Reverse Nordic',k:'Framsida lår',u:'Mjukt underlag',v:'Excentrisk styrka i rectus femoris i lång position, där den skadas vid sprint och skott.',g:'Stå på knä med rak linje knä–huvud. Luta bakåt långsamt så långt du kontrollerar, kom tillbaka. Börja med kort rörelse.',f:'Viker i höften i stället för att hålla linjen.',t:'Ska dra i framsida lår, inte göra ont i höftens framsida. Kortare rörelse om det gör det.'},
+{n:'Bensparkar med band, explosivt',k:'Höftböjare',u:'Gummiband',v:'Snabb höftböjning med rakt ben, som i ett skott eller när du snubblar.',g:'Band runt vristen, fäst bakom dig. Rakt ben, sparka framåt snabbt till 30–45°, sänk på 2 s.',f:'Lutar bakåt. Böjer knät för att få fart.',t:'Sist i kedjan. Bara när raka benlyft med vikt är smärtfria.'},
+{n:'Kettlebell-swing',k:'Säte',u:'Kettlebell',v:'Explosiv höftsträckning: säte och baksida i hög fart, utan djup höftböjning under belastning.',g:'Fötterna axelbrett. Fäll i höften med rak rygg, kettlebellen mellan låren. Tryck höften framåt explosivt så att klotet flyger till brösthöjd. Armarna styr bara.',f:'Knäböjer i stället för att fälla i höften. Lyfter med armarna. Svankar i toppen.',t:'Fokusera på fart. Känns det vid sittbensfästet, gör kortare rörelse.'},
+{n:'Chins',k:'Överkropp drag',u:'Chinsstång',v:'Överkroppsstyrka i drag.',g:'Underhandsgrepp, axelbrett. Från raka armar till hakan över stången, kontrollerat ned.',f:'Gungar. Halva rörelser.',t:'Lämna 1–2 reps i reserv om du också klättrar samma vecka.'},
+{n:'Armhävningar',k:'Överkropp tryck',u:'Ingen',v:'Tryckstyrka, balanserar draget från chins och klättring.',g:'Rak linje från huvud till hälar. Bröstet ned till någon centimeter från golvet, armbågarna ca 45° ut från kroppen.',f:'Höften sjunker. Armbågarna rakt ut åt sidan.',t:'Klarar du fler än 15: fötterna på en stol.'},
+{n:'Goblet squat',k:'Ben',u:'Kettlebell',v:'Knäböj med vikten framtill, vilket håller bålen upprätt och är skonsamt mot ländryggen.',g:'Håll kettlebellen vid bröstet med båda händerna. Ned mellan fötterna, armbågarna innanför knäna, tryck upp.',f:'Lutar framåt. Hälarna lyfter.',t:'Bra uppvärmning innan tyngre knäböj.'},
+{n:'Clean & press',k:'Överkropp tryck',u:'Kettlebell',v:'Helkroppslyft: höftsträckning upp till axeln, därefter press över huvudet.',g:'Svinga upp till rack vid axeln, pausa, pressa rakt upp. Sänk kontrollerat tillbaka till rack.',f:'Kastar upp bellen i stället för att cleana. Svankar i pressen.',t:'Samma antal reps på båda sidor.'},
+{n:'Rodd',k:'Överkropp drag',u:'Kettlebell',v:'Dragstyrka i rygg och biceps, balanserar pressövningarna.',g:'Fäll i höften med rak rygg, stöd med fria handen. Dra bellen mot höften, armbågen nära kroppen.',f:'Roterar bålen. Drar med armen i stället för ryggen.',t:''},
+{n:'Thruster',k:'Helkropp',u:'Kettlebell',v:'Knäböj och press i en rörelse. Hög puls på kort tid.',g:'Från rack: knäböj, och använd uppgången för att pressa bellen över huvudet.',f:'Pausar mellan knäböj och press i stället för en rörelse.',t:'Tung på andningen. Välj lättare vikt än du tror i EMOM.'},
+{n:'Högt drag',k:'Helkropp',u:'Kettlebell',v:'Explosiv höftsträckning med hög armbåge, mellansteg mot snatch.',g:'Som en swing, men styr upp bellen mot axeln med hög armbåge när den är i toppen.',f:'Drar med armen tidigt. Bellen slår i underarmen.',t:''},
+{n:'Snatch',k:'Helkropp',u:'Kettlebell',v:'Kraftfullaste kettlebellyftet: från golv till rakt över huvudet i en rörelse.',g:'Svinga, dra högt och vrid handen runt bellen så den landar mjukt mot underarmen med rak arm.',f:'Bellen slår i underarmen. Pressar sista biten i stället för att dra.',t:'Lär dig högt drag först.'},
+{n:'Halo',k:'Rörlighet',u:'Kettlebell',v:'Rörlighet i axlar och bröstrygg. Bra uppvärmning.',g:'Håll bellen upp och ned vid hornen, för den runt huvudet i en cirkel. Byt riktning.',f:'Svankar. För tung vikt.',t:''},
+{n:'Turkisk get-up',k:'Helkropp',u:'Kettlebell',v:'Axelstabilitet och kroppskontroll genom hela rörelsekedjan.',g:'Från liggande med rak arm upp: upp på armbåge, på hand, bryggan, svep benet under, upp till stående. Samma väg ned.',f:'Tappar blicken på bellen. Hastar genom stegen.',t:'Ta en position i taget. Kan köras helt utan vikt först.'},
+{n:'Bärning',k:'Bål',u:'Kettlebell',v:'Greppstyrka och bålstabilitet under gång.',g:'Håll bellen i en hand, axlarna i nivå, gå rakt utan att luta.',f:'Lutar åt sidan. Höjer axeln.',t:''},
+{n:'Ab-roller',k:'Bål',u:'Ab-roller',v:'Starkaste övningen för raka bukmuskeln och ett stabilt bäcken i löpning.',g:'Stå på knä, rulla ut så långt du kan hålla ländryggen neutral, dra tillbaka med bålen.',f:'Svankar i ytterläget. Drar med armarna.',t:'Korta rörelser först. Öka längden när ryggen håller formen.'},
+{n:'Band-rodd',k:'Överkropp drag',u:'Gummiband',v:'Dragstyrka hemma utan vikter.',g:'Fäst bandet i höjd med bröstet. Dra armbågarna bakåt nära kroppen, kläm ihop skulderbladen.',f:'Rycker. Lutar bakåt för att få mer motstånd.',t:''},
+{n:'Band-axelpress',k:'Överkropp tryck',u:'Gummiband',v:'Axelstyrka över huvudet, balanserar chins.',g:'Stå på bandet, händerna vid axlarna, pressa rakt upp utan att svanka.',f:'Svankar. Pressar framåt i stället för rakt upp.',t:''},
+{n:'Band good mornings',k:'Baksida',u:'Gummiband',v:'Höftfällning med lätt motstånd, skonsamt mot ländryggen.',g:'Bandet under fötterna och över nacken. Fäll i höften med rak rygg, tryck tillbaka med sätet.',f:'Böjer knäna. Rundar ryggen.',t:''},
+{n:'Pallof press',k:'Bål',u:'Gummiband',v:'Antirotation: bålen lär sig stå emot vridning, vilket håller bäckenet stabilt i löpning.',g:'Bandet fäst i sidan, händerna vid bröstet. Pressa rakt fram utan att vrida bålen, håll, tillbaka.',f:'Låter bålen vrida sig. Håller andan.',t:''},
+{n:'Hollow hold',k:'Bål',u:'Ingen',v:'Håller hela framsidan spänd i en linje, grunden för bålkontroll.',g:'Rygg i golvet, ländryggen tryckt mot underlaget. Lyft axlar och ben, armarna över huvudet. Håll.',f:'Ländryggen lyfter från golvet.',t:'Böj knäna eller håll armarna längs sidorna om ryggen lyfter.'},
+{n:'Planka',k:'Bål',u:'Ingen',v:'Bålstabilitet i rak linje.',g:'Armbågarna under axlarna, rak linje från huvud till hälar, spänn sätet.',f:'Höften sjunker eller skjuts upp.',t:''},
+{n:'Situps',k:'Bål',u:'Ingen',v:'Rörlig bålövning, kompletterar statiska hållningar.',g:'Knäna böjda, händerna vid tinningarna. Rulla upp kota för kota, kontrollerat ned.',f:'Drar i nacken. Kastar sig upp.',t:''},
+{n:'Vila',k:'Övrigt',u:'Ingen',v:'Inbyggd paus i ett intervallpass.',g:'Stå eller gå lugnt tills nästa station börjar.',f:'',t:''}
+];
+const ovnMap = {};
+OVN.forEach(o => { ovnMap[o.n] = o; });
+const ovnFind = (namn) => ovnMap[namn] || ovnMap[FIG_ALIAS[namn]] || null;
+const OVN_KAT = [];
+OVN.forEach(o => { if (OVN_KAT.indexOf(o.k) === -1) OVN_KAT.push(o.k); });
 
 /* ================= hjälpare ================= */
 const fmtDate = iso => new Date(iso).toLocaleDateString('sv-SE', { weekday:'short', day:'numeric', month:'short' });
@@ -778,7 +924,7 @@ let homeTab = 'styrka';
 let editTab = 'styrka';
 let selectedWeek = null;   // {year, week} i kalendern
 let timer = null;          // {ei, si, left, handle}  (stretch)
-let figPick = null;        // index på övning vars figur väljs
+let libPick = null;        // {i, sel} – öppet övningsbibliotek
 let emomHandle = null;     // intervall-id för emom-loopen
 let emomIdx = -2;          // -2 = ej startad, -1 = förberedelse, 0.. = station
 let emomBeeped = {};
@@ -824,7 +970,7 @@ function render(){
     else if (view === 'editEmom') renderEditEmom();
     else if (view === 'editRun') renderEditRun();
     renderModal();
-    renderFigPick();
+    renderLib();
   } catch(err){
     $app.innerHTML = `<div class="topbar"><h1>Hoppsan</h1></div>
       <div class="card"><p style="margin:0 0 12px">Något gick fel vid ritningen av vyn (${esc(err.message)}).</p>
@@ -832,7 +978,7 @@ function render(){
   }
 }
 function recover(){
-  active = null; save(K.A, null); modal = null; editDraft = null; runDraft = null; figPick = null;
+  active = null; save(K.A, null); modal = null; editDraft = null; runDraft = null; libPick = null;
   stopTimer(); stopEmomLoop(); keepAwake(false); go('home');
 }
 
@@ -1261,7 +1407,7 @@ function renderEmomRun(){
 
   if (st.idle){
     const list = a.ex.map((e,i) => `<div class="emom-li">
-        <span class="n">${i+1}</span><span class="f">${figSvg(e.fig)}</span>
+        <span class="n">${i+1}</span><span class="f">${figSVG(e.fig || e.name, {small:true})}</span>
         <span class="nm">${esc(e.name)}</span><span class="rp">${esc(e.reps || '')}</span></div>`).join('');
     $app.innerHTML = `
       <div class="topbar">
@@ -1301,7 +1447,7 @@ function renderEmomRun(){
     const nx = a.ex[(st.ei + 1) % a.ex.length];
     const lastOne = st.idx === st.total - 1;
     stage = `<div class="emom-stage${warn?'':' go'}">
-        <div class="emom-fig">${figSvg(e.fig)}</div>
+        <div class="emom-fig">${figSVG(e.fig || e.name, {small:true})}</div>
         <p class="emom-name">${esc(e.name)}</p>
         <p class="emom-reps">${esc(repsLabel(e.reps))}</p>
         ${ring}
@@ -1716,6 +1862,7 @@ function renderEditTemplate(){
       </div>
       <label class="checkline"><input type="checkbox" ${e.perSide?'checked':''} onchange="App.draftEx(${i},'perSide',this.checked)"> Per sida/ben</label>
       ${i > 0 ? `<label class="checkline"><input type="checkbox" ${linked?'checked':''} onchange="App.toggleLink(${i})"> Superset med föregående</label>${hint}` : ''}
+      ${libBtn(i, e.name)}
     </div>`;
   }).join('');
 
@@ -1754,6 +1901,7 @@ function renderEditStretch(){
       <div class="field" style="margin:0"><label>Hålltid (sek)</label>
         <input type="number" min="5" max="300" step="5" value="${e.hold}" oninput="App.draftEx(${i},'hold',this.value)"></div>
       <label class="checkline"><input type="checkbox" ${e.perSide?'checked':''} onchange="App.draftEx(${i},'perSide',this.checked)"> Per sida</label>
+      ${libBtn(i, e.name)}
     </div>`).join('');
 
   const secs = a.reduce((s,e) => s + (+e.hold||0) * (e.perSide?2:1), 0);
@@ -1787,7 +1935,7 @@ function addEx(){
   const k = editDraft.kind;
   editDraft.exercises.push(
     k === 'stretch' ? { id:uid(), name:'', hold:45, perSide:true } :
-    k === 'emom'    ? { id:uid(), name:'', reps:'', fig:'generic' } :
+    k === 'emom'    ? { id:uid(), name:'', reps:'', fig:'' } :
                       { id:uid(), name:'', sets:3, target:'8–10', perSide:false, sg:null });
   render();
 }
@@ -1848,8 +1996,8 @@ function deleteTemplate(){
 function editEmom(id){
   if (id) editDraft = JSON.parse(JSON.stringify(getAll().find(x => x.id === id)));
   else editDraft = { id:uid(), kind:'emom', name:'', note:'', interval:60, rounds:4,
-    exercises:[{ id:uid(), name:'', reps:'', fig:'swing' }], isNew:true };
-  editDraft.exercises.forEach(e => { if (!e.fig) e.fig = 'generic'; });
+    exercises:[{ id:uid(), name:'', reps:'', fig:'' }], isNew:true };
+
   go('editEmom');
 }
 function renderEditEmom(){
@@ -1865,9 +2013,7 @@ function renderEditEmom(){
         <div class="field" style="margin:0"><label>Reps</label>
           <input type="text" value="${esc(e.reps || '')}" placeholder="15" oninput="App.draftEx(${i},'reps',this.value)"></div>
       </div>
-      <button class="figpick" onclick="App.openFigPick(${i})">
-        ${figSvg(e.fig)}<span>${esc((FIG[e.fig] || FIG.generic).label)} · tryck för att byta figur</span>
-      </button>
+      ${libBtn(i, e.fig || e.name)}
     </div>`).join('');
 
   const stations = a.length * (t.rounds || 1);
@@ -1896,24 +2042,75 @@ function renderEditEmom(){
     ${t.isNew ? '' : `<div style="height:10px"></div><button class="btn danger" onclick="App.deleteTemplate()">Ta bort hela mallen</button>`}`;
 }
 
-/* ---------- figurväljare ---------- */
-function openFigPick(i){ figPick = i; render(); }
-function closeFigPick(){ figPick = null; render(); }
-function chooseFig(key){
-  if (figPick != null && editDraft && editDraft.exercises[figPick]) editDraft.exercises[figPick].fig = key;
-  figPick = null; render();
+/* ---------- övningsbibliotek ---------- */
+function libBtn(i, namn){
+  const o = ovnFind(namn);
+  const txt = o ? esc(o.n) + ' · ' + esc(o.k) : 'Välj från biblioteket';
+  return `<button class="libbtn" onclick="App.openLib(${i})">
+    ${figSVG(namn, {small:true})}<span>${txt}</span></button>`;
 }
-function renderFigPick(){
-  if (figPick == null || !editDraft || !editDraft.exercises[figPick]) return;
-  const cur = editDraft.exercises[figPick].fig;
-  const grid = Object.keys(FIG).map(k =>
-    `<button class="figbtn${cur === k ? ' on' : ''}" onclick="App.chooseFig('${k}')">${figSvg(k)}<span>${esc(FIG[k].label)}</span></button>`).join('');
-  $app.insertAdjacentHTML('beforeend', `
-    <div class="overlay" onclick="App.closeFigPick()">
-      <div class="dialog figdlg" onclick="event.stopPropagation()">
-        <p style="margin:0 0 10px;font-size:15px;color:var(--pencil)">Välj figur</p>
-        <div class="figgrid">${grid}</div>
+function openLib(i){ libPick = { i: i, sel: null }; render(); }
+function closeLib(){ libPick = null; render(); }
+function libOpen(namn){ if (libPick) { libPick.sel = namn; render(); } }
+function libBack(){ if (libPick) { libPick.sel = null; render(); } }
+function libUse(){
+  if (!libPick || !libPick.sel || !editDraft) return;
+  const e = editDraft.exercises[libPick.i];
+  if (e){
+    e.name = libPick.sel;
+    if (editDraft.kind === 'emom') e.fig = libPick.sel;
+  }
+  libPick = null; editError = null; render();
+}
+function libFilter(v){
+  const q = String(v == null ? '' : v).toLowerCase().trim();
+  const syns = {};
+  document.querySelectorAll('.libitem').forEach(el => {
+    const hit = !q || el.getAttribute('data-k').indexOf(q) !== -1;
+    el.style.display = hit ? '' : 'none';
+    if (hit) syns[el.getAttribute('data-c')] = true;
+  });
+  document.querySelectorAll('.libcat').forEach(el => {
+    el.style.display = syns[el.getAttribute('data-c')] ? '' : 'none';
+  });
+}
+function renderLib(){
+  if (libPick == null) return;
+  let inner;
+  if (libPick.sel){
+    const o = ovnFind(libPick.sel);
+    if (!o){ libPick.sel = null; return renderLib(); }
+    const sec = (rub, txt) => txt ? `<div class="libsec"><h4>${rub}</h4><p>${esc(txt)}</p></div>` : '';
+    inner = `
+      <div class="libhead">
+        <button class="bk" onclick="App.libBack()">‹</button>
+        <h3>${esc(o.n)}</h3>
       </div>
+      <div class="libfig">${figSVG(o.n, {})}</div>
+      <p class="libmeta">${esc(o.k)} · ${esc(o.u)}</p>
+      ${sec('Utförande', o.g)}${sec('Vanliga fel', o.f)}${sec('Tänk på', o.t)}${sec('Varför', o.v)}
+      ${libPick.i >= 0 ? `<div class="libuse"><button class="btn" onclick="App.libUse()">Använd i passet</button></div>` : ''}`;
+  } else {
+    let lista = '';
+    OVN_KAT.forEach(kat => {
+      lista += `<div class="libcat" data-c="${esc(kat)}">${esc(kat)}</div>`;
+      OVN.filter(o => o.k === kat).forEach(o => {
+        const nyckel = esc((o.n + ' ' + o.k + ' ' + o.u).toLowerCase());
+        lista += `<button class="libitem" data-c="${esc(kat)}" data-k="${nyckel}" onclick="App.libOpen(${JSON.stringify(o.n)})">
+          ${figSVG(o.n, {small:true})}
+          <span class="nm">${esc(o.n)}<span class="ut">${esc(o.u)}</span></span>
+          <span class="ch">›</span></button>`;
+      });
+    });
+    inner = `
+      <div class="libhead"><h3>Övningsbibliotek</h3>
+        <button class="bk" onclick="App.closeLib()">✕</button></div>
+      <input class="libsok" type="text" placeholder="Sök övning, kategori eller utrustning" oninput="App.libFilter(this.value)">
+      ${lista}`;
+  }
+  $app.insertAdjacentHTML('beforeend', `
+    <div class="overlay" onclick="App.closeLib()">
+      <div class="dialog libdlg" onclick="event.stopPropagation()">${inner}</div>
     </div>`);
 }
 
@@ -2008,7 +2205,7 @@ window.App = { go, setHomeTab, setEditTab, startRun, resume, tapSet, adj, clearS
   editTemplate, editStretch, editEmom, editRun, draftField, draftEx, draftNum, draftRun, draftRunRe,
   addEx, removeEx, moveEx, toggleLink, saveTemplate, deleteTemplate, saveRun, deleteRun,
   startEmom, pauseEmom, resumeEmom, finishEmomEarly, toggleMiss, saveEmom, discardEmom,
-  openFigPick, closeFigPick, chooseFig,
+  openLib, closeLib, libOpen, libBack, libUse, libFilter,
   modalYes, modalNo, recover };
 
 document.addEventListener('visibilitychange', () => {
@@ -2023,8 +2220,25 @@ document.addEventListener('visibilitychange', () => {
 (function migrate(){
   const all = getAll();
   let dirty = false;
-  all.forEach(t => { if (!t.kind){ t.kind = 'styrka'; dirty = true; } });
+  all.forEach(t => {
+    if (!t.kind){ t.kind = 'styrka'; dirty = true; }
+    if (t.kind === 'emom') t.exercises.forEach(e => {
+      if (e.fig && FIG_MIGRATE[e.fig]){ e.fig = FIG_MIGRATE[e.fig]; dirty = true; }
+    });
+  });
   if (dirty) save(K.T, all);
+  const ss = getSessions();
+  let d2 = false;
+  ss.forEach(x => { if (x.kind === 'emom') x.ex.forEach(e => {
+    if (e.fig && FIG_MIGRATE[e.fig]){ e.fig = FIG_MIGRATE[e.fig]; d2 = true; }
+  }); });
+  if (d2) save(K.S, ss);
+  const act = load(K.A, null);
+  if (act && act.kind === 'emom'){
+    let d3 = false;
+    act.ex.forEach(e => { if (e.fig && FIG_MIGRATE[e.fig]){ e.fig = FIG_MIGRATE[e.fig]; d3 = true; } });
+    if (d3){ save(K.A, act); active = act; }
+  }
 })();
 
 seedStrength(); seedStretch(); seedEmom(); seedRuns();

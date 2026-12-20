@@ -28,6 +28,8 @@
   --sky-soft:#CDE7F7;
   --lav:#B9A7E3;
   --lav-soft:#E2D9F4;
+  --coral:#F0A182;
+  --coral-soft:#FBDED2;
   --blue:#2F54D0;
   --danger:#B4432F;
   --radius:14px;
@@ -65,6 +67,7 @@ input,select{font-family:inherit;font-size:16px}
 .hl-underline.mint{background:linear-gradient(transparent 62%, var(--mint) 62%, var(--mint) 94%, transparent 94%)}
 .hl-underline.sky{background:linear-gradient(transparent 62%, var(--sky) 62%, var(--sky) 94%, transparent 94%)}
 .hl-underline.lav{background:linear-gradient(transparent 62%, var(--lav) 62%, var(--lav) 94%, transparent 94%)}
+.hl-underline.coral{background:linear-gradient(transparent 62%, var(--coral) 62%, var(--coral) 94%, transparent 94%)}
 .back{
   border:1.5px solid var(--line);background:var(--card);color:var(--ink);
   border-radius:10px;width:40px;height:40px;font-size:20px;line-height:1;
@@ -332,7 +335,35 @@ input,select{font-family:inherit;font-size:16px}
 
 /* ---------- emom ---------- */
 .seg button.on.lav{background:var(--lav)}
+.seg button.on.coral{background:var(--coral)}
 .seg.seg4 button{font-size:14px;padding:9px 2px}
+.seg.seg5{gap:2px;padding:3px}
+.seg.seg5 button{font-size:13px;padding:9px 0;border-radius:8px}
+
+/* ---------- amrap ---------- */
+.am-stage{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:8px;text-align:center}
+.am-clock{font-family:'IBM Plex Mono',monospace;font-size:62px;font-weight:600;letter-spacing:-.03em;line-height:1;margin:2px 0 0}
+.am-clock.warn{color:var(--danger)}
+.am-clock.ute{font-size:34px;color:var(--danger)}
+.am-sub{font-size:14px;color:var(--pencil);margin:6px 0 0}
+.am-varv{display:flex;align-items:baseline;justify-content:center;gap:9px;margin:12px 0 2px}
+.am-varv .n{font-family:'IBM Plex Mono',monospace;font-size:52px;font-weight:600;line-height:1}
+.am-varv .l{font-size:16px;color:var(--pencil)}
+.am-stage.bump .am-varv .n{animation:ambump .45s ease-out}
+@keyframes ambump{from{transform:scale(1.35);color:var(--coral)}to{transform:scale(1)}}
+.am-list{padding:2px 0 0}
+.am-li{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px}
+.am-li .n{width:20px;flex:none;font-size:13px;color:var(--pencil);font-family:'IBM Plex Mono',monospace}
+.am-li .f{width:42px;flex:none}
+.am-li .nm{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.am-li .rp{font-size:14px;color:var(--pencil);font-family:'IBM Plex Mono',monospace}
+.btn.coral{background:var(--coral);color:var(--ink)}
+.amrep{display:flex;align-items:center;gap:10px;margin-top:8px}
+.amrep .adj{width:56px;height:52px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:26px;color:var(--ink)}
+.amrep .val{flex:1;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:600}
+.amsteg{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.amsteg button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px}
+.amsteg button.on{background:var(--coral);border-color:var(--coral);font-weight:600}
 .emom-stage{
   background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
   padding:14px 14px 16px;margin-bottom:8px;text-align:center;
@@ -361,7 +392,8 @@ input,select{font-family:inherit;font-size:16px}
 .emom-li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px}
 .emom-li.cur{background:var(--lav-soft)}
 .emom-li .n{width:22px;flex:none;font-size:13px;color:var(--pencil);font-family:'IBM Plex Mono',monospace}
-.emom-li .f{width:30px;flex:none}
+.emom-li .f{width:42px;flex:none}
+.emom-li .f .figbox,.am-li .f .figbox{width:100%}
 .emom-li .nm{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .emom-li.cur .nm{font-weight:600}
 .emom-li .rp{font-size:14px;color:var(--pencil);font-family:'IBM Plex Mono',monospace}
@@ -406,7 +438,7 @@ const uid  = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' +
 const K = {
   T:'styrka.templates', S:'styrka.sessions', A:'styrka.active', R:'styrka.runs',
   SEED:'styrka.seeded', SEED_ST:'styrka.seededStretch', SEED_RUN:'styrka.seededRuns',
-  SEED_EM:'styrka.seededEmom'
+  SEED_EM:'styrka.seededEmom', SEED_AM:'styrka.seededAmrap'
 };
 const MAX_SS = 4;
 
@@ -414,6 +446,7 @@ const getAll       = () => load(K.T, []);
 const getTemplates = () => getAll().filter(t => (t.kind || 'styrka') === 'styrka');
 const getStretches = () => getAll().filter(t => t.kind === 'stretch');
 const getEmoms     = () => getAll().filter(t => t.kind === 'emom');
+const getAmraps    = () => getAll().filter(t => t.kind === 'amrap');
 const getRuns      = () => load(K.R, []);
 const getSessions  = () => load(K.S, []);
 
@@ -479,6 +512,28 @@ function seedEmom(){
     ]),
   ]));
   mark(K.SEED_EM);
+}
+
+function seedAmrap(){
+  if (load(K.SEED_AM, null) !== null || getAmraps().length) { mark(K.SEED_AM); return; }
+  const mk = (name, note, minutes, exs) => ({
+    id:uid(), kind:'amrap', name, note, minutes,
+    exercises: exs.map(e => ({ id:uid(), name:e[0], reps:e[1], fig:e[2] }))
+  });
+  save(K.T, getAll().concat([
+    mk('AMRAP 20 – helkropp', '4 övningar, så många varv du hinner', 20, [
+      ['Kettlebell-swing', '15', 'Kettlebell-swing'],
+      ['Armhävningar', '10', 'Armhävningar'],
+      ['Goblet squat', '12', 'Goblet squat'],
+      ['Chins', '5', 'Chins'],
+    ]),
+    mk('AMRAP 12 – kort', '3 övningar, högt tempo', 12, [
+      ['Kettlebell-swing', '20', 'Kettlebell-swing'],
+      ['Armhävningar', '12', 'Armhävningar'],
+      ['Situps', '15', 'Situps'],
+    ]),
+  ]));
+  mark(K.SEED_AM);
 }
 
 function seedRuns(){
@@ -846,10 +901,11 @@ function isoWeek(d){
 
 const isStretch = s => s.kind === 'stretch';
 const isEmom    = s => s.kind === 'emom';
-const kindOf    = s => s.kind === 'stretch' ? 't' : s.kind === 'emom' ? 'k' : 's';
-const KCOL = { s:'var(--hl)', t:'var(--mint)', k:'var(--lav)' };
+const isAmrap   = s => s.kind === 'amrap';
+const kindOf    = s => s.kind === 'stretch' ? 't' : s.kind === 'emom' ? 'k' : s.kind === 'amrap' ? 'a' : 's';
+const KCOL = { s:'var(--hl)', t:'var(--mint)', k:'var(--lav)', a:'var(--coral)' };
 function dayFill(set){
-  const ks = ['s','t','k'].filter(x => set && set[x]);
+  const ks = ['s','t','k','a'].filter(x => set && set[x]);
   if (!ks.length) return '';
   if (ks.length === 1) return KCOL[ks[0]];
   const step = 360 / ks.length;
@@ -960,6 +1016,8 @@ function render(){
     else if (view === 'stretch') renderStretchRun();
     else if (view === 'emom') renderEmomRun();
     else if (view === 'emomReport') renderEmomReport();
+    else if (view === 'amrap') renderAmrapRun();
+    else if (view === 'amrapReport') renderAmrapReport();
     else if (view === 'done') renderDone();
     else if (view === 'history') renderHistory();
     else if (view === 'week') renderWeek();
@@ -968,6 +1026,7 @@ function render(){
     else if (view === 'editTemplate') renderEditTemplate();
     else if (view === 'editStretch') renderEditStretch();
     else if (view === 'editEmom') renderEditEmom();
+    else if (view === 'editAmrap') renderEditAmrap();
     else if (view === 'editRun') renderEditRun();
     renderModal();
     renderLib();
@@ -1004,7 +1063,7 @@ function renderHome(){
   }
   const wkSessions = sessions.filter(s => { const d = new Date(s.start); return d >= mon; });
 
-  const list = homeTab === 'styrka' ? getTemplates() : homeTab === 'emom' ? getEmoms() : getStretches();
+  const list = homeTab === 'styrka' ? getTemplates() : homeTab === 'emom' ? getEmoms() : homeTab === 'amrap' ? getAmraps() : getStretches();
   const cards = list.map(t => {
     const last = lastSessionFor(t.id);
     let meta;
@@ -1013,6 +1072,8 @@ function renderHome(){
       meta = `${t.exercises.length} övningar${ss ? ' · ' + ss + ' superset' : ''}`;
     } else if (homeTab === 'emom'){
       meta = `${t.exercises.length} stationer · ${t.rounds} varv · ${emomMins(t)} min`;
+    } else if (homeTab === 'amrap'){
+      meta = `${t.minutes} min · ${t.exercises.length} övningar per varv`;
     } else {
       const secs = t.exercises.reduce((a,e) => a + (e.hold||0) * (e.perSide?2:1), 0);
       meta = `${t.exercises.length} hållningar · ca ${Math.round(secs/60)} min`;
@@ -1020,7 +1081,7 @@ function renderHome(){
     meta += `${t.note ? ' · ' + esc(t.note) : ''} · senast: ${last ? fmtDate(last.start) : 'aldrig'}`;
     return `<button class="card tcard" onclick="App.startRun('${t.id}')">
       <p class="name">${esc(t.name)}</p><span class="meta">${meta}</span></button>`;
-  }).join('') || `<div class="empty">Inga ${homeTab === 'styrka' ? 'styrkepass' : homeTab === 'emom' ? 'EMOM-pass' : 'stretchpass'} ännu. Skapa under Redigera.</div>`;
+  }).join('') || `<div class="empty">Inga ${homeTab === 'styrka' ? 'styrkepass' : homeTab === 'emom' ? 'EMOM-pass' : homeTab === 'amrap' ? 'AMRAP-pass' : 'stretchpass'} ännu. Skapa under Redigera.</div>`;
 
   const resume = active ? `<button class="btn" style="margin-bottom:12px" onclick="App.resume()">Fortsätt pågående pass – ${esc(active.name)}</button>` : '';
 
@@ -1030,9 +1091,10 @@ function renderHome(){
     <p class="weekcount"><b>${weekCount} ${weekCount === 1 ? 'dag' : 'dagar'}</b> med träning den här veckan · ${wkSessions.length} pass</p>
     ${resume}
     <div class="section-label">Starta pass</div>
-    <div class="seg">
+    <div class="seg seg4">
       <button class="${homeTab==='styrka'?'on':''}" onclick="App.setHomeTab('styrka')">Styrka</button>
       <button class="${homeTab==='emom'?'on lav':''}" onclick="App.setHomeTab('emom')">EMOM</button>
+      <button class="${homeTab==='amrap'?'on coral':''}" onclick="App.setHomeTab('amrap')">AMRAP</button>
       <button class="${homeTab==='stretch'?'on mint':''}" onclick="App.setHomeTab('stretch')">Stretch</button>
     </div>
     ${cards}
@@ -1055,7 +1117,12 @@ function startRun(tId){
     return;
   }
   if (!active){
-    if (t.kind === 'emom'){
+    if (t.kind === 'amrap'){
+      active = { id:uid(), kind:'amrap', tId:t.id, name:t.name, start:new Date().toISOString(),
+        minutes: t.minutes || 20,
+        ex: t.exercises.map(e => ({ name:e.name, reps:e.reps, fig:e.fig || '' })),
+        startAt:null, pausedMs:0, pauseAt:null, rounds:0, roundsAtBell:null, steg:0 };
+    } else if (t.kind === 'emom'){
       active = { id:uid(), kind:'emom', tId:t.id, name:t.name, start:new Date().toISOString(),
         interval: t.interval || 60, rounds: t.rounds || 1,
         ex: t.exercises.map(e => ({ name:e.name, reps:e.reps, fig:e.fig || 'generic' })),
@@ -1075,6 +1142,7 @@ function startRun(tId){
 function viewForActive(){
   if (!active) return 'home';
   if (active.kind === 'emom') return active.end ? 'emomReport' : 'emom';
+  if (active.kind === 'amrap') return active.end ? 'amrapReport' : 'amrap';
   return active.kind === 'stretch' ? 'stretch' : 'run';
 }
 function resume(){ if (active) go(viewForActive()); }
@@ -1315,11 +1383,12 @@ function emomState(){
 function stopEmomLoop(){ if (emomHandle){ clearInterval(emomHandle); emomHandle = null; } }
 function ensureEmomLoop(){
   if (emomHandle) return;
-  if (!active || active.kind !== 'emom' || active.end) return;
+  if (!active || (active.kind !== 'emom' && active.kind !== 'amrap') || active.end) return;
   if (active.startAt == null || active.pauseAt) return;
   emomHandle = setInterval(emomTick, 100);
 }
 function emomTick(){
+  if (active && active.kind === 'amrap') return amrapTick();
   if (!active || active.kind !== 'emom' || active.end){ stopEmomLoop(); return; }
   const st = emomState();
   if (st.done){ stopEmomLoop(); finishEmomPass(st.total); return; }
@@ -1519,9 +1588,209 @@ function discardEmom(){
   });
 }
 
+/* ---------- amrap: tidsmotor ---------- */
+function amrapState(){
+  const a = active, tot = a.minutes * 60000;
+  if (a.startAt == null) return { idle:true, tot };
+  const el = (a.pauseAt || Date.now()) - a.startAt - a.pausedMs;
+  if (el < 0) return { prep:true, left: Math.max(1, Math.ceil(-el/1000)), frac: Math.min(1, -el/(PREP*1000)) };
+  const kvar = tot - el;
+  if (kvar <= 0) return { ute:true, over: Math.floor(-kvar/1000) };
+  return { left: Math.ceil(kvar/1000), halv: el >= tot/2 };
+}
+function amrapTick(){
+  if (!active || active.kind !== 'amrap' || active.end){ stopEmomLoop(); return; }
+  const st = amrapState();
+  if (st.ute){
+    if (active.roundsAtBell == null){
+      active.roundsAtBell = active.rounds;
+      save(K.A, active);
+      cue('end'); keepAwake(false);
+      if (view === 'amrap') render();
+      return;
+    }
+    if (view === 'amrap') paintAmrap(st);
+    return;
+  }
+  if (st.prep){
+    if (st.left <= 3 && !emomBeeped['p'+st.left]){ emomBeeped['p'+st.left] = true; cue('tick'); }
+    if (emomIdx !== -1){ emomIdx = -1; if (view === 'amrap') render(); return; }
+    if (view === 'amrap') paintAmrap(st);
+    return;
+  }
+  if (emomIdx !== 0){ emomIdx = 0; emomBeeped = {}; cue('go'); if (view === 'amrap') render(); return; }
+  if (st.halv && !emomBeeped.halv){ emomBeeped.halv = true; cue('tick'); }
+  if (st.left <= 60 && !emomBeeped.sista){ emomBeeped.sista = true; cue('go'); }
+  if (st.left <= 3 && st.left >= 1 && !emomBeeped['t'+st.left]){ emomBeeped['t'+st.left] = true; cue('tick'); }
+  if (view === 'amrap') paintAmrap(st);
+}
+function paintAmrap(st){
+  const el = document.getElementById('amClock');
+  if (!el){ if (view === 'amrap') render(); return; }
+  if (st.ute){ el.textContent = 'Tiden ute'; el.className = 'am-clock ute'; return; }
+  el.textContent = st.prep ? String(st.left) : fmtClock(st.left);
+  el.className = 'am-clock' + (st.left <= 10 && !st.prep ? ' warn' : '');
+}
+function startAmrap(){
+  initAudio();
+  active.startAt = Date.now() + PREP*1000;
+  active.pausedMs = 0; active.pauseAt = null;
+  emomIdx = -2; emomBeeped = {};
+  save(K.A, active);
+  keepAwake(true);
+  stopEmomLoop(); ensureEmomLoop();
+  render();
+}
+function roundDone(){
+  if (!active || active.kind !== 'amrap') return;
+  active.rounds++;
+  save(K.A, active);
+  vib(40);
+  render();
+}
+function roundUndo(){
+  if (!active || active.kind !== 'amrap' || active.rounds === 0) return;
+  active.rounds--;
+  save(K.A, active);
+  render();
+}
+function finishAmrap(){
+  stopEmomLoop(); keepAwake(false);
+  active.end = new Date().toISOString();
+  if (active.roundsAtBell == null) active.roundsAtBell = active.rounds;
+  save(K.A, active);
+  go('amrapReport');
+}
+function avslutaAmrap(){
+  const st = amrapState();
+  if (st.idle || (st.prep)){
+    ask('Passet har inte börjat. Kasta det?', 'Kasta passet', () => {
+      stopEmomLoop(); keepAwake(false);
+      active = null; save(K.A, null); go('home');
+    });
+    return;
+  }
+  if (active.rounds === 0 && !st.ute){
+    ask('Inga varv klara än. Kasta passet?', 'Kasta passet', () => {
+      stopEmomLoop(); keepAwake(false);
+      active = null; save(K.A, null); go('home');
+    });
+    return;
+  }
+  if (st.ute) return finishAmrap();
+  ask('Avsluta innan tiden är ute, efter ' + active.rounds + ' varv?', 'Avsluta', () => finishAmrap());
+}
+
+/* ---------- amrap: körvy ---------- */
+function renderAmrapRun(){
+  if (!active || active.kind !== 'amrap') return go('home');
+  if (active.end) return go('amrapReport');
+  ensureEmomLoop();
+  const a = active, st = amrapState();
+  const lista = a.ex.map((e,i) => `<div class="am-li">
+      <span class="n">${i+1}</span><span class="f">${figSVG(e.fig || e.name, {small:true})}</span>
+      <span class="nm">${esc(e.name)}</span><span class="rp">${esc(e.reps || '')}</span></div>`).join('');
+
+  if (st.idle){
+    $app.innerHTML = `
+      <div class="topbar">
+        <button class="back" onclick="App.go('home')">‹</button>
+        <h1 style="font-size:20px">${esc(a.name)}</h1>
+      </div>
+      <p class="emom-meta"><b>${a.minutes} minuter</b> · ${a.ex.length} övningar per varv · så många varv du hinner</p>
+      <div class="card am-list">${lista}</div>
+      <button class="btn" onclick="App.startAmrap()">Starta – ${PREP} s förberedelse</button>
+      <div style="height:10px"></div>
+      <button class="btn danger" onclick="App.abort()">Avbryt</button>
+      <p class="emom-meta" style="margin:14px 0 0">Tryck på den stora knappen varje gång du gått igenom alla övningar. Signal vid halvtid och sista minuten.</p>`;
+    return;
+  }
+
+  const paused = !!a.pauseAt;
+  let klocka, under;
+  if (st.prep){
+    klocka = `<p id="amClock" class="am-clock">${st.left}</p>`;
+    under = `<p class="am-sub">Gör dig redo · ${a.minutes} min, ${a.ex.length} övningar per varv</p>`;
+  } else if (st.ute){
+    klocka = `<p id="amClock" class="am-clock ute">Tiden ute</p>`;
+    under = `<p class="am-sub">Gör klart varvet du är inne i och avsluta</p>`;
+  } else {
+    klocka = `<p id="amClock" class="am-clock${st.left <= 10 ? ' warn' : ''}">${fmtClock(st.left)}</p>`;
+    under = `<p class="am-sub">kvar av ${a.minutes} min</p>`;
+  }
+  const bump = (emomIdx === 0 && a.rounds > 0) ? ' bump' : '';
+
+  $app.innerHTML = `
+    <div class="topbar">
+      <button class="back" onclick="App.go('home')">‹</button>
+      <h1 style="font-size:20px">${esc(a.name)}</h1>
+      <span class="sub">${a.rounds} varv</span>
+    </div>
+    <div class="am-stage${bump}">
+      ${klocka}${under}
+      <div class="am-varv"><span class="n">${a.rounds}</span><span class="l">${a.rounds === 1 ? 'varv klart' : 'varv klara'}</span></div>
+    </div>
+    <div class="card am-list">${lista}</div>
+    ${st.prep ? '' : `<button class="btn coral" onclick="App.roundDone()">Varv klart${st.ute ? ' (efter tiden)' : ''}</button><div style="height:8px"></div>`}
+    ${a.rounds > 0 && !st.ute ? `<button class="btn ghost" style="padding:9px" onclick="App.roundUndo()">Ångra senaste varvet</button><div style="height:8px"></div>` : ''}
+    ${st.ute ? '' : (paused ? `<button class="btn ghost" onclick="App.resumeEmom()">Fortsätt</button>` : `<button class="btn ghost" onclick="App.pauseEmom()">Pausa</button>`)}
+    <div style="height:10px"></div>
+    <button class="btn danger" onclick="App.avslutaAmrap()">${st.ute ? 'Avsluta och spara' : 'Avsluta passet'}</button>`;
+}
+
+/* ---------- amrap: rapport ---------- */
+function setSteg(n){ if (active){ active.steg = n; save(K.A, active); render(); } }
+function repRounds(d){
+  if (!active) return;
+  active.rounds = Math.max(0, active.rounds + d);
+  if (active.steg >= active.ex.length) active.steg = 0;
+  save(K.A, active); render();
+}
+function renderAmrapReport(){
+  if (!active || active.kind !== 'amrap' || !active.end) return go('home');
+  const a = active;
+  const efter = a.rounds - (a.roundsAtBell == null ? a.rounds : a.roundsAtBell);
+  const steg = a.steg || 0;
+  const knappar = a.ex.map((e,i) =>
+    `<button class="${steg === i+1 ? 'on' : ''}" onclick="App.setSteg(${steg === i+1 ? 0 : i+1})">${esc(e.name)}</button>`).join('');
+  const mins = Math.max(1, Math.round((new Date(a.end) - new Date(a.start))/60000));
+  $app.innerHTML = `
+    <div class="topbar"><h1><span class="hl-underline coral">Hur långt kom du?</span></h1></div>
+    <p class="emom-meta" style="text-align:left;margin:0 0 10px">${esc(a.name)} · ${a.minutes} min${mins ? ' · ' + mins + ' min totalt' : ''}</p>
+    <div class="card">
+      <p class="exmeta" style="margin:0">Hela varv</p>
+      <div class="amrep">
+        <button class="adj" onclick="App.repRounds(-1)">−</button>
+        <span class="val">${a.rounds}</span>
+        <button class="adj" onclick="App.repRounds(1)">+</button>
+      </div>
+      ${efter > 0 ? `<p class="exmeta" style="margin:8px 0 0">Varav ${efter} klart efter tiden</p>` : ''}
+    </div>
+    <div class="card">
+      <p class="exmeta" style="margin:0 0 2px">Kom du en bit in i nästa varv?</p>
+      <p class="exmeta" style="margin:0">Tryck på den sista övningen du hann med.</p>
+      <div class="amsteg">${knappar}</div>
+    </div>
+    <button class="btn" onclick="App.saveAmrap()">Spara passet</button>
+    <div style="height:10px"></div>
+    <button class="btn danger" onclick="App.discardAmrap()">Kasta passet</button>`;
+}
+function saveAmrap(){
+  save(K.S, getSessions().concat([active]));
+  lastSummary = { session: active, prevTotal: null };
+  active = null; save(K.A, null);
+  go('done');
+}
+function discardAmrap(){
+  ask('Kasta passet utan att spara?', 'Kasta passet', () => {
+    active = null; save(K.A, null); go('home');
+  });
+}
+
 /* ---------- avsluta ---------- */
 function finish(){
   if (active && active.kind === 'emom') return finishEmomEarly();
+  if (active && active.kind === 'amrap') return avslutaAmrap();
   if (doneCount(active) === 0){
     ask('Inget loggat. Kasta passet?', 'Kasta passet', () => {
       active = null; save(K.A, null); stopTimer(); go('home');
@@ -1544,6 +1813,9 @@ function abort(){
 
 /* ---------- sammanfattning ---------- */
 function summaryRows(s){
+  if (isAmrap(s)){
+    return s.ex.map((e,i) => `<div class="summary-ex"><span>${esc(e.name)}${e.reps ? ' · ' + esc(e.reps) : ''}</span><span class="reps">${s.rounds}${(s.steg || 0) > i ? ' +1' : ''}</span></div>`).join('');
+  }
   if (isEmom(s)){
     const n = s.ex.length, stations = s.stations || 0, misses = s.misses || [];
     return s.ex.map((e, ei) => {
@@ -1559,6 +1831,10 @@ function summaryRows(s){
   return s.ex.map(e => `<div class="summary-ex"><span>${e.sg ? '<span class="sstag">⇄ </span>' : ''}${esc(e.name)}</span><span class="reps">${e.sets.map(v => v ?? '·').join(' / ')}</span></div>`).join('');
 }
 function sessionMeta(s){
+  if (isAmrap(s)){
+    const st = s.steg || 0;
+    return `${s.rounds} varv${st ? ' + ' + st + ' övningar' : ''} på ${s.minutes} min`;
+  }
   if (isEmom(s)){
     const m = (s.misses || []).length;
     return `${s.stations || 0} stationer · ${Math.round((s.stations||0)*(s.interval||60)/60)} min${m ? ' · ' + m + (m===1 ? ' miss' : ' missar') : ' · allt klart'}`;
@@ -1572,7 +1848,13 @@ function renderDone(){
   const s = lastSummary.session;
   const mins = s.end ? Math.max(1, Math.round((new Date(s.end) - new Date(s.start)) / 60000)) : null;
   let big, diff;
-  if (isEmom(s)){
+  if (isAmrap(s)){
+    const st = s.steg || 0;
+    const efter = s.rounds - (s.roundsAtBell == null ? s.rounds : s.roundsAtBell);
+    big = `<p class="bignum">${s.rounds} <span style="font-size:18px;font-weight:400">varv${st ? ' + ' + st : ''}</span></p>`;
+    const tot = s.rounds * s.ex.length + st;
+    diff = `<span class="diff">${tot} övningar på ${s.minutes} minuter${efter > 0 ? ' · ' + efter + ' varv klart efter tiden' : ''}</span>`;
+  } else if (isEmom(s)){
     const m = (s.misses || []).length, tot = s.stations || 0;
     big = `<p class="bignum">${tot} <span style="font-size:18px;font-weight:400">av ${s.ex.length * s.rounds} stationer</span></p>`;
     diff = m === 0
@@ -1592,7 +1874,7 @@ function renderDone(){
     } else diff = `<span class="diff">Första passet med den här mallen – nu finns det en baslinje.</span>`;
   }
   $app.innerHTML = `
-    <div class="topbar"><h1><span class="hl-underline${isEmom(s) ? ' lav' : isStretch(s) ? ' mint' : ''}">Klart!</span></h1></div>
+    <div class="topbar"><h1><span class="hl-underline${isAmrap(s) ? ' coral' : isEmom(s) ? ' lav' : isStretch(s) ? ' mint' : ''}">Klart!</span></h1></div>
     <div class="card">
       <p class="exmeta" style="margin:0">${esc(s.name)} · ${fmtDate(s.start)}${mins ? ' · ' + mins + ' min' : ''}</p>
       ${big}${diff}
@@ -1698,9 +1980,9 @@ function renderWeek(){
     </div>`;
   }).join('') || `<div class="empty">Inga pass den här veckan.</div>`;
 
-  const counts = { s:0, k:0, t:0 };
+  const counts = { s:0, k:0, a:0, t:0 };
   list.forEach(s => counts[kindOf(s)]++);
-  const label = [[counts.s,'styrka'],[counts.k,'EMOM'],[counts.t,'stretch']]
+  const label = [[counts.s,'styrka'],[counts.k,'EMOM'],[counts.a,'AMRAP'],[counts.t,'stretch']]
     .filter(x => x[0]).map(x => x[0] + ' ' + x[1]).join(', ');
   $app.innerHTML = `
     <div class="topbar">
@@ -1750,8 +2032,8 @@ function renderEdit(){
     html = (getRuns().map(r => runCard(r, true)).join('') || `<div class="empty">Inga löppass.</div>`)
       + `<button class="btn ghost" onclick="App.editRun(null)">+ Nytt löppass</button>`;
   } else {
-    const fn = editTab === 'styrka' ? 'editTemplate' : editTab === 'emom' ? 'editEmom' : 'editStretch';
-    const list = editTab === 'styrka' ? getTemplates() : editTab === 'emom' ? getEmoms() : getStretches();
+    const fn = editTab === 'styrka' ? 'editTemplate' : editTab === 'emom' ? 'editEmom' : editTab === 'amrap' ? 'editAmrap' : 'editStretch';
+    const list = editTab === 'styrka' ? getTemplates() : editTab === 'emom' ? getEmoms() : editTab === 'amrap' ? getAmraps() : getStretches();
     html = (list.map(t => {
       let meta;
       if (editTab === 'styrka'){
@@ -1759,6 +2041,8 @@ function renderEdit(){
         meta = `${t.exercises.length} övningar${ss ? ' · ' + ss + ' superset' : ''}`;
       } else if (editTab === 'emom'){
         meta = `${t.exercises.length} stationer · ${t.rounds} varv · ${emomMins(t)} min`;
+      } else if (editTab === 'amrap'){
+        meta = `${t.minutes} min · ${t.exercises.length} övningar`;
       } else {
         meta = `${t.exercises.length} hållningar`;
       }
@@ -1769,9 +2053,10 @@ function renderEdit(){
   }
   $app.innerHTML = `
     <div class="topbar"><button class="back" onclick="App.go('home')">‹</button><h1>Redigera</h1></div>
-    <div class="seg seg4">
+    <div class="seg seg5">
       <button class="${editTab==='styrka'?'on':''}" onclick="App.setEditTab('styrka')">Styrka</button>
       <button class="${editTab==='emom'?'on lav':''}" onclick="App.setEditTab('emom')">EMOM</button>
+      <button class="${editTab==='amrap'?'on coral':''}" onclick="App.setEditTab('amrap')">AMRAP</button>
       <button class="${editTab==='stretch'?'on mint':''}" onclick="App.setEditTab('stretch')">Stretch</button>
       <button class="${editTab==='run'?'on sky':''}" onclick="App.setEditTab('run')">Löpning</button>
     </div>
@@ -1935,7 +2220,7 @@ function addEx(){
   const k = editDraft.kind;
   editDraft.exercises.push(
     k === 'stretch' ? { id:uid(), name:'', hold:45, perSide:true } :
-    k === 'emom'    ? { id:uid(), name:'', reps:'', fig:'' } :
+    (k === 'emom' || k === 'amrap') ? { id:uid(), name:'', reps:'', fig:'' } :
                       { id:uid(), name:'', sets:3, target:'8–10', perSide:false, sg:null });
   render();
 }
@@ -1979,13 +2264,13 @@ function saveTemplate(){
   const idx = all.findIndex(x => x.id === t.id);
   if (idx === -1) all.push(t); else all[idx] = t;
   save(K.T, all);
-  const tab = t.kind === 'stretch' ? 'stretch' : t.kind === 'emom' ? 'emom' : 'styrka';
+  const tab = t.kind === 'stretch' ? 'stretch' : t.kind === 'emom' ? 'emom' : t.kind === 'amrap' ? 'amrap' : 'styrka';
   editDraft = null;
   setEditTab(tab);
 }
 function deleteTemplate(){
   ask('Ta bort mallen? Historiken för redan körda pass finns kvar.', 'Ta bort mallen', () => {
-    const tab = editDraft.kind === 'stretch' ? 'stretch' : editDraft.kind === 'emom' ? 'emom' : 'styrka';
+    const tab = editDraft.kind === 'stretch' ? 'stretch' : editDraft.kind === 'emom' ? 'emom' : editDraft.kind === 'amrap' ? 'amrap' : 'styrka';
     save(K.T, getAll().filter(x => x.id !== editDraft.id));
     editDraft = null;
     setEditTab(tab);
@@ -2042,6 +2327,48 @@ function renderEditEmom(){
     ${t.isNew ? '' : `<div style="height:10px"></div><button class="btn danger" onclick="App.deleteTemplate()">Ta bort hela mallen</button>`}`;
 }
 
+/* ---------- redigera amrap-mall ---------- */
+function editAmrap(id){
+  if (id) editDraft = JSON.parse(JSON.stringify(getAll().find(x => x.id === id)));
+  else editDraft = { id:uid(), kind:'amrap', name:'', note:'', minutes:20,
+    exercises:[{ id:uid(), name:'', reps:'', fig:'' }], isNew:true };
+  go('editAmrap');
+}
+function renderEditAmrap(){
+  const t = editDraft;
+  if (!t) return go('edit');
+  const a = t.exercises;
+  const exs = a.map((e, i) => `
+    <div class="card exedit">
+      ${exHead(i, a.length)}
+      <div class="rowgrid">
+        <div class="field" style="margin:0"><label>Övning</label>
+          <input type="text" value="${esc(e.name)}" placeholder="t.ex. Swing" oninput="App.draftEx(${i},'name',this.value)"></div>
+        <div class="field" style="margin:0"><label>Reps</label>
+          <input type="text" value="${esc(e.reps || '')}" placeholder="15" oninput="App.draftEx(${i},'reps',this.value)"></div>
+      </div>
+      ${libBtn(i, e.fig || e.name)}
+    </div>`).join('');
+  $app.innerHTML = `
+    <div class="topbar"><button class="back" onclick="App.setEditTab('amrap')">‹</button><h1>${t.isNew ? 'Nytt AMRAP-pass' : 'Redigera'}</h1></div>
+    <div class="card">
+      <div class="field"><label>Namn</label>
+        <input type="text" value="${esc(t.name)}" placeholder="t.ex. AMRAP 20" oninput="App.draftField('name',this.value)"></div>
+      <div class="field"><label>Notering</label>
+        <input type="text" value="${esc(t.note||'')}" placeholder="t.ex. 16 kg" oninput="App.draftField('note',this.value)"></div>
+      <div class="field" style="margin:0"><label>Minuter totalt</label>
+        <input type="number" min="3" max="90" value="${t.minutes}" onchange="App.draftNum('minutes',this.value,3,90)"></div>
+    </div>
+    <p class="emom-meta" style="text-align:left;margin:0 2px 4px">${a.length} övningar per varv · <b>${t.minutes} min</b> att göra så många varv du hinner</p>
+    <div class="section-label">Övningar i varvet</div>
+    ${exs}
+    <button class="btn ghost" onclick="App.addEx()">+ Lägg till övning</button>
+    ${editError ? `<p style="color:var(--danger);font-size:15px;margin:14px 2px 0">${esc(editError)}</p>` : ''}
+    <div style="height:20px"></div>
+    <button class="btn" onclick="App.saveTemplate()">Spara mall</button>
+    ${t.isNew ? '' : `<div style="height:10px"></div><button class="btn danger" onclick="App.deleteTemplate()">Ta bort hela mallen</button>`}`;
+}
+
 /* ---------- övningsbibliotek ---------- */
 function libBtn(i, namn){
   const o = ovnFind(namn);
@@ -2058,7 +2385,7 @@ function libUse(){
   const e = editDraft.exercises[libPick.i];
   if (e){
     e.name = libPick.sel;
-    if (editDraft.kind === 'emom') e.fig = libPick.sel;
+    if (editDraft.kind === 'emom' || editDraft.kind === 'amrap') e.fig = libPick.sel;
   }
   libPick = null; editError = null; render();
 }
@@ -2202,17 +2529,18 @@ function deleteRun(){
 /* ================= init ================= */
 window.App = { go, setHomeTab, setEditTab, startRun, resume, tapSet, adj, clearSet, nextSet,
   tapHold, toggleHold, finish, abort, toggleSession, deleteSession, openWeek,
-  editTemplate, editStretch, editEmom, editRun, draftField, draftEx, draftNum, draftRun, draftRunRe,
+  editTemplate, editStretch, editEmom, editAmrap, editRun, draftField, draftEx, draftNum, draftRun, draftRunRe,
   addEx, removeEx, moveEx, toggleLink, saveTemplate, deleteTemplate, saveRun, deleteRun,
   startEmom, pauseEmom, resumeEmom, finishEmomEarly, toggleMiss, saveEmom, discardEmom,
+  startAmrap, roundDone, roundUndo, avslutaAmrap, setSteg, repRounds, saveAmrap, discardAmrap,
   openLib, closeLib, libOpen, libBack, libUse, libFilter,
   modalYes, modalNo, recover };
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
-  if (active && active.kind === 'emom' && !active.end && active.startAt != null && !active.pauseAt){
+  if (active && (active.kind === 'emom' || active.kind === 'amrap') && !active.end && active.startAt != null && !active.pauseAt){
     keepAwake(true); ensureEmomLoop();
-    if (view === 'emom') render();
+    if (view === 'emom' || view === 'amrap') render();
   }
 });
 
@@ -2241,7 +2569,7 @@ document.addEventListener('visibilitychange', () => {
   }
 })();
 
-seedStrength(); seedStretch(); seedEmom(); seedRuns();
+seedStrength(); seedStretch(); seedEmom(); seedAmrap(); seedRuns();
 render();
 
 if ('serviceWorker' in navigator){

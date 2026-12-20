@@ -1,6 +1,6 @@
 /* Pass – service worker
-   Bumpa CACHE-namnet (v10 -> v11) varje gång du deployar en ny version. */
-const CACHE = 'pass-v10';
+   Bumpa CACHE-namnet (v11 -> v12) varje gång du deployar en ny version. */
+const CACHE = 'pass-v11';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

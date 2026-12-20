@@ -431,7 +431,7 @@ input,select{font-family:inherit;font-size:16px}
 
 /* ================= lagring ================= */
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} if (k === K.T || k === K.S) syncSoon(); };
 const mark = (k) => { try { localStorage.setItem(k, '1'); } catch(e){} };
 const uid  = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
 
@@ -449,6 +449,134 @@ const getEmoms     = () => getAll().filter(t => t.kind === 'emom');
 const getAmraps    = () => getAll().filter(t => t.kind === 'amrap');
 const getRuns      = () => load(K.R, []);
 const getSessions  = () => load(K.S, []);
+
+/* ================= synk mot servern =================
+   Mallar och loggade pass synkas mot /api/pass (Upstash Redis på Vercel).
+   localStorage är fortfarande sanningen på telefonen: utan nät eller utan token
+   fungerar allt som förut. Löppass och pågående pass synkas inte.
+   Sammanslagning: trevägs mot senast synkade läge (styrka.syncBase), per id.
+   Ändrat bara här -> vårt vinner; ändrat bara på servern -> serverns vinner;
+   ändrat på båda -> vårt vinner. Borttaget på ena sidan och orört på andra -> borta. */
+const SYNC = { TOKEN:'styrka.syncToken', BASE:'styrka.syncBase', LAST:'styrka.syncLast' };
+let syncTimer = null, syncBusy = false, syncAgain = false, syncMsg = '';
+
+function syncSoon(){
+  if (!load(SYNC.TOKEN, null)) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncNow, 1500);
+}
+function byId(list){ const m = {}; list.forEach(x => { m[x.id] = x; }); return m; }
+function merge3(local, base, remote){
+  const out = {}, ids = new Set([...Object.keys(local), ...Object.keys(base), ...Object.keys(remote)]);
+  ids.forEach(id => {
+    const L = local[id], B = base[id], R = remote[id];
+    const l = JSON.stringify(L), b = JSON.stringify(B), r = JSON.stringify(R);
+    const v = (l === b) ? R : (r === b) ? L : (L !== undefined ? L : R);
+    if (v !== undefined) out[id] = v;
+  });
+  return out;
+}
+function diff(target, remote){
+  const put = {}, del = [];
+  Object.keys(target).forEach(id => { if (JSON.stringify(target[id]) !== JSON.stringify(remote[id])) put[id] = target[id]; });
+  Object.keys(remote).forEach(id => { if (!(id in target)) del.push(id); });
+  return { put, del };
+}
+// behåll lokal ordning, lägg nya från servern sist
+function ordered(localList, merged){
+  const seen = new Set(), out = [];
+  localList.forEach(x => { if (merged[x.id]) { out.push(merged[x.id]); seen.add(x.id); } });
+  Object.keys(merged).forEach(id => { if (!seen.has(id)) out.push(merged[id]); });
+  return out;
+}
+async function syncApi(method, body){
+  const res = await fetch('/api/pass', {
+    method, cache:'no-store',
+    headers: { 'Authorization':'Bearer ' + load(SYNC.TOKEN, ''), 'Content-Type':'application/json' },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (res.status === 401) throw new Error('fel token');
+  if (!res.ok) throw new Error('server ' + res.status);
+  return res.json();
+}
+async function syncNow(){
+  if (!load(SYNC.TOKEN, null)) return;
+  if (syncBusy){ syncAgain = true; return; }
+  syncBusy = true; syncMsg = 'Synkar…'; syncPaint();
+  try {
+    const remote = await syncApi('GET');
+    // läs lokalt först nu, efter nätanropet, och skriv innan nästa await
+    const base = load(SYNC.BASE, null);
+    const lt = getAll(), ls = getSessions();
+    let mt, ms;
+    if (!base){
+      // första synken på den här enheten: slå ihop allt, inget försvinner.
+      // Lokala mallar med samma typ+namn som en på servern (t.ex. startmallarna) hoppas över.
+      const names = new Set(Object.values(remote.templates).map(t => (t.kind || 'styrka') + '|' + t.name));
+      mt = Object.assign(byId(lt.filter(t => !names.has((t.kind || 'styrka') + '|' + t.name))), remote.templates);
+      ms = Object.assign(byId(ls), remote.sessions);
+    } else {
+      mt = merge3(byId(lt), base.templates, remote.templates);
+      ms = merge3(byId(ls), base.sessions, remote.sessions);
+    }
+    const newT = ordered(lt, mt);
+    const newS = ordered(ls, ms).sort((a,b) => String(a.start).localeCompare(String(b.start)));
+    const changedLocal = JSON.stringify(newT) !== JSON.stringify(lt) || JSON.stringify(newS) !== JSON.stringify(ls);
+    try { localStorage.setItem(K.T, JSON.stringify(newT)); localStorage.setItem(K.S, JSON.stringify(newS)); } catch(e){}
+    const dt = diff(mt, remote.templates), ds = diff(ms, remote.sessions);
+    if (Object.keys(dt.put).length || dt.del.length || Object.keys(ds.put).length || ds.del.length){
+      await syncApi('POST', { put:{ templates:dt.put, sessions:ds.put }, del:{ templates:dt.del, sessions:ds.del } });
+    }
+    save(SYNC.BASE, { templates:mt, sessions:ms });
+    save(SYNC.LAST, new Date().toISOString());
+    syncMsg = '';
+    if (changedLocal && !modal && ['home','history','week','runs','edit','sync'].includes(view)) render();
+  } catch(e){
+    syncMsg = navigator.onLine === false ? 'Offline – synkar senare' : 'Synk misslyckades – ' + (e instanceof TypeError ? 'ingen kontakt med servern' : e.message);
+  } finally {
+    syncBusy = false;
+    syncPaint();
+    if (syncAgain){ syncAgain = false; syncSoon(); }
+  }
+}
+function syncStatusText(){
+  if (!load(SYNC.TOKEN, null)) return 'Synk av';
+  if (syncMsg) return syncMsg;
+  const last = load(SYNC.LAST, null);
+  return last ? 'Synkad ' + new Date(last).toLocaleString('sv-SE', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : 'Inte synkad än';
+}
+function syncPaint(){ const el = document.getElementById('syncstatus'); if (el) el.textContent = syncStatusText(); }
+function renderSync(){
+  const on = !!load(SYNC.TOKEN, null);
+  $app.innerHTML = `
+    <div class="topbar">
+      <button class="back" onclick="App.go('home')">‹</button>
+      <h1 style="font-size:20px">Synk</h1>
+    </div>
+    <div class="card">
+      <p style="margin:0 0 12px">Mallar och loggade pass sparas också på servern, så att iPoden (via Macen) kan hämta pass och lämna loggar. Allt fungerar som vanligt utan nät.</p>
+      <p class="weekcount" style="margin:0 0 12px"><b id="syncstatus">${esc(syncStatusText())}</b></p>
+      ${on ? `
+        <button class="btn" onclick="App.syncNow()">Synka nu</button>
+        <div style="height:10px"></div>
+        <button class="btn danger" onclick="App.syncOff()">Stäng av synk på den här enheten</button>`
+      : `
+        <div class="field"><label>Token</label>
+          <input type="text" id="synctoken" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="klistra in token"></div>
+        <button class="btn" onclick="App.syncOn()">Slå på synk</button>`}
+    </div>`;
+}
+function syncOn(){
+  const v = (document.getElementById('synctoken') || {}).value || '';
+  if (!v.trim()) return;
+  save(SYNC.TOKEN, v.trim()); syncMsg = ''; render(); syncNow();
+}
+function syncOff(){
+  ask('Stänga av synk här? Datan på telefonen och servern ligger kvar.', 'Stäng av', () => {
+    try { [SYNC.TOKEN, SYNC.BASE, SYNC.LAST].forEach(k => localStorage.removeItem(k)); } catch(e){}
+    syncMsg = ''; render();
+  });
+}
 
 function seedStrength(){
   if (load(K.SEED, null) !== null || getAll().length) { mark(K.SEED); return; }
@@ -1028,6 +1156,7 @@ function render(){
     else if (view === 'editEmom') renderEditEmom();
     else if (view === 'editAmrap') renderEditAmrap();
     else if (view === 'editRun') renderEditRun();
+    else if (view === 'sync') renderSync();
     renderModal();
     renderLib();
   } catch(err){
@@ -1102,7 +1231,8 @@ function renderHome(){
       <button class="btn ghost" onclick="App.go('runs')">Löppass</button>
       <button class="btn ghost" onclick="App.go('history')">Logg</button>
       <button class="btn ghost" onclick="App.go('edit')">Redigera</button>
-    </div>`;
+    </div>
+    <p class="weekcount" style="text-align:center;margin-top:14px" onclick="App.go('sync')"><span id="syncstatus">${esc(syncStatusText())}</span> ›</p>`;
 }
 function setHomeTab(t){ homeTab = t; render(); }
 
@@ -2534,10 +2664,11 @@ window.App = { go, setHomeTab, setEditTab, startRun, resume, tapSet, adj, clearS
   startEmom, pauseEmom, resumeEmom, finishEmomEarly, toggleMiss, saveEmom, discardEmom,
   startAmrap, roundDone, roundUndo, avslutaAmrap, setSteg, repRounds, saveAmrap, discardAmrap,
   openLib, closeLib, libOpen, libBack, libUse, libFilter,
-  modalYes, modalNo, recover };
+  modalYes, modalNo, recover, syncNow, syncOn, syncOff };
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
+  syncSoon();
   if (active && (active.kind === 'emom' || active.kind === 'amrap') && !active.end && active.startAt != null && !active.pauseAt){
     keepAwake(true); ensureEmomLoop();
     if (view === 'emom' || view === 'amrap') render();
@@ -2571,6 +2702,7 @@ document.addEventListener('visibilitychange', () => {
 
 seedStrength(); seedStretch(); seedEmom(); seedAmrap(); seedRuns();
 render();
+syncNow();
 
 if ('serviceWorker' in navigator){
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));

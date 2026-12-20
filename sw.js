@@ -1,6 +1,6 @@
 /* Pass – service worker
    Bumpa CACHE-namnet (v11 -> v12) varje gång du deployar en ny version. */
-const CACHE = 'pass-v11';
+const CACHE = 'pass-v12';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -19,6 +19,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (new URL(req.url).pathname.startsWith('/api/')) return; // synk-API: aldrig cache
 
   // App-skalet: nätverk först så nya versioner slår igenom, cache som fallback offline
   if (req.mode === 'navigate') {

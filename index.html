@@ -176,6 +176,32 @@ input,select{font-family:inherit;font-size:16px}
 }
 .runfoot{margin-top:16px}
 
+/* ---------- vila (styrka) ---------- */
+.restbar{
+  position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:9;
+  display:flex;align-items:center;gap:8px;margin-top:12px;
+  background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;
+  box-shadow:0 6px 18px rgba(35,50,77,.08);
+}
+.restbar .rl{flex:1;min-width:0}
+.restbar .rk{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pencil)}
+.restbar .rt{display:block;font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;line-height:1.15}
+.restbar.on{background:var(--sky-soft);border-color:var(--sky)}
+.restbar.warn,.restbar.ute{background:var(--coral-soft);border-color:var(--coral)}
+.restbar.warn .rt,.restbar.ute .rt{color:var(--danger)}
+.restbar.ute .rt{font-family:inherit;font-size:19px;font-weight:700}
+.restbar .adj{width:44px;height:44px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:22px;color:var(--ink)}
+.restbar .go{flex:none;height:44px;padding:0 14px;border-radius:10px;border:none;background:var(--ink);color:#fff;font-weight:600;font-size:15px}
+.restbar .go.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);font-weight:500}
+
+/* ---------- minuttimer ---------- */
+.ring-fg.sky{stroke:var(--sky)}
+.mt-iv{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
+.mt-iv .adj{width:56px;height:52px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:26px;color:var(--ink)}
+.mt-iv .val{flex:1;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:600}
+.emom-stage.mgo{animation:mtflash .7s ease-out}
+@keyframes mtflash{from{background:var(--sky-soft)}to{background:var(--card)}}
+
 /* ---------- superset ---------- */
 .ss{padding:9px 14px 10px;margin-bottom:8px}
 .ss-head{
@@ -1117,7 +1143,11 @@ let wakeLock = null;
 const PREP = 10;           // sekunder nedräkning innan första stationen
 
 const $app = document.getElementById('app');
-function go(v){ view = v; stepKey = null; editError = null; stopTimer(); window.scrollTo(0,0); render(); }
+function go(v){
+  if (v !== 'run') stopRest(true);
+  if (v !== 'minut') mtStop(true);
+  view = v; stepKey = null; editError = null; stopTimer(); window.scrollTo(0,0); render();
+}
 
 function ask(msg, yes, cb){ modal = { msg, yes, cb }; render(); }
 function modalYes(){ const cb = modal && modal.cb; modal = null; if (cb) cb(); else render(); }
@@ -1157,6 +1187,7 @@ function render(){
     else if (view === 'editAmrap') renderEditAmrap();
     else if (view === 'editRun') renderEditRun();
     else if (view === 'sync') renderSync();
+    else if (view === 'minut') renderMinut();
     renderModal();
     renderLib();
   } catch(err){
@@ -1227,6 +1258,8 @@ function renderHome(){
       <button class="${homeTab==='stretch'?'on mint':''}" onclick="App.setHomeTab('stretch')">Stretch</button>
     </div>
     ${cards}
+    <button class="card tcard" style="margin-top:4px" onclick="App.go('minut')">
+      <p class="name">Minuttimer</p><span class="meta">Pip var ${fmtClock(timerSet().minut)} tills du stoppar · för improviserade pass · loggas inte</span></button>
     <div class="linkrow">
       <button class="btn ghost" onclick="App.go('runs')">Löppass</button>
       <button class="btn ghost" onclick="App.go('history')">Logg</button>
@@ -1348,7 +1381,8 @@ function renderRun(){
       <button class="btn" onclick="App.finish()">Avsluta pass</button>
       <div style="height:10px"></div>
       <button class="btn danger" onclick="App.abort()">Avbryt utan att spara</button>
-    </div>`;
+    </div>
+    ${restBarHtml()}`;
 }
 
 function tapSet(ei, si){
@@ -1380,6 +1414,7 @@ function clearSet(){
 function nextSet(){
   if (!stepKey) return;
   const [ei, si] = stepKey.split(':').map(Number);
+  if (active.ex[ei].sets[si] != null) startRest();
   const t = nextTarget(ei, si);
   if (t){ tapSet(t.ei, t.si); return; }
   stepKey = null; render();
@@ -1449,6 +1484,215 @@ function toggleHold(ei, si){
   if (timer && timer.ei === ei && timer.si === si) stopTimer();
   active.ex[ei].done[si] = !active.ex[ei].done[si];
   save(K.A, active); render();
+}
+
+
+/* ---------- inställningar för timrar (bara på den här enheten, synkas inte) ---------- */
+const TIMERS_KEY = 'styrka.timers';
+function timerSet(){
+  const t = load(TIMERS_KEY, {}) || {};
+  return { vila: +t.vila || 90, minut: +t.minut || 60 };
+}
+function saveTimerSet(f, v){ const t = timerSet(); t[f] = v; try { localStorage.setItem(TIMERS_KEY, JSON.stringify(t)); } catch(e){} }
+
+/* ---------- vila mellan set (styrka) ----------
+   Startar när man trycker Nästa efter ett set. Pip de tre sista sekunderna och när vilan
+   är slut; "Vilan är slut" ligger kvar en halv minut. Loggas inte i passet. */
+let rest = null;           // {at: ms när vilan började, sec, handle, last}
+function restLeft(){ return rest ? rest.sec - Math.floor((Date.now() - rest.at) / 1000) : 0; }
+function startRest(){
+  initAudio();
+  stopRest(true);
+  rest = { at: Date.now(), sec: timerSet().vila, handle: null, last: null };
+  rest.last = restLeft();
+  rest.handle = setInterval(restTick, 250);
+  keepAwake(true);
+}
+function stopRest(quiet){
+  if (rest && rest.handle) clearInterval(rest.handle);
+  if (rest){ rest = null; keepAwake(false); }
+  if (!quiet && view === 'run') render();
+}
+function restTick(){
+  if (!rest) return;
+  const left = restLeft();
+  if (left === rest.last) return;
+  const before = rest.last;
+  rest.last = left;
+  if (left >= 1 && left <= 3) cue('tick');
+  else if (left <= 0 && before > 0) cue('go');
+  if (left < -30){ stopRest(); return; }
+  if (view !== 'run'){ stopRest(true); return; }
+  paintRest();
+}
+function restBarHtml(){
+  const vila = timerSet().vila;
+  if (!rest){
+    return `<div class="restbar" id="restbar">
+      <span class="rl"><span class="rk">Vilotid</span><span class="rt">${fmtClock(vila)}</span></span>
+      <button class="adj" onclick="App.restAdj(-15)">−</button>
+      <button class="adj" onclick="App.restAdj(15)">+</button>
+      <button class="go ghost" onclick="App.startRest()">Vila nu</button>
+    </div>`;
+  }
+  const left = restLeft();
+  const st = left > 3 ? 'on' : left > 0 ? 'warn' : 'ute';
+  return `<div class="restbar ${st}" id="restbar">
+      <span class="rl"><span class="rk">Vila</span><span class="rt" id="restTv">${left > 0 ? fmtClock(left) : 'Vilan är slut'}</span></span>
+      <button class="go" onclick="App.stopRest()">${left > 0 ? 'Hoppa över' : 'OK'}</button>
+    </div>`;
+}
+function paintRest(){
+  const bar = document.getElementById('restbar');
+  if (!bar){ return; }
+  const left = restLeft();
+  const st = left > 3 ? 'on' : left > 0 ? 'warn' : 'ute';
+  // byte av läge (t.ex. till "Vilan är slut") ritar om raden, annars bara siffrorna
+  if (!bar.classList.contains(st)){ bar.outerHTML = restBarHtml(); return; }
+  const tv = document.getElementById('restTv');
+  if (tv) tv.textContent = left > 0 ? fmtClock(left) : 'Vilan är slut';
+}
+function restAdj(d){
+  const v = Math.max(15, Math.min(600, timerSet().vila + d));
+  saveTimerSet('vila', v);
+  render();
+}
+
+/* ---------- minuttimer ----------
+   Öppen timer för improviserade pass: samma intervall om och om igen tills man stoppar.
+   Pip de tre sista sekunderna och vid varje nytt varv. Loggas inte i Pass. */
+let mt = null;             // {iv, startAt, pausedMs, pauseAt, end, handle, idx, beeped}
+function mtElapsed(){ return (mt.pauseAt || Date.now()) - mt.startAt - mt.pausedMs; }
+function mtState(){
+  const el = mt.end != null ? mt.end : mtElapsed(), iv = mt.iv * 1000;
+  if (el < 0) return { prep:true, el, left: Math.max(1, Math.ceil(-el/1000)), frac: Math.min(1, -el/(PREP*1000)) };
+  const idx = Math.floor(el / iv), inSt = el - idx*iv;
+  return { idx, el, left: Math.max(1, Math.ceil((iv - inSt)/1000)), frac: Math.max(0, 1 - inSt/iv) };
+}
+function mtLoop(on){
+  if (mt && mt.handle){ clearInterval(mt.handle); mt.handle = null; }
+  if (on && mt) mt.handle = setInterval(mtTick, 100);
+}
+function mtTick(){
+  if (!mt || mt.end != null || mt.pauseAt){ mtLoop(false); return; }
+  if (view !== 'minut'){ mtStop(true); return; }
+  const st = mtState();
+  const cur = st.prep ? -1 : st.idx;
+  if (cur !== mt.idx){
+    const first = mt.idx == null;
+    mt.idx = cur; mt.beeped = {};
+    if (!first && !st.prep) cue('go');
+    render(); return;
+  }
+  if (st.left <= 3 && !mt.beeped[st.left]){ mt.beeped[st.left] = true; cue('tick'); }
+  paintMt(st);
+}
+function paintMt(st){
+  const tv = document.getElementById('mtTv'), rg = document.getElementById('mtRing'), tot = document.getElementById('mtTot');
+  if (!tv || !rg) return;
+  const warn = st.left <= 3;
+  tv.textContent = st.prep ? String(st.left) : fmtClock(st.left);
+  tv.className = 'tv' + (st.prep ? ' prep' : '') + (warn ? ' warn' : '');
+  rg.setAttribute('class', 'ring-fg sky' + (warn ? ' warn' : ''));
+  const C = 2 * Math.PI * 62;
+  rg.setAttribute('stroke-dashoffset', String(C * (1 - Math.max(0, Math.min(1, st.frac)))));
+  if (tot && !st.prep) tot.textContent = mtDoneText(st);
+  const sb = document.getElementById('mtSub');
+  if (sb && !st.prep) sb.textContent = fmtClock(Math.floor(st.el/1000));
+}
+function mtDoneText(st){
+  return st.idx + (st.idx === 1 ? ' varv klart' : ' varv klara') + ' · ' + fmtClock(Math.floor(st.el/1000)) + ' totalt';
+}
+function mtStart(){
+  initAudio();
+  mtLoop(false);
+  mt = { iv: timerSet().minut, startAt: Date.now() + PREP*1000, pausedMs: 0, pauseAt: null, end: null, handle: null, idx: null, beeped: {} };
+  keepAwake(true); mtLoop(true); render();
+}
+function mtPause(){
+  if (!mt || mt.pauseAt || mt.end != null) return;
+  mt.pauseAt = Date.now(); mtLoop(false); keepAwake(false); render();
+}
+function mtResume(){
+  if (!mt || !mt.pauseAt) return;
+  initAudio();
+  mt.pausedMs += Date.now() - mt.pauseAt; mt.pauseAt = null;
+  keepAwake(true); mtLoop(true); render();
+}
+function mtFinish(){
+  if (!mt) return;
+  const el = mtElapsed();
+  mtLoop(false); keepAwake(false);
+  if (el <= 0){ mt = null; render(); return; }   // stoppad under förberedelsen
+  mt.end = el; mt.pauseAt = null;
+  cue('end');
+  render();
+}
+function mtStop(quiet){ mtLoop(false); if (mt){ mt = null; keepAwake(false); } if (!quiet) render(); }
+function mtAdj(d){
+  saveTimerSet('minut', Math.max(10, Math.min(600, timerSet().minut + d)));
+  render();
+}
+function mtBack(){
+  if (mt && mt.end == null){
+    ask('Stoppa minuttimern?', 'Stoppa', () => { mtStop(true); go('home'); });
+    return;
+  }
+  mtStop(true); go('home');
+}
+function renderMinut(){
+  const top = (sub) => `<div class="topbar">
+      <button class="back" onclick="App.mtBack()">‹</button>
+      <h1 style="font-size:20px">Minuttimer</h1>${sub ? `<span class="sub" id="mtSub">${sub}</span>` : ''}
+    </div>`;
+  if (!mt){
+    const iv = timerSet().minut;
+    $app.innerHTML = `${top('')}
+      <div class="card">
+        <p style="margin:0">För improviserade pass: samma intervall om och om igen tills du stoppar. Appen piper de tre sista sekunderna och vid varje nytt varv.</p>
+        <div class="section-label" style="margin:14px 2px 0">Intervall</div>
+        <div class="mt-iv">
+          <button class="adj" onclick="App.mtAdj(-5)">−</button>
+          <span class="val">${fmtClock(iv)}</span>
+          <button class="adj" onclick="App.mtAdj(5)">+</button>
+        </div>
+      </div>
+      <button class="btn" onclick="App.mtStart()">Starta – ${PREP} s förberedelse</button>
+      <p class="emom-meta" style="margin:14px 0 0">Minuttimern loggas inte i Pass.</p>`;
+    return;
+  }
+  const st = mtState();
+  if (mt.end != null){
+    $app.innerHTML = `${top('klar')}
+      <div class="am-stage">
+        <div class="am-varv"><span class="n">${st.idx}</span><span class="l">varv</span></div>
+        <p class="am-sub">${fmtClock(Math.floor(st.el/1000))} totalt · ${fmtClock(mt.iv)} per varv</p>
+        <p class="am-sub">Minuttimern loggas inte i Pass.</p>
+      </div>
+      <button class="btn" onclick="App.mtStop()">Ny minuttimer</button>
+      <div style="height:10px"></div>
+      <button class="btn ghost" onclick="App.mtBack()">Till start</button>`;
+    return;
+  }
+  const paused = !!mt.pauseAt, warn = st.left <= 3, C = 2 * Math.PI * 62;
+  $app.innerHTML = `${top(st.prep ? 'start' : fmtClock(Math.floor(st.el/1000)))}
+    <div class="emom-stage${st.prep || warn ? '' : ' mgo'}">
+      <p class="emom-name">${st.prep ? 'Gör dig redo' : 'Varv ' + (st.idx + 1)}</p>
+      <p class="emom-reps">${fmtClock(mt.iv)} per varv</p>
+      <div class="ringwrap">
+        <svg class="ring" viewBox="0 0 140 140">
+          <circle class="ring-bg" cx="70" cy="70" r="62"/>
+          <circle id="mtRing" class="ring-fg sky${warn?' warn':''}" cx="70" cy="70" r="62"
+            stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.max(0,Math.min(1,st.frac)))).toFixed(1)}"/>
+        </svg>
+        <span id="mtTv" class="tv${st.prep?' prep':''}${warn?' warn':''}">${st.prep ? st.left : fmtClock(st.left)}</span>
+      </div>
+      <p class="emom-next" id="mtTot">${st.prep ? 'Pip vid varje nytt varv' : mtDoneText(st)}</p>
+    </div>
+    ${paused ? `<button class="btn" onclick="App.mtResume()">Fortsätt</button>`
+             : `<button class="btn ghost" onclick="App.mtPause()">Pausa</button>`}
+    <div style="height:10px"></div>
+    <button class="btn danger" onclick="App.mtFinish()">Stoppa</button>`;
 }
 
 
@@ -2664,7 +2908,8 @@ window.App = { go, setHomeTab, setEditTab, startRun, resume, tapSet, adj, clearS
   startEmom, pauseEmom, resumeEmom, finishEmomEarly, toggleMiss, saveEmom, discardEmom,
   startAmrap, roundDone, roundUndo, avslutaAmrap, setSteg, repRounds, saveAmrap, discardAmrap,
   openLib, closeLib, libOpen, libBack, libUse, libFilter,
-  modalYes, modalNo, recover, syncNow, syncOn, syncOff };
+  modalYes, modalNo, recover, syncNow, syncOn, syncOff,
+  startRest, stopRest: () => stopRest(), restAdj, mtStart, mtPause, mtResume, mtFinish, mtStop: () => mtStop(), mtAdj, mtBack };
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
@@ -2673,6 +2918,9 @@ document.addEventListener('visibilitychange', () => {
     keepAwake(true); ensureEmomLoop();
     if (view === 'emom' || view === 'amrap') render();
   }
+  if (rest) keepAwake(true);
+  if (mt && mt.end == null && !mt.pauseAt){ keepAwake(true); mtLoop(true); }
+  if (view === 'run' || view === 'minut') render();
 });
 
 /* migrering: äldre mallar saknar kind */
